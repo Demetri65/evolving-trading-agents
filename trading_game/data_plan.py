@@ -49,6 +49,7 @@ class Period:
 class DataPlan:
     periods: tuple[Period, ...]
     source_text: str
+    gap_policy: str = "error"
 
     @property
     def start(self) -> int:
@@ -64,7 +65,8 @@ class DataPlan:
             config = tomllib.loads(text)
         except tomllib.TOMLDecodeError as error:
             raise DataError(f"Invalid data configuration: {error}") from error
-        if set(config) != {"source", "product", "granularity", *SPLITS}:
+        required = {"source", "product", "granularity", *SPLITS}
+        if not required <= config.keys() or config.keys() - required - {"gap_policy"}:
             raise DataError(
                 "Configuration must contain source, product, granularity and three splits."
             )
@@ -74,6 +76,9 @@ class DataPlan:
             "ONE_HOUR",
         ):
             raise DataError("This pipeline supports Coinbase Advanced Trade BTC-USD hourly data.")
+        gap_policy = config.get("gap_policy", "error")
+        if gap_policy not in ("error", "segment"):
+            raise DataError("gap_policy must be error or segment.")
         periods = []
         for name in SPLITS:
             item = config[name]
@@ -85,7 +90,7 @@ class DataPlan:
             if periods and periods[-1].end != period.start:
                 raise DataError("Splits must be chronological, adjacent, and non-overlapping.")
             periods.append(period)
-        return cls(tuple(periods), text)
+        return cls(tuple(periods), text, gap_policy)
 
     @classmethod
     def read(cls, path: Path) -> "DataPlan":

@@ -12,6 +12,7 @@ from trading_game.market_data import (
     decode_page,
     digest,
     fetch_dataset,
+    load_segments,
     load_split,
     parse_candle,
     request_page,
@@ -55,9 +56,9 @@ def fake_fetch(url):
     return json.dumps({"candles": [row(t) for t in reversed(range(start, end + 1, HOUR))]}).encode()
 
 
-def snapshot(tmp_path, fetch=fake_fetch, hours=6):
+def snapshot(tmp_path, fetch=fake_fetch, hours=6, gap_policy="error"):
     config = tmp_path / "plan.toml"
-    config.write_text(plan_text(hours), encoding="utf-8")
+    config.write_text(f'gap_policy = "{gap_policy}"\n' + plan_text(hours), encoding="utf-8")
     output = tmp_path / "snapshot"
     manifest = fetch_dataset(
         config, output, fetch=fetch, pause=lambda _: None, now=datetime(2026, 11, 29, tzinfo=UTC)
@@ -153,6 +154,58 @@ def test_gap_is_recorded_and_never_filled(tmp_path):
     ]
     with pytest.raises(DataError, match="not complete"):
         load_split(output, "train")
+
+
+def test_approved_gaps_are_explicit_segments_not_continuous_returns(tmp_path):
+    def fetch(url):
+        payload = json.loads(fake_fetch(url))
+        payload["candles"] = [r for r in payload["candles"] if int(r["start"]) != START + HOUR]
+        return json.dumps(payload).encode()
+
+    output, manifest = snapshot(tmp_path, fetch=fetch, gap_policy="segment")
+    assert manifest["status"] == "complete_with_gaps"
+    assert manifest["splits"]["train"]["missing_hours"] == 1
+    assert [s["rows"] for s in manifest["splits"]["train"]["segments"]] == [1, 2]
+    verify_dataset(output)
+    segments = load_segments(output, "train")
+    assert [[c.timestamp for c in part] for part in segments] == [
+        [START],
+        [START + 2 * HOUR, START + 3 * HOUR],
+    ]
+    with pytest.raises(DataError, match="contains gaps"):
+        load_split(output, "train")
+    with pytest.raises(DataError, match="must not bridge"):
+        available_history(segments[0] + segments[1], START + 4 * HOUR)
+    assert available_history(segments[1], START + 3 * HOUR) == [segments[1][0]]
+    with pytest.raises(DataError, match="reserved"):
+        load_segments(output, "test")
+
+
+def test_an_entire_missing_split_remains_unusable(tmp_path):
+    def fetch(url):
+        payload = json.loads(fake_fetch(url))
+        payload["candles"] = [r for r in payload["candles"] if int(r["start"]) >= START + 4 * HOUR]
+        return json.dumps(payload).encode()
+
+    output, manifest = snapshot(tmp_path, fetch=fetch, gap_policy="segment")
+    assert manifest["status"] == "incomplete"
+    with pytest.raises(DataError, match="not complete"):
+        load_segments(output, "train")
+
+
+def test_csv_segment_labels_are_verified(tmp_path):
+    output, manifest = snapshot(tmp_path)
+    path = output / "splits/train.csv"
+    path.write_text(path.read_text().replace("\n0,", "\n1,"), encoding="utf-8")
+    manifest["splits"]["train"]["sha256"] = digest(path.read_bytes())
+    (output / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(DataError, match="segment IDs"):
+        verify_dataset(output)
+
+
+def test_unknown_gap_policy_is_rejected():
+    with pytest.raises(DataError, match="gap_policy"):
+        DataPlan.from_text('gap_policy = "fill"\n' + plan_text())
 
 
 @pytest.mark.parametrize("relative", ["raw/0000.json", "splits/train.csv", "plan.toml"])

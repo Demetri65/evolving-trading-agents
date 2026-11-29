@@ -29,7 +29,7 @@ from trading_game.data_plan import (
 )
 
 FIELDS = ("open", "high", "low", "close", "volume")
-CSV_FIELDS = ("timestamp", "available_at", *FIELDS)
+CSV_FIELDS = ("segment_id", "timestamp", "available_at", *FIELDS)
 PAGE_SIZE = 350
 
 
@@ -171,11 +171,35 @@ def missing_ranges(missing: list[int]) -> list[dict[str, object]]:
     ]
 
 
+def contiguous_segments(candles: list[Candle]) -> list[list[Candle]]:
+    segments = []
+    for candle in candles:
+        if segments and candle.timestamp <= segments[-1][-1].timestamp:
+            raise DataError("Candles must be strictly increasing without duplicate timestamps.")
+        if not segments or candle.timestamp - segments[-1][-1].timestamp != HOUR:
+            segments.append([])
+        segments[-1].append(candle)
+    return segments
+
+
+def segment_records(candles: list[Candle]) -> list[dict]:
+    return [
+        {
+            "segment_id": index,
+            "start": utc_text(rows[0].timestamp),
+            "end_exclusive": utc_text(rows[-1].available_at),
+            "rows": len(rows),
+        }
+        for index, rows in enumerate(contiguous_segments(candles))
+    ]
+
+
 def write_csv(path: Path, candles: list[Candle]) -> None:
     with path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS, lineterminator="\n")
         writer.writeheader()
-        writer.writerows(candle.csv_row() for candle in candles)
+        for index, segment in enumerate(contiguous_segments(candles)):
+            writer.writerows({"segment_id": index, **c.csv_row()} for c in segment)
 
 
 def fetch_dataset(
@@ -203,13 +227,14 @@ def fetch_dataset(
         check=False,
     )
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "fetching",
         "source": SOURCE,
         "endpoint": ENDPOINT,
         "documentation": DOCUMENTATION,
         "product": "BTC-USD",
         "granularity": "ONE_HOUR",
+        "gap_policy": plan.gap_policy,
         "timezone": "UTC",
         "started_at": now.isoformat(),
         "python": platform.python_version(),
@@ -263,14 +288,19 @@ def fetch_dataset(
                 "missing_hours": len(missing),
                 "missing_ranges": missing_ranges(missing),
                 "zero_volume_hours": sum(c.volume == 0 for c in rows),
+                "segments": segment_records(rows),
                 "path": relative,
                 "sha256": digest((output / relative).read_bytes()),
             }
-        manifest["status"] = (
-            "incomplete"
-            if any(s["missing_hours"] for s in manifest["splits"].values())
-            else "complete"
-        )
+        has_gaps = any(s["missing_hours"] for s in manifest["splits"].values())
+        has_empty_split = any(s["rows"] == 0 for s in manifest["splits"].values())
+        manifest["status"] = "complete"
+        if has_gaps:
+            manifest["status"] = (
+                "complete_with_gaps"
+                if plan.gap_policy == "segment" and not has_empty_split
+                else "incomplete"
+            )
         manifest["finished_at"] = datetime.now(UTC).isoformat()
         save_json(manifest_path, manifest)
         return manifest
@@ -288,12 +318,17 @@ def fetch_dataset(
 def verify_dataset(output: Path, reference: Path | None = None) -> dict:
     """Verify bytes, periods, row validity, and continuity without reporting prices or returns."""
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("schema_version") != 1 or manifest.get("status") != "complete":
+    if manifest.get("schema_version") != 2 or manifest.get("status") not in (
+        "complete",
+        "complete_with_gaps",
+    ):
         raise DataError("Dataset is not complete. Inspect manifest.json before using it.")
     plan_bytes = (output / "plan.toml").read_bytes()
     if digest(plan_bytes) != manifest["plan_sha256"]:
         raise DataError("Data plan checksum mismatch.")
     plan = DataPlan.from_text(plan_bytes.decode("utf-8"))
+    if manifest["gap_policy"] != plan.gap_policy:
+        raise DataError("Gap policy does not match the saved data plan.")
     if (manifest["source"], manifest["endpoint"], manifest["product"], manifest["granularity"]) != (
         SOURCE,
         ENDPOINT,
@@ -322,20 +357,34 @@ def verify_dataset(output: Path, reference: Path | None = None) -> dict:
         if digest(path.read_bytes()) != info["sha256"]:
             raise DataError(f"Checksum mismatch for {period.name}.")
         rows = read_csv(path)
-        if [c.timestamp for c in rows] != list(range(period.start, period.end, HOUR)):
-            raise DataError(
-                f"Missing, duplicate, unsorted, or out-of-period rows in {period.name}."
-            )
-        if info["rows"] != len(rows) or info["expected_rows"] != len(rows):
+        expected_times = set(range(period.start, period.end, HOUR))
+        timestamps = [c.timestamp for c in rows]
+        if not rows or timestamps != sorted(set(timestamps)) or set(timestamps) - expected_times:
+            raise DataError(f"Empty, duplicate, unsorted, or out-of-period rows in {period.name}.")
+        missing = sorted(expected_times - set(timestamps))
+        if missing and plan.gap_policy != "segment":
+            raise DataError(f"Missing hours are forbidden by the data plan for {period.name}.")
+        if info["rows"] != len(rows) or info["expected_rows"] != len(expected_times):
             raise DataError(f"Row count mismatch for {period.name}.")
         if rows != [c for c in raw_candles if period.start <= c.timestamp < period.end]:
             raise DataError(f"CSV does not match original Coinbase responses for {period.name}.")
         if (info["start"], info["end_exclusive"], info["missing_hours"]) != (
             utc_text(period.start),
             utc_text(period.end),
-            0,
+            len(missing),
         ):
             raise DataError(f"Split metadata mismatch for {period.name}.")
+        if info["segments"] != segment_records(rows) or info["missing_ranges"] != missing_ranges(
+            missing
+        ):
+            raise DataError(f"Gap or segment metadata mismatch for {period.name}.")
+    expected_status = (
+        "complete_with_gaps"
+        if any(s["missing_hours"] for s in manifest["splits"].values())
+        else "complete"
+    )
+    if manifest["status"] != expected_status:
+        raise DataError("Dataset status does not reflect the recorded gaps.")
     if reference is not None:
         expected = json.loads(reference.read_text(encoding="utf-8"))
         if expected["plan_sha256"] != manifest["plan_sha256"] or any(
@@ -356,17 +405,32 @@ def read_csv(path: Path) -> list[Candle]:
         if reader.fieldnames != list(CSV_FIELDS):
             raise DataError("Unexpected candle CSV columns.")
         rows = []
+        segment_id = 0
         for row in reader:
             candle = parse_candle(
                 {"start": parse_utc(row["timestamp"]), **{f: row[f] for f in FIELDS}}
             )
             if parse_utc(row["available_at"]) != candle.available_at:
                 raise DataError("Candle availability must follow the full completed hour.")
+            if rows and candle.timestamp - rows[-1].timestamp != HOUR:
+                segment_id += 1
+            if row["segment_id"] != str(segment_id):
+                raise DataError("CSV segment IDs do not match the hourly gaps.")
             rows.append(candle)
         return rows
 
 
 def load_split(output: Path, split: str, *, allow_test: bool = False) -> list[Candle]:
+    """Load a single continuous split; refuse to flatten multiple segments across gaps."""
+    segments = load_segments(output, split, allow_test=allow_test)
+    if len(segments) != 1:
+        raise DataError(
+            "This split contains gaps. Use load_segments and handle each segment separately."
+        )
+    return segments[0]
+
+
+def load_segments(output: Path, split: str, *, allow_test: bool = False) -> list[list[Candle]]:
     """The test split needs explicit opt-in; this is a workflow guard, not access control."""
     if split not in ("train", "validation", "test"):
         raise DataError("Split must be train, validation, or test.")
@@ -375,9 +439,11 @@ def load_split(output: Path, split: str, *, allow_test: bool = False) -> list[Ca
             "The test split is reserved. Freeze evaluation before setting allow_test=True."
         )
     verify_dataset(output)
-    return read_csv(output / "splits" / f"{split}.csv")
+    return contiguous_segments(read_csv(output / "splits" / f"{split}.csv"))
 
 
 def available_history(candles: list[Candle], decision_time: int) -> list[Candle]:
     """Expose only completed bars at a decision time; execution modeling comes later."""
+    if len(contiguous_segments(candles)) > 1:
+        raise DataError("Pass one continuous segment at a time; signals must not bridge a gap.")
     return [c for c in candles if c.available_at <= decision_time]

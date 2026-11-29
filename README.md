@@ -57,7 +57,7 @@ uv run --locked trading-game verify-data
 
 This downloads hourly **BTC-USD** candles from Coinbase Advanced Trade's public market-data endpoint. Development uses **2022–2024**, validation uses **2025**, and **January–October 2026** is reserved for final historical testing. All periods use UTC and remain in time order. The proposal's forward live-feed test is a separate later step.
 
-Read the [data protocol](docs/DATA_PROTOCOL.md) for the exact boundaries, source records, quality checks, and rules for keeping future information out of decisions. The downloader retains original responses and checksums, does not overwrite existing snapshots, and reports missing hours instead of filling them. A complete dataset is not evidence that a trading strategy is profitable.
+Read the [data protocol](docs/DATA_PROTOCOL.md) for the exact boundaries, source records, quality checks, and rules for keeping future information out of decisions. The downloader retains original responses and checksums, does not overwrite existing snapshots, and marks missing hours as breaks between continuous segments instead of filling them. Use `load_segments` for later strategy inputs. A verified dataset is not evidence that a trading strategy is profitable.
 
 ## Check your work
 
@@ -87,6 +87,15 @@ uv run --locked trading-game check-setup
 ```
 
 This fixes a local macOS file attribute; it is not a required step on Windows or Linux.
+
+If another local process keeps restoring that flag, install without an editable link and use the same option when running commands:
+
+```sh
+uv sync --locked --no-editable
+uv run --locked --no-editable trading-game check-setup
+```
+
+For this fallback, include `--no-editable` on subsequent `uv run` commands too. After editing package code, refresh the installed copy with `uv sync --locked --no-editable --reinstall-package evolving-trading-agents`. The standard editable setup remains covered by the GitHub checks.
 
 ## Research question
 

@@ -10,7 +10,7 @@ from trading_game.data_plan import HOUR, DataError, DataPlan, utc_text
 from trading_game.market_data import fetch_dataset, verify_dataset
 
 DEFAULT_CONFIG = Path("configs/btc_usd_hourly.toml")
-DEFAULT_DATASET = Path("data/btc-usd-hourly-v1")
+DEFAULT_DATASET = Path("data/btc-usd-hourly-v2")
 
 
 def main() -> int:
@@ -51,12 +51,14 @@ def main() -> int:
             print("Stage: setup and historical data. Trading experiments are not implemented yet.")
             return 0
         if args.command == "data-plan":
-            for period in DataPlan.read(args.config).periods:
+            plan = DataPlan.read(args.config)
+            for period in plan.periods:
                 print(
                     f"{period.name}: {utc_text(period.start)} to {utc_text(period.end)} "
                     f"(exclusive); {(period.end - period.start) // HOUR} hourly bars"
                 )
             print("Test data is reserved. Forward live-feed testing is a separate later stage.")
+            print(f"Gap policy: {plan.gap_policy}")
             return 0
         if args.command == "fetch-data":
             manifest = fetch_dataset(args.config, args.output)
@@ -66,14 +68,16 @@ def main() -> int:
         for name, split in manifest["splits"].items():
             print(
                 f"{name}: {split['rows']}/{split['expected_rows']} bars; "
-                f"{split['missing_hours']} missing hours"
+                f"{split['missing_hours']} missing hours; {len(split['segments'])} segments"
             )
-        if manifest["status"] != "complete":
+        if manifest["status"] not in ("complete", "complete_with_gaps"):
             print(
                 "Do not use this snapshot for experiments. Inspect manifest.json for gaps.",
                 file=sys.stderr,
             )
             return 2
+        if manifest["status"] == "complete_with_gaps":
+            print("Gaps are preserved. Use load_segments; do not bridge missing hours.")
         return 0
     except FileExistsError:
         print(

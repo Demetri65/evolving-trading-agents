@@ -1,6 +1,6 @@
 # BTC-USD data and evaluation periods
 
-Protocol v1, chosen on 29 November 2026 before running any strategy comparison.
+Protocol v2, chosen on 29 November 2026 before running any strategy comparison. Dates and hourly resolution are unchanged from v1. After 13 absent hours were confirmed by direct re-requests, the project owner approved preserving the dates and marking continuous segments instead of requiring gap-free history.
 
 ## Relationship to the submitted proposal
 
@@ -34,12 +34,12 @@ uv run --locked trading-game verify-data
 
 The download makes sequential, bounded requests. It waits one second between pages and retries temporary network/server errors and rate limits. It requests at most 350 hourly buckets per page, respecting Coinbase's documented maximum. A multi-year download may take several minutes.
 
-The default output is `data/btc-usd-hourly-v1/`. It contains:
+The default output is `data/btc-usd-hourly-v2/`. It contains:
 
 - `plan.toml`: an exact copy of the selected periods.
 - `raw/`: original response bytes for each request.
 - `splits/train.csv`, `validation.csv`, `test.csv`: normalized records sorted chronologically.
-- `manifest.json`: source URLs, retrieval times, code and plan fingerprints, raw/CSV checksums, row counts, duplicates, and missing intervals.
+- `manifest.json`: source URLs, retrieval times, code and plan fingerprints, raw/CSV checksums, row counts, duplicates, missing intervals, and segment boundaries.
 
 Generated data stays outside Git. An existing snapshot is never overwritten. Reuse it with `verify-data`, or select a new `--output data/another-snapshot` for a fresh download. On an interrupted or failed download, inspect its manifest and retain it for diagnosis; retry into a new output directory. Resume of a partial download is not implemented.
 
@@ -47,13 +47,15 @@ Generated data stays outside Git. An existing snapshot is never overwritten. Reu
 
 ## Quality and information timing
 
-Each CSV row contains `timestamp`, `available_at`, `open`, `high`, `low`, `close`, and `volume`. `timestamp` is the opening of the hour. `available_at` is the end of that hour. Prices are USD per BTC; volume is the candle's reported BTC volume.
+Each CSV row contains `segment_id`, `timestamp`, `available_at`, `open`, `high`, `low`, `close`, and `volume`. Segment IDs restart at zero within each split and increase after a gap. `timestamp` is the opening of the hour. `available_at` is the end of that hour. Prices are USD per BTC; volume is the candle's reported BTC volume.
 
 For example, the 10:00 row describes 10:00–11:00. Its high, low, close, and volume must not enter a decision made at 10:00. The `available_history` helper exposes this row only at or after 11:00. That is the earliest theoretical completed-bar time; actual feed latency still needs to be modeled for live use.
 
 The loader rejects nonfinite numbers, nonpositive prices, negative volume, inconsistent price ranges, timestamps off the hourly grid, and conflicting duplicates. Identical duplicates are counted and removed. Response rows outside the requested window are counted and excluded. Zero-volume candles remain genuine source records.
 
-Every missing hourly record is reported. Missing data is **not forward-filled or interpolated**. A snapshot with gaps is marked `incomplete`, the download command returns an error status, and the research loader refuses it. The team must investigate the gap and explicitly decide on a revised source/period/segmentation protocol before research use. A schema or network failure is marked `failed` and retains the evidence already downloaded.
+Every missing hourly record is reported. Missing data is **not forward-filled or interpolated**. The approved `gap_policy = "segment"` keeps actual source candles and labels each continuous stretch. A verified snapshot with gaps is explicitly marked `complete_with_gaps`, not gap-free. `load_segments` returns separate lists; `load_split` refuses to flatten a split containing multiple segments. `available_history` also rejects a list that bridges a gap. If a whole split has no records, the snapshot remains `incomplete` and unusable. The optional strict `gap_policy = "error"` rejects any missing hour. Schema/network failures are marked `failed` and retain the evidence already downloaded.
+
+For later strategy tests, restart rolling-signal warm-up within each continuous segment and do not compute a one-hour return across a missing interval. Segment boundaries are data-quality boundaries, not a trading signal to sell before an outage. This step does not invent liquidation prices, reset capital, or decide what happens to an open position during missing data. The execution/evaluation step must define a common position/accounting rule and disclose excluded intervals and warm-up rows before any strategy comparison. All four conditions must receive identical segmentation and scoring coverage.
 
 Candle prices and volume do not reveal historical bid/ask spreads, available order-book depth, latency, or actual fills. They cannot establish tradable liquidity or exact execution costs. Those limitations must inform the later cost and execution model.
 
@@ -62,8 +64,8 @@ Candle prices and volume do not reveal historical bid/ask spreads, available ord
 1. Keep timestamps in order. Do not randomly shuffle bars into train and test.
 2. Fit scalers, thresholds, and learned components using training data only. Select settings using validation data. No test-set parameter selection or repeated searching for a better test outcome.
 3. Freeze the four-condition comparison, allocation rule, costs, risk limits, evolution/mutation procedure, and seeds before evaluating the test. Selection/mutation may operate inside evaluation only through that predeclared procedure using information already available at each point; do not manually retune from test outcomes.
-4. `load_split(path, "train")` and `load_split(path, "validation")` provide development inputs. Loading `"test"` requires `allow_test=True`. This is a guard against accidental use, not security: the CSV and raw responses remain readable. Quality-only checks can inspect all splits without measuring returns or ranking strategies.
-5. Rolling signals may use earlier completed history to warm up a later split. Warm-up rows are not scored as part of that later split. Later implementation must reset or explicitly document starting capital/positions consistently across conditions. Supervised labels must not use future outcomes across a split boundary; any required purge depends on the chosen forecast/holding horizon.
+4. `load_segments(path, "train")` and `load_segments(path, "validation")` provide development inputs as separate continuous sequences. Loading `"test"` requires `allow_test=True`. This is a guard against accidental use, not security: the CSV and raw responses remain readable. Quality-only checks can inspect all splits without measuring returns or ranking strategies.
+5. Rolling signals may use earlier completed history to warm up a later split only if that history is contiguous with the later segment. Warm-up rows are not scored as part of that later split. Later implementation must reset or explicitly document starting capital/positions consistently across conditions. Supervised labels must not use future outcomes across a split or gap boundary; any required purge depends on the chosen forecast/holding horizon.
 6. All four experimental conditions and cash/buy-and-hold comparisons must use the same approved data and scoring periods. Research-result calculations are not implemented in this step.
 
 **Forward testing starts only after the relevant policies and evaluation rules are frozen and new prices arrive.** Downloading a recent historical period later does not make it a forward test. The historical holdout is an additional check, not a substitute for the submitted proposal's forward feed/shadow-trading stage.

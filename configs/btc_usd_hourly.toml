@@ -3,6 +3,9 @@
 source = "coinbase_advanced_trade_public"
 product = "BTC-USD"
 granularity = "ONE_HOUR"
+# Approved on 2026-11-29 after source gaps were confirmed by direct re-requests.
+# Preserve missing hours and load each continuous segment separately.
+gap_policy = "segment"
 
 [train]
 start = "2022-01-01T00:00:00Z"
