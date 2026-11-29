@@ -1,16 +1,20 @@
 """Local setup check. Research experiments will be added in later milestones."""
 
 import argparse
+import json
 import platform
+import sqlite3
 import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
-from trading_game.data_plan import HOUR, DataError, DataPlan, utc_text
+from trading_game.collector import collection_logger, collection_status, sync_history
+from trading_game.data_plan import HOUR, DataError, DataPlan, parse_utc, utc_text
 from trading_game.market_data import fetch_dataset, verify_dataset
 
 DEFAULT_CONFIG = Path("configs/btc_usd_hourly.toml")
 DEFAULT_DATASET = Path("data/btc-usd-hourly-v2")
+DEFAULT_COLLECTION = Path("data/btc-usd-continuous/history.sqlite3")
 
 
 def main() -> int:
@@ -31,13 +35,38 @@ def main() -> int:
     verify_command.add_argument(
         "--reference", type=Path, help="Compare with a teammate's snapshot fingerprints"
     )
+    collect_command = commands.add_parser(
+        "collect-data",
+        help="Catch up the growing BTC-USD history once; safe to schedule repeatedly",
+    )
+    collect_command.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    collect_command.add_argument(
+        "--start", help="Initial UTC hour; defaults to the fixed plan's end"
+    )
+    collect_command.add_argument("--database", type=Path, default=DEFAULT_COLLECTION)
+    collect_command.add_argument("--log-file", type=Path, help="Write rotating background-job logs")
+    status_command = commands.add_parser(
+        "collection-status", help="Inspect growing history offline"
+    )
+    status_command.add_argument("--database", type=Path, default=DEFAULT_COLLECTION)
     args = parser.parse_args()
+    logger = collection_logger(args.log_file) if getattr(args, "log_file", None) else None
 
     if sys.version_info[:2] != (3, 12):
         print("Setup failed: this project uses Python 3.12. Run uv sync --locked.", file=sys.stderr)
         return 1
 
     try:
+        if args.command in ("collect-data", "collection-status"):
+            if args.command == "collect-data":
+                start = parse_utc(args.start) if args.start else DataPlan.read(args.config).end
+                report = sync_history(args.database, start)
+            else:
+                report = collection_status(args.database)
+            print(json.dumps(report, indent=2))
+            if logger:
+                logger.info(json.dumps(report, separators=(",", ":")))
+            return 0
         project_version = version("evolving-trading-agents")
     except PackageNotFoundError:
         print("Setup failed: install the project with uv sync --locked.", file=sys.stderr)
@@ -85,7 +114,9 @@ def main() -> int:
             file=sys.stderr,
         )
         return 2
-    except (DataError, OSError, ValueError, KeyError) as error:
+    except (DataError, OSError, ValueError, KeyError, sqlite3.Error) as error:
+        if logger:
+            logger.exception("Collection failed; the next scheduled run will retry")
         print(f"Data error: {error}", file=sys.stderr)
         return 2
 

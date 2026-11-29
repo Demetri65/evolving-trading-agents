@@ -8,6 +8,8 @@ The shared development setup and historical-data pipeline are implemented. Tradi
 - [x] Add the historical BTC-USD market-data pipeline, quality checks, and separate split files.
 - [x] Verify a real Coinbase snapshot and record fingerprints and approved gap segmentation. See [Snapshot receipt](DATA_SNAPSHOT.json).
 - [ ] Both teammates verify matching snapshot fingerprints before combining research results.
+- [x] Add incremental hourly BTC-USD collection, interruption recovery, gap retries, and a macOS background-job installer.
+- [ ] Move the repository to the Mac mini and verify its scheduled collection, sleep settings, and restart behavior. See [Mac mini setup](MAC_MINI_COLLECTOR.md). SSH setup is deferred.
 - [ ] Implement the trend-following, mean-reversion, and breakout baseline policy families.
 - [ ] Specify shared-capital allocator, costs, accounting and limits.
 - [ ] Implement pairwise payoff experiments and deviation-gain metrics.

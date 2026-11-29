@@ -5,7 +5,7 @@ Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared Python environment, historical BTC-USD downloader, chronological data splits, and data-quality checks are implemented. **Trading strategies, the capital-allocation game, evolutionary experiments, and forward/live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
+The shared Python environment, historical BTC-USD downloader, chronological data splits, data-quality checks, and incremental data collector are implemented. A macOS background-job installer is ready for the designated Mac mini; it has not been activated there. **Trading strategies, the capital-allocation game, evolutionary experiments, and forward/live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
 
 ## Run it on your computer
 
@@ -60,6 +60,17 @@ This downloads hourly **BTC-USD** candles from Coinbase Advanced Trade's public 
 Read the [data protocol](docs/DATA_PROTOCOL.md) for the exact boundaries, source records, quality checks, and rules for keeping future information out of decisions. The downloader retains original responses and checksums, does not overwrite existing snapshots, and marks missing hours as breaks between continuous segments instead of filling them. Use `load_segments` for later strategy inputs. A verified dataset is not evidence that a trading strategy is profitable.
 
 The [verified snapshot receipt](docs/DATA_SNAPSHOT.json) records **42,347 actual hourly candles** and **13 missing hours** across the planned periods. Each split has two continuous segments. The reference check compares your plan and normalized CSV fingerprints with that snapshot. If they differ, retain the new files and investigate the difference before combining results. The receipt contains quality counts and fingerprints, not trading results or the raw market dataset.
+
+## Keep collecting new Bitcoin history
+
+```sh
+uv run --locked trading-game collect-data
+uv run --locked trading-game collection-status
+```
+
+`collect-data` catches up once, then exits. Repeating it appends newly completed hours without duplicating them. The growing history starts on **1 November 2026**, immediately after the fixed research snapshot ends. It is stored separately in `data/btc-usd-continuous/history.sqlite3`; the research splits and their fingerprints stay unchanged. Missing hours remain gaps, and interrupted downloads resume automatically.
+
+For automatic collection every five minutes on the Mac mini, follow [Mac mini collection setup](docs/MAC_MINI_COLLECTOR.md). The installer runs on the mini itself, so the repository can be moved there later without copying this MacBook's Python environment or needing SSH now. Downloaded data is local to the collecting machine and is not synchronized through GitHub. Collection alone does not run a trading strategy or count as a forward experiment.
 
 ## Check your work
 
@@ -117,7 +128,8 @@ The proposal allows forward shadow trading when a capped spot pilot is unavailab
 
 ## Structure
 
-- `trading_game/`: setup CLI, public candle downloader, quality checks, and chronological split loader.
+- `trading_game/`: setup CLI, public candle downloader, incremental collector, quality checks, and chronological split loader.
+- `scripts/`: Mac mini background-job installer, preview and removal.
 - `configs/`: versioned historical-data plan; trading/evolution settings remain undecided.
 - `data/`: placeholder for data; generated/downloaded files ignored.
 - `results/`: placeholder for measured outputs; no results yet.

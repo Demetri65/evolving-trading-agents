@@ -85,6 +85,18 @@ Candle prices and volume do not reveal historical bid/ask spreads, available ord
 
 **Forward testing starts only after the relevant policies and evaluation rules are frozen and new prices arrive.** Downloading a recent historical period later does not make it a forward test. The historical holdout is an additional check, not a substitute for the submitted proposal's forward feed/shadow-trading stage.
 
+## Growing history alongside frozen experiments
+
+The owner requested continuous collection on a Mac mini on 29 November 2026, with transfer deferred until that machine is ready. `collect-data` maintains a separate SQLite database beginning at the fixed plan's exclusive end, 1 November 2026. It does not extend or overwrite train/validation/test files. Explicit `--start` is available for a separate new database; an existing database rejects a changed start.
+
+The Mac job checks every five minutes. Only whole, completed hours are requested, with a two-minute publication allowance. The API's 350-candle limit and existing HTTP retries apply. Each successful page commits independently; after interruption, collection resumes with a 24-hour overlap, discards identical timestamp duplicates, and preserves omissions as segment breaks. Recent gaps are retried each scheduled run; older gaps in the growing database are retried daily. The original snapshot's 13 gaps stay documented in that immutable version. No missing record is synthesized, and catch-up is limited to records Coinbase actually serves.
+
+Original response bytes, request URLs, SHA-256 hashes and actual UTC receipt times are stored in the database. `candles.first_request` links each row to the request that first supplied its accepted values. Source revisions are recorded in `revisions` with a link to their original response; they do not silently overwrite the first observed values. A growing database is not a frozen experiment input. Future experiment exports must fix the data version and explicitly resolve any recorded revisions.
+
+For eventual forward policies, an hour's closing time is only the earliest possible availability. A record first received later, including a recovered gap, cannot be used before its stored receipt time. Decisions, policy freezes, and execution are not implemented by this collector. Backfilling after downtime reconstructs available history; it does not recreate missed real-time decisions or fills.
+
+See [Mac mini collection setup](MAC_MINI_COLLECTOR.md) for scheduling, status, logging and transfer instructions. The Mac mini job remains uninstalled until that machine is available.
+
 ## Sources
 
 - Submitted proposal: *Evolving Trading Agents in Real Crypto Markets*, Lopez and Mangalapalli, 17 October 2026, sections 3–6.
