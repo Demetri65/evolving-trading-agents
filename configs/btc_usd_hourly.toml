@@ -1,0 +1,17 @@
+# Chosen before strategy evaluation. Ends are exclusive; all times are UTC.
+# The proposal fixes BTC-USD and chronology, but does not prescribe these dates or interval.
+source = "coinbase_advanced_trade_public"
+product = "BTC-USD"
+granularity = "ONE_HOUR"
+
+[train]
+start = "2022-01-01T00:00:00Z"
+end = "2025-01-01T00:00:00Z"
+
+[validation]
+start = "2025-01-01T00:00:00Z"
+end = "2026-01-01T00:00:00Z"
+
+[test]
+start = "2026-01-01T00:00:00Z"
+end = "2026-11-01T00:00:00Z"

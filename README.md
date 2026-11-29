@@ -5,7 +5,7 @@ Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared Python environment and setup check are implemented. **Research experiments, trading logic, market data, and live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
+The shared Python environment, historical BTC-USD downloader, chronological data splits, and data-quality checks are implemented. **Trading strategies, the capital-allocation game, evolutionary experiments, and forward/live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
 
 ## Run it on your computer
 
@@ -42,10 +42,22 @@ The first sync downloads the pinned Python **3.12.16** if needed and creates a p
 Setup OK
 Python: 3.12.16
 Project: evolving-trading-agents 0.1.0
-Stage: environment setup. Trading experiments are not implemented yet.
+Stage: setup and historical data. Trading experiments are not implemented yet.
 ```
 
 This checks installation. It does not download market data, run a trading experiment, or place orders. No API keys, exchange account, GPU, or paid service are needed for this step.
+
+## Prepare Bitcoin data
+
+```sh
+uv run --locked trading-game data-plan
+uv run --locked trading-game fetch-data
+uv run --locked trading-game verify-data
+```
+
+This downloads hourly **BTC-USD** candles from Coinbase Advanced Trade's public market-data endpoint. Development uses **2022–2024**, validation uses **2025**, and **January–October 2026** is reserved for final historical testing. All periods use UTC and remain in time order. The proposal's forward live-feed test is a separate later step.
+
+Read the [data protocol](docs/DATA_PROTOCOL.md) for the exact boundaries, source records, quality checks, and rules for keeping future information out of decisions. The downloader retains original responses and checksums, does not overwrite existing snapshots, and reports missing hours instead of filling them. A complete dataset is not evidence that a trading strategy is profitable.
 
 ## Check your work
 
@@ -94,11 +106,11 @@ The proposal allows forward shadow trading when a capped spot pilot is unavailab
 
 ## Structure
 
-- `trading_game/`: installed Python package and setup-check command; research implementation comes next.
-- `configs/`: placeholder for team-agreed experiment configurations.
+- `trading_game/`: setup CLI, public candle downloader, quality checks, and chronological split loader.
+- `configs/`: versioned historical-data plan; trading/evolution settings remain undecided.
 - `data/`: placeholder for data; generated/downloaded files ignored.
 - `results/`: placeholder for measured outputs; no results yet.
-- `tests/`: installation smoke test; trading tests will arrive with their implementations.
+- `tests/`: installation, data-integrity, split-boundary, and information-timing tests.
 - `pyproject.toml`, `uv.lock`, `.python-version`: shared package, tool, and Python versions.
 - `.github/workflows/checks.yml`: automatic setup and code checks on three operating systems.
 - `docs/TODO.md`: proposal-derived checklist.
