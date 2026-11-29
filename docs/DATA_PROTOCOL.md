@@ -29,7 +29,7 @@ After the shared environment setup, run from the repository root:
 ```sh
 uv run --locked trading-game data-plan
 uv run --locked trading-game fetch-data
-uv run --locked trading-game verify-data
+uv run --locked trading-game verify-data --reference docs/DATA_SNAPSHOT.json
 ```
 
 The download makes sequential, bounded requests. It waits one second between pages and retries temporary network/server errors and rate limits. It requests at most 350 hourly buckets per page, respecting Coinbase's documented maximum. A multi-year download may take several minutes.
@@ -44,6 +44,21 @@ The default output is `data/btc-usd-hourly-v2/`. It contains:
 Generated data stays outside Git. An existing snapshot is never overwritten. Reuse it with `verify-data`, or select a new `--output data/another-snapshot` for a fresh download. On an interrupted or failed download, inspect its manifest and retain it for diagnosis; retry into a new output directory. Resume of a partial download is not implemented.
 
 `verify-data` is offline. It checks saved files and row validity, not investment performance. Data retrieval timestamps describe when these historical records were downloaded, not when they were originally published. An exchange can revise historical records; compare fingerprints before pooling results from different downloads.
+
+The `--reference` option compares the saved plan and each normalized split's SHA-256 fingerprint against the checked-in [snapshot receipt](DATA_SNAPSHOT.json). Different retrieval times are expected, but different normalized data must be investigated. Without `--reference`, verification checks the snapshot's own integrity and source derivation only.
+
+## Verified source coverage
+
+The 29 November 2026 snapshot was downloaded from the public endpoint and verified against all 122 preserved responses. The three gaps were also requested directly; no missing bars were recovered. Only data quality was evaluated.
+
+| Split | Actual hourly records | Missing hours | Continuous segments |
+| --- | ---: | ---: | ---: |
+| Train | 26,301 | 3 | 2 |
+| Validation | 8,755 | 5 | 2 |
+| Reserved test | 7,291 | 5 | 2 |
+| Total | 42,347 | 13 | 6 |
+
+Missing intervals, with exclusive ends: 2023-03-04 18:00–21:00 UTC, 2025-10-25 16:00–21:00 UTC, and 2026-05-08 02:00–07:00 UTC. These are observed omissions from the source; the pipeline does not infer their cause. The snapshot is explicitly `complete_with_gaps` under the approved segmentation policy. Initial strict-mode data and direct gap-recheck responses were preserved locally as separate evidence.
 
 ## Quality and information timing
 

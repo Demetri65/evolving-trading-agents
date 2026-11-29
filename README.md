@@ -52,12 +52,14 @@ This checks installation. It does not download market data, run a trading experi
 ```sh
 uv run --locked trading-game data-plan
 uv run --locked trading-game fetch-data
-uv run --locked trading-game verify-data
+uv run --locked trading-game verify-data --reference docs/DATA_SNAPSHOT.json
 ```
 
 This downloads hourly **BTC-USD** candles from Coinbase Advanced Trade's public market-data endpoint. Development uses **2022–2024**, validation uses **2025**, and **January–October 2026** is reserved for final historical testing. All periods use UTC and remain in time order. The proposal's forward live-feed test is a separate later step.
 
 Read the [data protocol](docs/DATA_PROTOCOL.md) for the exact boundaries, source records, quality checks, and rules for keeping future information out of decisions. The downloader retains original responses and checksums, does not overwrite existing snapshots, and marks missing hours as breaks between continuous segments instead of filling them. Use `load_segments` for later strategy inputs. A verified dataset is not evidence that a trading strategy is profitable.
+
+The [verified snapshot receipt](docs/DATA_SNAPSHOT.json) records **42,347 actual hourly candles** and **13 missing hours** across the planned periods. Each split has two continuous segments. The reference check compares your plan and normalized CSV fingerprints with that snapshot. If they differ, retain the new files and investigate the difference before combining results. The receipt contains quality counts and fingerprints, not trading results or the raw market dataset.
 
 ## Check your work
 
