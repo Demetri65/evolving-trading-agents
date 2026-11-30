@@ -208,11 +208,14 @@ class PaperAccount:
         requests: dict[str, Decimal | None],
         *,
         decision_at: int | None = None,
+        reset_seats: frozenset[str] = frozenset(),
     ) -> tuple[Allocation, list[Fill]]:
         self._check_time(timestamp)
         if timestamp <= self._last_rebalance:
             raise DataError("An account may rebalance only once at each timestamp.")
         amount(price, "execution reference price", positive=True)
+        if not reset_seats <= set(SEATS) or (reset_seats and decision_at is None):
+            raise DataError("A seat transition requires valid seats and a delayed policy decision.")
         if decision_at is None:
             if any(value is not None for value in requests.values()):
                 raise DataError("A policy request needs its decision timestamp.")
@@ -259,7 +262,12 @@ class PaperAccount:
 
         # Sells settle into the shared cash pool before any purchase is funded.
         for seat in SEATS:
-            fill(seat, "sell", max(ZERO, positions[seat] - targets[seat]))
+            quantity = (
+                positions[seat]
+                if seat in reset_seats
+                else max(ZERO, positions[seat] - targets[seat])
+            )
+            fill(seat, "sell", quantity)
         buys = {seat: max(ZERO, targets[seat] - positions[seat]) for seat in SEATS}
         buy_unit_cost = price * (ONE + slip_rate) * (ONE + fee_rate)
         total_cost = sum(buys.values()) * buy_unit_cost

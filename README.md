@@ -5,7 +5,7 @@ Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared environment, data pipeline, three seed policies and shared paper account are implemented. Instructor feedback adds **proportional versus uniform allocation experiments, empirical payoff/deviation analysis, replicator population dynamics and a prospective fixed-pair shadow pilot**. Forward shadow trading is the primary evaluation; all money remains simulated. **The four-condition scheduler, evaluated mutation and final forward study remain to be built.** The Mac mini collector and shadow pilot have not been activated there. This repository follows the supplied proposal and preserves teammates' responsibilities. See [the revised research protocol](docs/RESEARCH_PROTOCOL.md) and [how the references inform the code](docs/RESEARCH_REFERENCES.md).
+The shared environment, data pipeline, three seed policies and shared paper account are implemented. Instructor feedback adds **proportional versus uniform allocation experiments, empirical payoff/deviation analysis, replicator population dynamics and a prospective fixed-pair shadow pilot**. Forward shadow trading is the primary evaluation; all money remains simulated. **The four-condition scheduler, evaluated parameter mutation and forward study adapter are implemented. The primary forward study has not been started.** The Mac mini collector and shadow pilot have not been activated there. This repository follows the supplied proposal and preserves teammates' responsibilities. See [the revised research protocol](docs/RESEARCH_PROTOCOL.md) and [how the references inform the code](docs/RESEARCH_REFERENCES.md).
 
 ## Run it on your computer
 
@@ -42,7 +42,7 @@ The first sync downloads the pinned Python **3.12.16** if needed and creates a p
 Setup OK
 Python: 3.12.16
 Project: evolving-trading-agents 0.1.0
-Stage: data, seed policies and paper accounting. Evolution is not implemented yet.
+Stage: four-condition paper experiments and evaluated parameter mutation.
 ```
 
 This checks installation. It does not download market data, run a trading experiment, or place orders. No API keys, exchange account, GPU, or paid service are needed for this step.
@@ -89,7 +89,7 @@ The proposal starts the population with these three families:
 | Mean-reversion | Request BTC after an unusually large dip relative to the preceding day's prices; stop requesting it after recovery to that average. |
 | Breakout | Request BTC when a completed close exceeds the previous week's high; stop requesting it when the close falls below the previous day's low. |
 
-These are **untuned starting policies**, recorded in [baseline settings](configs/baseline_policies.toml). Autonomous agents can use these rules to decide without human intervention. Selection and evaluated mutation will later determine which policies persist and which changed versions enter the population. The proposal leaves the mutation mechanism open, including whether it uses parameters or generated code. No strategy-writing AI or evolution engine is implemented in this step.
+These are **untuned starting policies**, recorded in [baseline settings](configs/baseline_policies.toml). Autonomous agents can use these rules to decide without human intervention. The four-condition experiment now updates population shares and evaluates bounded parameter mutations before admission. The proposal leaves the mutation mechanism open; this implementation uses versioned parameter variants, with no code-writing model or paid API. See [the evolution protocol](docs/EVOLUTION_PROTOCOL.md).
 
 Read [the strategy protocol](docs/STRATEGY_PROTOCOL.md) for exact rules, research context, timing, gap handling, and the distinction between a request and a filled trade. The preview computes no profits and does not run policies on validation or test data.
 
@@ -127,7 +127,31 @@ uv run --locked trading-game shadow-step
 
 Initialize only when ready to start a new prospective window. Each step records the actual observation time and public quote; decisions execute later with modeled costs. Missed hours never receive backdated trades. Configuration/code changes require a fresh pilot, and the SQLite journal preserves restart state and simulated fills. These commands do not install a background service. The existing Mac mini installer schedules collection only.
 
-This is a **fixed-pair infrastructure pilot**, not the completed four-condition experiment. It contains no exchange account or real-order path. Read [the forward protocol](docs/FORWARD_PROTOCOL.md) before activation. The full study must freeze selection/mutation rules and run matched conditions in a new shared observation window.
+This is a **fixed-pair infrastructure pilot**, not the completed four-condition experiment. It contains no exchange account or real-order path. Read [the forward protocol](docs/FORWARD_PROTOCOL.md) before activation. The full four-condition adapter is now available below; its primary observation window has not been started.
+
+## Run the four-condition experiment
+
+```sh
+uv run --locked trading-game experiment-plan
+uv run --locked trading-game experiment-run --max-rounds 4 --output results/four-condition-check
+uv run --locked python scripts/audit_experiment.py results/four-condition-check
+```
+
+This compares fixed agents, a fixed mixture, selection only, and selection plus evaluated parameter mutation. The default is 24 paper accounts: four conditions, two allocation rules and three paired random seeds. Each starts with its own simulated $10,000 shared pool and keeps its wealth across weekly population updates. All conditions see the same prices and costs. New variants must pass past-only screening and a later admission window before entering the population. Changing a seat's policy incurs modeled exit and entry costs.
+
+Outputs include `report.md`, `comparison.csv`, all trades/account valuations and a log of population shares, payoff tables and admitted/rejected candidates. The four-round command is a bounded development check; omit `--max-rounds` for all training history. Validation and final historical testing remain reserved. See [the full evolution protocol](docs/EVOLUTION_PROTOCOL.md).
+
+The [recorded development check](docs/EVOLUTION_RESULTS.md) ran four weekly rounds and 24 paper accounts. Two of 24 candidate evaluations led to admission, representing the same distinct variant under the two allocators. All four conditions had negative average returns in this window; mutation did not improve on selection alone. The [verification receipt](docs/EVOLUTION_SMOKE.json) preserves the settings, audit and reproducibility evidence.
+
+The new primary forward adapter freezes and runs all four conditions together:
+
+```sh
+uv run --locked trading-game experiment-forward-init --days 28
+uv run --locked trading-game experiment-forward-step
+uv run --locked trading-game experiment-forward-report
+```
+
+Initialize only when ready to collect a new common forward window. Collection must supply enough past context first; repeat collection and the observation step on the same machine. No background service, Mac mini trial or real-money trading is activated by this code change. The older `shadow-*` commands remain available for the simpler fixed-pair infrastructure pilot.
 
 ## Check your work
 
@@ -187,7 +211,7 @@ Following instructor feedback, forward shadow trading is the primary evaluation.
 
 - `trading_game/`: data collection, policies, allocation/accounting, historical empirical games, replicator analysis and the fixed-pair forward paper adapter.
 - `scripts/`: Mac mini background-job installer, preview and removal.
-- `configs/`: versioned historical-data plan, untuned seed-policy settings and paper-account assumptions; evolution settings remain undecided.
+- `configs/`: versioned historical-data plan, untuned seed-policy settings and paper-account assumptions; weekly selection, bounded mutation and admission settings.
 - `data/`: placeholder for data; generated/downloaded files ignored.
 - `results/`: generated signal traces and paper runs, ignored by Git.
 - `tests/`: installation, data-integrity, split-boundary, and information-timing tests.

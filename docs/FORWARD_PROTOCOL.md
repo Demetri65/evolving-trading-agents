@@ -4,7 +4,7 @@
 
 ## Implemented fixed-pair pilot
 
-The pilot connects the two seed policies, shared allocator and reconciled ledger to observations collected in real time. It validates infrastructure before the full four-condition comparison. It is not a completed selection/mutation experiment and cannot produce the final project claim.
+The pilot connects the two seed policies, shared allocator and reconciled ledger to observations collected in real time. It validates infrastructure before the full four-condition comparison. It cannot produce the final four-condition project claim. The complete comparison adapter is now described in the [evolution protocol](EVOLUTION_PROTOCOL.md); use `experiment-forward-*` for that study.
 
 Run on the machine that will remain awake, after its collector has caught up:
 
@@ -34,4 +34,4 @@ At the frozen end time, new observations stop. Remaining BTC is marked at the la
 
 ## Before the primary study
 
-Implement and freeze the four-condition scheduler, evaluated mutation and admission, update cadence, seat transitions and matched benchmarks. Start a fresh common observation window afterward. Compare all conditions on identical available observations and costs, report downtime and missing observations, and retain losing runs. The pilot manifest explicitly records `four_condition_study_ready = false` until that distinct stage is built. See [research protocol](RESEARCH_PROTOCOL.md).
+The four-condition scheduler, evaluated mutation/admission, update cadence, costed seat transitions and matched benchmarks are implemented. Review their versioned settings and start a fresh common observation window on the collecting machine when ready. Compare all conditions on identical available observations and costs, report downtime and missing observations, and retain losing runs. The pilot manifest explicitly records `four_condition_study_ready = false` until that distinct stage is built. See [research protocol](RESEARCH_PROTOCOL.md).

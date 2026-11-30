@@ -1,4 +1,4 @@
-"""Local setup check. Research experiments will be added in later milestones."""
+"""Command-line entry points for data and simulated research experiments."""
 
 import argparse
 import json
@@ -21,6 +21,7 @@ DEFAULT_DATASET = Path("data/btc-usd-hourly-v2")
 DEFAULT_COLLECTION = Path("data/btc-usd-continuous/history.sqlite3")
 DEFAULT_POLICIES = Path("configs/baseline_policies.toml")
 DEFAULT_ACCOUNT = Path("configs/paper_account.toml")
+DEFAULT_EXPERIMENT = Path("configs/experiment.toml")
 
 
 def main() -> int:
@@ -96,6 +97,33 @@ def main() -> int:
     )
     shadow_tick.add_argument("--output", type=Path, default=Path("results/forward-pilot-v1"))
     shadow_tick.add_argument("--database", type=Path, default=DEFAULT_COLLECTION)
+    for name, help_text in (
+        ("experiment-plan", "Show frozen four-condition and mutation settings"),
+        ("experiment-run", "Run four conditions with past-only mutation on training history"),
+        ("experiment-forward-init", "Freeze all four conditions for a forward paper study"),
+    ):
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("--experiment", type=Path, default=DEFAULT_EXPERIMENT)
+        command.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
+        command.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
+        if name == "experiment-run":
+            command.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+            command.add_argument("--output", type=Path, default=Path("results/four-conditions-v1"))
+            command.add_argument(
+                "--max-rounds", type=int, help="Bound an explicitly labeled development smoke run"
+            )
+        if name == "experiment-forward-init":
+            command.add_argument("--output", type=Path, default=Path("results/forward-study-v1"))
+            command.add_argument("--days", type=int, default=28)
+    forward_step = commands.add_parser(
+        "experiment-forward-step", help="Observe all conditions once with paper money"
+    )
+    forward_step.add_argument("--output", type=Path, default=Path("results/forward-study-v1"))
+    forward_step.add_argument("--database", type=Path, default=DEFAULT_COLLECTION)
+    forward_report = commands.add_parser(
+        "experiment-forward-report", help="Read the latest forward comparison"
+    )
+    forward_report.add_argument("--output", type=Path, default=Path("results/forward-study-v1"))
     args = parser.parse_args()
     logger = collection_logger(args.log_file) if getattr(args, "log_file", None) else None
 
@@ -104,6 +132,86 @@ def main() -> int:
         return 1
 
     try:
+        if args.command == "experiment-plan":
+            from dataclasses import asdict
+
+            from trading_game.evolution import (
+                COMMON_WARMUP,
+                CONDITIONS,
+                GRIDS,
+                ExperimentConfig,
+                Member,
+            )
+
+            config = ExperimentConfig.read(args.experiment)
+            print(
+                "Paper money only. Mutation changes bounded parameters within the three families."
+            )
+            print(
+                json.dumps(
+                    plain(
+                        {
+                            "conditions": CONDITIONS,
+                            "settings": asdict(config),
+                            "initial_members": [
+                                Member(p).spec() for p in load_policies(args.policies)
+                            ],
+                            "mutation_grids": GRIDS,
+                            "common_warmup": COMMON_WARMUP,
+                            "required_past_hours": config.history_hours,
+                            "account": asdict(PaperConfig.read(args.account)),
+                        }
+                    ),
+                    indent=2,
+                )
+            )
+            return 0
+        if args.command == "experiment-run":
+            from trading_game.experiment import run_experiment
+
+            report = run_experiment(
+                args.dataset,
+                args.policies,
+                args.account,
+                args.experiment,
+                args.output,
+                max_rounds=args.max_rounds,
+            )
+            print(
+                f"Completed {report['rounds']} rounds across {report['accounts']} paper accounts."
+            )
+            print(
+                f"Admitted {report['mutations_admitted']} of "
+                f"{report['mutation_evaluations']} evaluated candidates."
+            )
+            print("Historical development only. This is not the primary forward evaluation.")
+            print(f"Saved to {args.output}")
+            return 0
+        if args.command in (
+            "experiment-forward-init",
+            "experiment-forward-step",
+            "experiment-forward-report",
+        ):
+            from trading_game.forward_experiment import (
+                forward_report,
+                forward_step,
+                initialize_forward,
+            )
+
+            if args.command == "experiment-forward-init":
+                report = initialize_forward(
+                    args.output, args.policies, args.account, args.experiment, days=args.days
+                )
+            elif args.command == "experiment-forward-step":
+                event = forward_step(args.output, args.database)
+                report = {k: event[k] for k in ("status", "phase", "observed_at") if k in event}
+                if event.get("round"):
+                    report["round"] = event["round"]["round"]
+            else:
+                report = forward_report(args.output)
+            print("All conditions use paper money. No real orders.")
+            print(json.dumps(report, indent=2))
+            return 0
         project_version = version("evolving-trading-agents")
     except PackageNotFoundError:
         print("Setup failed: install the project with uv sync --locked.", file=sys.stderr)
@@ -199,9 +307,7 @@ def main() -> int:
             print("Setup OK")
             print(f"Python: {platform.python_version()}")
             print(f"Project: evolving-trading-agents {project_version}")
-            print(
-                "Stage: data, seed policies and paper accounting. Evolution is not implemented yet."
-            )
+            print("Stage: four-condition paper experiments and evaluated parameter mutation.")
             return 0
         if args.command == "data-plan":
             plan = DataPlan.read(args.config)
