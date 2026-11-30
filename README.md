@@ -5,7 +5,7 @@ Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared Python environment, historical BTC-USD downloader, chronological data splits, data-quality checks, and incremental data collector are implemented. A macOS background-job installer is ready for the designated Mac mini; it has not been activated there. **Trading strategies, the capital-allocation game, evolutionary experiments, and forward/live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
+The shared Python environment, historical BTC-USD downloader, chronological data splits, data-quality checks, incremental collector, and three seed trading policies are implemented. A macOS background-job installer is ready for the designated Mac mini; it has not been activated there. **The capital-allocation game, execution/cost accounting, strategy training and mutation, evolutionary experiments, and forward/live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
 
 ## Run it on your computer
 
@@ -42,7 +42,7 @@ The first sync downloads the pinned Python **3.12.16** if needed and creates a p
 Setup OK
 Python: 3.12.16
 Project: evolving-trading-agents 0.1.0
-Stage: setup and historical data. Trading experiments are not implemented yet.
+Stage: data and seed policies. Trading experiments are not implemented yet.
 ```
 
 This checks installation. It does not download market data, run a trading experiment, or place orders. No API keys, exchange account, GPU, or paid service are needed for this step.
@@ -71,6 +71,27 @@ uv run --locked trading-game collection-status
 `collect-data` catches up once, then exits. Repeating it appends newly completed hours without duplicating them. The growing history starts on **1 November 2026**, immediately after the fixed research snapshot ends. It is stored separately in `data/btc-usd-continuous/history.sqlite3`; the research splits and their fingerprints stay unchanged. Missing hours remain gaps, and interrupted downloads resume automatically.
 
 For automatic collection every five minutes on the Mac mini, follow [Mac mini collection setup](docs/MAC_MINI_COLLECTOR.md). The installer runs on the mini itself, so the repository can be moved there later without copying this MacBook's Python environment or needing SSH now. Downloaded data is local to the collecting machine and is not synchronized through GitHub. Collection alone does not run a trading strategy or count as a forward experiment.
+
+## Run the three starting strategies
+
+```sh
+uv run --locked trading-game strategy-plan
+uv run --locked trading-game strategy-preview
+```
+
+Run the preview after preparing the historical dataset. It writes exposure requests for **the training period only** under `results/baseline-preview-v1/`. It refuses to overwrite a previous preview; choose a new `--output` directory for another run. Each CSV records when a decision is made, its continuous segment, whether enough data is available, and the requested exposure. Saved configurations and fingerprints make the trace reproducible.
+
+The proposal starts the population with these three families:
+
+| Family | Starting rule |
+| --- | --- |
+| Trend-following | Request BTC exposure when the last day's average price exceeds the last week's average. |
+| Mean-reversion | Request BTC after an unusually large dip relative to the preceding day's prices; stop requesting it after recovery to that average. |
+| Breakout | Request BTC when a completed close exceeds the previous week's high; stop requesting it when the close falls below the previous day's low. |
+
+These are **untuned starting policies**, recorded in [baseline settings](configs/baseline_policies.toml). Autonomous agents can use these rules to decide without human intervention. Selection and evaluated mutation will later determine which policies persist and which changed versions enter the population. The proposal leaves the mutation mechanism open, including whether it uses parameters or generated code. No strategy-writing AI or evolution engine is implemented in this step.
+
+Read [the strategy protocol](docs/STRATEGY_PROTOCOL.md) for exact rules, research context, timing, gap handling, and the distinction between a request and a filled trade. The preview computes no profits and does not run policies on validation or test data.
 
 ## Check your work
 
@@ -128,9 +149,9 @@ The proposal allows forward shadow trading when a capped spot pilot is unavailab
 
 ## Structure
 
-- `trading_game/`: setup CLI, public candle downloader, incremental collector, quality checks, and chronological split loader.
+- `trading_game/`: setup CLI, public candle downloader, incremental collector, quality checks, chronological split loader, seed policies and training-only signal preview.
 - `scripts/`: Mac mini background-job installer, preview and removal.
-- `configs/`: versioned historical-data plan; trading/evolution settings remain undecided.
+- `configs/`: versioned historical-data plan and untuned seed-policy settings; capital, execution and evolution settings remain undecided.
 - `data/`: placeholder for data; generated/downloaded files ignored.
 - `results/`: placeholder for measured outputs; no results yet.
 - `tests/`: installation, data-integrity, split-boundary, and information-timing tests.
