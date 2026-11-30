@@ -1,6 +1,6 @@
 # Project checklist
 
-The shared development setup, historical-data pipeline and three seed policies are implemented. Capital allocation, execution/accounting, policy training, evolution and evaluation work remain open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
+Shared setup, data, seed policies and the offline shared-capital paper account are implemented. Policy tuning, pairwise/evolutionary experiments and forward/live execution remain open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
 
 - [x] Set up the shared Python environment, locked dependencies, setup check, and repository workflow. See [README](../README.md) and [Contributing](../CONTRIBUTING.md).
 - [ ] Both teammates confirm `uv run --locked trading-game check-setup` succeeds on their own computer.
@@ -12,7 +12,8 @@ The shared development setup, historical-data pipeline and three seed policies a
 - [ ] Move the repository to the Mac mini and verify its scheduled collection, sleep settings, and restart behavior. See [Mac mini setup](MAC_MINI_COLLECTOR.md). SSH setup is deferred.
 - [x] Implement the trend-following, mean-reversion, and breakout baseline policy families with versioned settings and a training-only signal preview. See [Strategy protocol](STRATEGY_PROTOCOL.md).
 - [ ] Define and run train-only policy tuning; use validation for predeclared choices and keep the final historical test reserved.
-- [ ] Specify shared-capital allocator, costs, accounting and limits.
+- [x] Implement the shared-capital allocator, paper costs, reconciled accounting and fixed simulated limits. See [Paper protocol](PAPER_PROTOCOL.md).
+- [ ] Calibrate execution assumptions against available quotes/fills and the actual Coinbase account fee tier before any live pilot or execution-accuracy claim.
 - [ ] Implement pairwise payoff experiments and deviation-gain metrics.
 - [ ] Add the four conditions: fixed agents, fixed mixture, selection only, selection + mutation.
 - [ ] Evaluate new variants before admission.
@@ -27,4 +28,4 @@ The shared development setup, historical-data pipeline and three seed policies a
 
 Week 1: exchange feed and baselines. Week 2: allocator and payoff experiments. Weeks 3–4: selection, mutation and forward trials. Week 5: capped spot pilot if feasible. Final: analysis, report and demo.
 
-These are relative milestones, not calendar deadlines. Capital limits, cadence, cost settings, mutation rules and safety controls remain team decisions; none are invented here.
+These are relative milestones, not calendar deadlines. Versioned paper limits and execution assumptions are recorded in the paper protocol. Actual live limits/costs, mutation rules and execution controls remain separate decisions; simulation settings are not live-trading authorization.

@@ -1,0 +1,13 @@
+# Simulated capital only. These values do not authorize real orders or deposits.
+# Fee/slippage rates are scenario assumptions, not a verified Coinbase account quote.
+schema_version = 1
+initial_cash_usd = 10000.0
+shared_exposure_cap_usd = 8000.0
+per_agent_exposure_cap_usd = 6000.0
+cash_reserve_usd = 2000.0
+fee_bps = 60.0
+slippage_bps = 5.0
+btc_step = 0.00000001
+execution_delay_hours = 1
+agent_a = "trend_following"
+agent_b = "mean_reversion"

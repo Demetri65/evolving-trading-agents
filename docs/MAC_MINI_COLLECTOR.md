@@ -15,13 +15,7 @@ git clone https://github.com/Demetri65/evolving-trading-agents.git
 cd evolving-trading-agents
 ```
 
-While PR #1 is still open, select its branch before continuing:
-
-```sh
-git switch data/btc-usd-history-splits
-```
-
-Once the PR is merged, use `main` instead. Install a fresh environment on the mini; do not copy the MacBook's `.venv`:
+The data and seed-policy work is merged into `main`. Install a fresh environment on the mini; do not copy the MacBook's `.venv`:
 
 ```sh
 uv sync --locked

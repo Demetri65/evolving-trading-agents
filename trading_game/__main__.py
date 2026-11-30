@@ -8,9 +8,11 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
+from trading_game.accounting import PaperConfig
 from trading_game.collector import collection_logger, collection_status, sync_history
 from trading_game.data_plan import HOUR, DataError, DataPlan, parse_utc, utc_text
 from trading_game.market_data import fetch_dataset, verify_dataset
+from trading_game.paper_replay import plain, replay_training
 from trading_game.strategies import load_policies
 from trading_game.strategy_preview import preview_strategies
 
@@ -18,6 +20,7 @@ DEFAULT_CONFIG = Path("configs/btc_usd_hourly.toml")
 DEFAULT_DATASET = Path("data/btc-usd-hourly-v2")
 DEFAULT_COLLECTION = Path("data/btc-usd-continuous/history.sqlite3")
 DEFAULT_POLICIES = Path("configs/baseline_policies.toml")
+DEFAULT_ACCOUNT = Path("configs/paper_account.toml")
 
 
 def main() -> int:
@@ -62,6 +65,17 @@ def main() -> int:
     preview_command.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
     preview_command.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     preview_command.add_argument("--output", type=Path, default=Path("results/baseline-preview-v1"))
+    paper_plan = commands.add_parser(
+        "paper-plan", help="Show simulated capital limits and assumed costs"
+    )
+    paper_plan.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
+    paper_run = commands.add_parser(
+        "paper-run", help="Replay two agents on training data with paper money"
+    )
+    paper_run.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
+    paper_run.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
+    paper_run.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    paper_run.add_argument("--output", type=Path, default=Path("results/paper-training-v1"))
     args = parser.parse_args()
     logger = collection_logger(args.log_file) if getattr(args, "log_file", None) else None
 
@@ -76,6 +90,23 @@ def main() -> int:
         return 1
 
     try:
+        if args.command == "paper-plan":
+            from dataclasses import asdict
+
+            print("Paper money only. Fee and slippage rates are simulation assumptions.")
+            print(json.dumps(plain(asdict(PaperConfig.read(args.account))), indent=2))
+            return 0
+        if args.command == "paper-run":
+            report = replay_training(args.dataset, args.policies, args.account, args.output)
+            print("Training-only paper accounting run. No real orders or strategy selection.")
+            print(
+                f"Rows: {report['rows']}; segments: {report['segments']}; "
+                f"simulated fills: {report['fills']}"
+            )
+            print("Final account is marked to market and may include unsold Bitcoin:")
+            print(json.dumps(report["final_account"], indent=2))
+            print(f"Saved to {args.output}")
+            return 0
         if args.command == "strategy-plan":
             print(
                 json.dumps(
@@ -116,7 +147,9 @@ def main() -> int:
             print("Setup OK")
             print(f"Python: {platform.python_version()}")
             print(f"Project: evolving-trading-agents {project_version}")
-            print("Stage: data and seed policies. Trading experiments are not implemented yet.")
+            print(
+                "Stage: data, seed policies and paper accounting. Evolution is not implemented yet."
+            )
             return 0
         if args.command == "data-plan":
             plan = DataPlan.read(args.config)
