@@ -76,6 +76,26 @@ def main() -> int:
     paper_run.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
     paper_run.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     paper_run.add_argument("--output", type=Path, default=Path("results/paper-training-v1"))
+    sweep = commands.add_parser("allocation-sweep", help="Compare proportional and uniform grants")
+    sweep.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
+    game = commands.add_parser("game-experiment", help="Estimate both games on training quarters")
+    game.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
+    game.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
+    game.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    game.add_argument("--output", type=Path, default=Path("results/allocation-games-v1"))
+    analyze = commands.add_parser("game-analyze", help="Analyze a saved finite payoff matrix")
+    analyze.add_argument("--input", type=Path, required=True, help="JSON square matrix")
+    analyze.add_argument("--output", type=Path, required=True)
+    shadow_init = commands.add_parser("shadow-init", help="Freeze a fixed-pair forward paper pilot")
+    shadow_init.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
+    shadow_init.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
+    shadow_init.add_argument("--output", type=Path, default=Path("results/forward-pilot-v1"))
+    shadow_init.add_argument("--days", type=int, default=28)
+    shadow_tick = commands.add_parser(
+        "shadow-step", help="Observe once; paper fills at current quotes"
+    )
+    shadow_tick.add_argument("--output", type=Path, default=Path("results/forward-pilot-v1"))
+    shadow_tick.add_argument("--database", type=Path, default=DEFAULT_COLLECTION)
     args = parser.parse_args()
     logger = collection_logger(args.log_file) if getattr(args, "log_file", None) else None
 
@@ -90,6 +110,38 @@ def main() -> int:
         return 1
 
     try:
+        if args.command == "allocation-sweep":
+            from trading_game.research import allocation_sweep
+
+            print(json.dumps(allocation_sweep(PaperConfig.read(args.account)), indent=2))
+            return 0
+        if args.command == "game-experiment":
+            from trading_game.research import run_research
+
+            report = run_research(args.dataset, args.policies, args.account, args.output)
+            print(f"Completed {len(report['windows'])} training windows. Saved to {args.output}")
+            print("Development evidence only. Primary evaluation requires forward shadow trading.")
+            return 0
+        if args.command == "game-analyze":
+            from trading_game.game_analysis import analyze_game
+            from trading_game.market_data import save_json
+
+            report = analyze_game(json.loads(args.input.read_text()))
+            args.output.mkdir(parents=True, exist_ok=False)
+            save_json(args.output / "analysis.json", report)
+            print(f"Restricted-game analysis saved to {args.output}")
+            return 0
+        if args.command in ("shadow-init", "shadow-step"):
+            from trading_game.shadow import initialize_shadow, shadow_step
+
+            if args.command == "shadow-init":
+                report = initialize_shadow(args.output, args.policies, args.account, days=args.days)
+            else:
+                report = shadow_step(args.output, args.database)
+                report = {k: report[k] for k in ("status", "observed_at", "mark") if k in report}
+            print("Paper money only. Fixed-pair pilot, not the full four-condition study.")
+            print(json.dumps(report, indent=2))
+            return 0
         if args.command == "paper-plan":
             from dataclasses import asdict
 

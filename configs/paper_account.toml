@@ -1,6 +1,7 @@
 # Simulated capital only. These values do not authorize real orders or deposits.
 # Fee/slippage rates are scenario assumptions, not a verified Coinbase account quote.
 schema_version = 1
+allocation_rule = "proportional"
 initial_cash_usd = 10000.0
 shared_exposure_cap_usd = 8000.0
 per_agent_exposure_cap_usd = 6000.0

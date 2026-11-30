@@ -28,7 +28,7 @@ These defaults are versioned in `configs/paper_account.toml` and have not been o
 
 Both seats use one cash balance and one account equity: `cash + (agent_a_btc + agent_b_btc) * reference_price`. No second $10,000 account is created.
 
-Each ready policy's normalized request is multiplied by the $6,000 per-agent cap. The shared available budget is `min($8,000, max(0, equity - $2,000))`. If summed requests exceed this budget, multiply both by the same factor, `budget / total_requested`. Otherwise grant each requested amount. No strategy name, past score or seat priority influences this rule.
+Each ready policy's normalized request is multiplied by the $6,000 per-agent cap. The shared available budget is `min($8,000, max(0, equity - $2,000))`. With `allocation_rule = "proportional"`, oversubscribed requests are multiplied by `budget / total_requested`. With `allocation_rule = "uniform"`, cap each demand at a common water level chosen to exhaust the budget while meeting smaller demands first. When total demand fits, grant it. No strategy name, past score or seat priority influences either rule. See [the precise game and matched comparison](RESEARCH_PROTOCOL.md).
 
 For example, two full requests ask for $12,000 together and receive $4,000 each before costs. One full request against a zero request receives $6,000. This creates dependence on the other agent's demand while preserving symmetric treatment. Final achieved exposure may be lower than the grant because costs require additional cash and quantities round down.
 
@@ -62,7 +62,7 @@ agent_contribution = agent_net_cash_flow + agent_BTC * mark_price
 account_equity - initial_cash = sum(agent_contributions)
 ```
 
-An agent contribution includes its paid costs and marked value of unsold BTC. It is not a fair skill ranking by itself: an agent receiving more capital can contribute more dollars. The later payoff experiments must use fixed initial funding, identical costs/coverage and controlled opponent populations, while reporting requested and received capital. Seat-to-policy identity is fixed in this replay; changing identities and transferring attribution during evolution require explicit rules in that later milestone.
+An agent contribution includes its paid costs and marked value of unsold BTC. It is not a fair skill ranking by itself: an agent receiving more capital can contribute more dollars. The implemented matched payoff experiments use fixed initial funding, identical costs/coverage and controlled opponent populations, while reporting requested and received capital. Seat-to-policy identity is fixed in this replay; changing identities and transferring attribution during evolution require explicit rules in that later milestone.
 
 ## Run, inspect and reproduce
 
