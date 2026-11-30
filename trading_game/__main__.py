@@ -11,10 +11,13 @@ from pathlib import Path
 from trading_game.collector import collection_logger, collection_status, sync_history
 from trading_game.data_plan import HOUR, DataError, DataPlan, parse_utc, utc_text
 from trading_game.market_data import fetch_dataset, verify_dataset
+from trading_game.strategies import load_policies
+from trading_game.strategy_preview import preview_strategies
 
 DEFAULT_CONFIG = Path("configs/btc_usd_hourly.toml")
 DEFAULT_DATASET = Path("data/btc-usd-hourly-v2")
 DEFAULT_COLLECTION = Path("data/btc-usd-continuous/history.sqlite3")
+DEFAULT_POLICIES = Path("configs/baseline_policies.toml")
 
 
 def main() -> int:
@@ -49,6 +52,16 @@ def main() -> int:
         "collection-status", help="Inspect growing history offline"
     )
     status_command.add_argument("--database", type=Path, default=DEFAULT_COLLECTION)
+    strategy_plan_command = commands.add_parser(
+        "strategy-plan", help="Show the three initial policy definitions without using market data"
+    )
+    strategy_plan_command.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
+    preview_command = commands.add_parser(
+        "strategy-preview", help="Write training-only exposure requests; no trades or returns"
+    )
+    preview_command.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
+    preview_command.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    preview_command.add_argument("--output", type=Path, default=Path("results/baseline-preview-v1"))
     args = parser.parse_args()
     logger = collection_logger(args.log_file) if getattr(args, "log_file", None) else None
 
@@ -57,6 +70,38 @@ def main() -> int:
         return 1
 
     try:
+        project_version = version("evolving-trading-agents")
+    except PackageNotFoundError:
+        print("Setup failed: install the project with uv sync --locked.", file=sys.stderr)
+        return 1
+
+    try:
+        if args.command == "strategy-plan":
+            print(
+                json.dumps(
+                    [
+                        {
+                            "policy_id": p.policy_id,
+                            "warmup_bars": p.required_history,
+                            **p.specification(),
+                        }
+                        for p in load_policies(args.policies)
+                    ],
+                    indent=2,
+                )
+            )
+            return 0
+        if args.command == "strategy-preview":
+            report = preview_strategies(args.dataset, args.policies, args.output)
+            print("Training-only policy preview. No trades, allocations, returns, or fitting.")
+            for policy in report["policies"]:
+                print(
+                    f"{policy['family']}: {policy['ready_rows']} ready rows; "
+                    f"{policy['warmup_rows']} warmup rows; "
+                    f"{policy['request_changes']} request changes (not trades)"
+                )
+            print(f"Saved to {args.output}")
+            return 0
         if args.command in ("collect-data", "collection-status"):
             if args.command == "collect-data":
                 start = parse_utc(args.start) if args.start else DataPlan.read(args.config).end
@@ -67,17 +112,11 @@ def main() -> int:
             if logger:
                 logger.info(json.dumps(report, separators=(",", ":")))
             return 0
-        project_version = version("evolving-trading-agents")
-    except PackageNotFoundError:
-        print("Setup failed: install the project with uv sync --locked.", file=sys.stderr)
-        return 1
-
-    try:
         if args.command == "check-setup":
             print("Setup OK")
             print(f"Python: {platform.python_version()}")
             print(f"Project: evolving-trading-agents {project_version}")
-            print("Stage: setup and historical data. Trading experiments are not implemented yet.")
+            print("Stage: data and seed policies. Trading experiments are not implemented yet.")
             return 0
         if args.command == "data-plan":
             plan = DataPlan.read(args.config)
@@ -110,7 +149,7 @@ def main() -> int:
         return 0
     except FileExistsError:
         print(
-            "Output already exists. Use verify-data, or choose a new --output directory.",
+            "Output already exists. Keep the existing files and choose a new --output directory.",
             file=sys.stderr,
         )
         return 2

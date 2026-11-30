@@ -1,6 +1,6 @@
 # Project checklist
 
-The shared development setup and historical-data pipeline are implemented. Trading and evaluation work remains open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
+The shared development setup, historical-data pipeline and three seed policies are implemented. Capital allocation, execution/accounting, policy training, evolution and evaluation work remain open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
 
 - [x] Set up the shared Python environment, locked dependencies, setup check, and repository workflow. See [README](../README.md) and [Contributing](../CONTRIBUTING.md).
 - [ ] Both teammates confirm `uv run --locked trading-game check-setup` succeeds on their own computer.
@@ -10,7 +10,8 @@ The shared development setup and historical-data pipeline are implemented. Tradi
 - [ ] Both teammates verify matching snapshot fingerprints before combining research results.
 - [x] Add incremental hourly BTC-USD collection, interruption recovery, gap retries, and a macOS background-job installer.
 - [ ] Move the repository to the Mac mini and verify its scheduled collection, sleep settings, and restart behavior. See [Mac mini setup](MAC_MINI_COLLECTOR.md). SSH setup is deferred.
-- [ ] Implement the trend-following, mean-reversion, and breakout baseline policy families.
+- [x] Implement the trend-following, mean-reversion, and breakout baseline policy families with versioned settings and a training-only signal preview. See [Strategy protocol](STRATEGY_PROTOCOL.md).
+- [ ] Define and run train-only policy tuning; use validation for predeclared choices and keep the final historical test reserved.
 - [ ] Specify shared-capital allocator, costs, accounting and limits.
 - [ ] Implement pairwise payoff experiments and deviation-gain metrics.
 - [ ] Add the four conditions: fixed agents, fixed mixture, selection only, selection + mutation.

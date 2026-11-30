@@ -1,0 +1,16 @@
+# Versioned, untuned seeds. These settings have not been selected for profitability.
+# All lookbacks count completed one-hour candles; no borrowing or short positions.
+schema_version = 1
+
+[trend_following]
+fast_hours = 24
+slow_hours = 168
+
+[mean_reversion]
+lookback_hours = 24
+entry_z = 2.0
+exit_z = 0.0
+
+[breakout]
+entry_hours = 168
+exit_hours = 24
