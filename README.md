@@ -5,7 +5,7 @@ Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared Python environment, historical BTC-USD downloader, chronological data splits, data-quality checks, incremental collector, and three seed trading policies are implemented. A macOS background-job installer is ready for the designated Mac mini; it has not been activated there. **The capital-allocation game, execution/cost accounting, strategy training and mutation, evolutionary experiments, and forward/live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
+The shared environment, data pipeline, three seed policies, shared-capital allocator and offline paper-account ledger are implemented. The paper replay charges assumed fees/slippage and records both agents against one cash balance. **Policy tuning, pairwise payoff experiments, evolution, and forward/live execution remain to be built.** The Mac mini collector is prepared but has not been activated there. This repository follows the supplied proposal and does not change teammates' responsibilities.
 
 ## Run it on your computer
 
@@ -42,7 +42,7 @@ The first sync downloads the pinned Python **3.12.16** if needed and creates a p
 Setup OK
 Python: 3.12.16
 Project: evolving-trading-agents 0.1.0
-Stage: data and seed policies. Trading experiments are not implemented yet.
+Stage: data, seed policies and paper accounting. Evolution is not implemented yet.
 ```
 
 This checks installation. It does not download market data, run a trading experiment, or place orders. No API keys, exchange account, GPU, or paid service are needed for this step.
@@ -92,6 +92,19 @@ The proposal starts the population with these three families:
 These are **untuned starting policies**, recorded in [baseline settings](configs/baseline_policies.toml). Autonomous agents can use these rules to decide without human intervention. Selection and evaluated mutation will later determine which policies persist and which changed versions enter the population. The proposal leaves the mutation mechanism open, including whether it uses parameters or generated code. No strategy-writing AI or evolution engine is implemented in this step.
 
 Read [the strategy protocol](docs/STRATEGY_PROTOCOL.md) for exact rules, research context, timing, gap handling, and the distinction between a request and a filled trade. The preview computes no profits and does not run policies on validation or test data.
+
+## Run the shared paper account
+
+```sh
+uv run --locked trading-game paper-plan
+uv run --locked trading-game paper-run
+```
+
+The default [paper settings](configs/paper_account.toml) use **$10,000 simulated capital**, an $8,000 shared BTC exposure cap, a $6,000 cap per agent, and a $2,000 cash reserve. If both agents request their full limit, each receives a $4,000 allocation before execution costs. All purchases are jointly scaled if needed to preserve the cash reserve after fees. Capital limits are fixed dollar limits, not optimized strategy parameters or authorization to trade real money.
+
+The default run pairs trend-following with mean-reversion on training data only. It assumes a **0.60% fee and 0.05% adverse slippage per fill**, not a verified Coinbase fee tier. Signals wait a full hour after their decision before execution at a later bar's modeled opening price. Outputs include `fills.csv`, `allocations.csv`, `equity.csv`, and a fingerprinted manifest under `results/paper-training-v1/`. Existing outputs are never overwritten. Use a new `--output` directory when rerunning.
+
+The initial untuned training run **lost $7,991.52**, ending at **$2,008.48**, with **$7,053.51 in fees** and **$587.79 in modeled slippage**. These costs are already included in the loss. This is a recorded implementation run, not a validation result, strategy ranking or evidence of profitability. See the [paper protocol](docs/PAPER_PROTOCOL.md) and [verification receipt](docs/PAPER_SMOKE.json) for the assumptions, gap handling and independent reconciliation.
 
 ## Check your work
 
@@ -149,11 +162,11 @@ The proposal allows forward shadow trading when a capped spot pilot is unavailab
 
 ## Structure
 
-- `trading_game/`: setup CLI, public candle downloader, incremental collector, quality checks, chronological split loader, seed policies and training-only signal preview.
+- `trading_game/`: setup CLI, data collection, split guards, seed policies, shared allocator, paper ledger and training-only replays.
 - `scripts/`: Mac mini background-job installer, preview and removal.
-- `configs/`: versioned historical-data plan and untuned seed-policy settings; capital, execution and evolution settings remain undecided.
+- `configs/`: versioned historical-data plan, untuned seed-policy settings and explicit paper-account assumptions; live execution and evolution settings remain undecided.
 - `data/`: placeholder for data; generated/downloaded files ignored.
-- `results/`: placeholder for measured outputs; no results yet.
+- `results/`: generated signal traces and paper runs, ignored by Git.
 - `tests/`: installation, data-integrity, split-boundary, and information-timing tests.
 - `pyproject.toml`, `uv.lock`, `.python-version`: shared package, tool, and Python versions.
 - `.github/workflows/checks.yml`: automatic setup and code checks on three operating systems.

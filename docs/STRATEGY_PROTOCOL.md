@@ -50,7 +50,7 @@ The preview always uses `train`, with no validation/test option. Its dataset loa
 
 Each row includes segment ID, source candle start, decision time, readiness, target fraction and a reason. An empty target is no decision, not cash. Request-change counts are a debugging check, not executed trade counts, turnover, wins or returns. The command neither optimizes parameters nor calculates strategy performance.
 
-While the data PR remains open, this work uses `strategies/initial-policy-families` on top of `data/btc-usd-history-splits`; review and merge the data work first. Teammates can check out the strategy branch to try these commands before merge. The Mac mini collector remains deferred and is independent of these offline previews.
+The data and seed-policy PRs were merged into `main` on 30 November 2026. The [paper-account protocol](PAPER_PROTOCOL.md) now specifies an offline allocator and execution model for these requests. The Mac mini collector remains deferred and is independent of the offline previews.
 
 ## Verification on 30 November 2026
 

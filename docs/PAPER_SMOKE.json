@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "mode": "offline_paper_training",
+  "split": "train",
+  "cost_rates_are_assumptions": true,
+  "config": {
+    "initial_cash_usd": "10000.0",
+    "shared_exposure_cap_usd": "8000.0",
+    "per_agent_exposure_cap_usd": "6000.0",
+    "cash_reserve_usd": "2000.0",
+    "fee_bps": "60.0",
+    "slippage_bps": "5.0",
+    "btc_step": "0.00000001",
+    "execution_delay_hours": 1,
+    "agent_a": "trend_following",
+    "agent_b": "mean_reversion"
+  },
+  "policies": {
+    "agent_a": {
+      "id": "trend_following-31fff91003a7",
+      "implementation": "baseline-v1",
+      "family": "trend_following",
+      "parameters": {
+        "fast_hours": 24,
+        "slow_hours": 168
+      }
+    },
+    "agent_b": {
+      "id": "mean_reversion-9241d5418f74",
+      "implementation": "baseline-v1",
+      "family": "mean_reversion",
+      "parameters": {
+        "lookback_hours": 24,
+        "entry_z": "2.0",
+        "exit_z": "0.0"
+      }
+    }
+  },
+  "common_warmup_bars": 168,
+  "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+  "data_plan_sha256": "6a58439c0c96286c429c779dc369c883a3178ae4ac6ceb980e9fc600237cc8c1",
+  "config_sha256": "8f4d22cc9e97faddee8e4e197491c32e94ffeb4a96b85be2d67e58a5e044567d",
+  "policies_config_sha256": "23e17a765e0085b294cf2ee7c360bca36c4f2e57bf7df032441fbfb616a6122d",
+  "accounting_code_sha256": "bd87629ba64c3071947bc1e697e7b5891d62e9915f8f1e242093014591ae834a",
+  "policies_code_sha256": "88eaf55904d6560818a3b0558f13eadbc80a5bb47e6eea0e600a2bd1d7e17329",
+  "replay_code_sha256": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+  "terminal_treatment": "Mark remaining BTC at the last close; no forced terminal sale.",
+  "rows": 26301,
+  "warmup_rows": 334,
+  "gap_hours": 3,
+  "canceled_pending_decisions": 2,
+  "segments": 2,
+  "fills": 3308,
+  "unexecuted_terminal_decisions": 2,
+  "final_account": {
+    "timestamp": 1735689600,
+    "reference_price": "93354.22",
+    "cash_usd": "2008.48289652542137390",
+    "equity_usd": "2008.48289652542137390",
+    "net_pnl_usd": "-7991.51710347457862610",
+    "fees_usd": "7053.51022981798997610",
+    "slippage_usd": "587.79243159788865",
+    "cash_reserve_shortfall_usd": "0",
+    "agent_a_btc": "0.00000000",
+    "agent_b_btc": "0.00000000",
+    "agent_a_pnl_usd": "-3504.23020458234198390",
+    "agent_b_pnl_usd": "-4487.28689889223664220"
+  },
+  "output_sha256": {
+    "fills.csv": "8c1c120530c94b089ea4b95ed7a0d3e8fd71570d3d3782f6142233a56f0f1ba5",
+    "allocations.csv": "2b1afa854b82738906e12b5520eb88b9ef25063184b5cfd8c5eaeb52df742648",
+    "equity.csv": "2588422889f09a564fd91b805370abcdf4e41cd3d40ab9fd017d622a42bfc7ae"
+  },
+  "verification": "Independently reconstructed every cash balance, BTC lot, fee, slippage charge and allocation cap from saved fills and source candles.",
+  "interpretation": "Untuned training integration run; lost money under the configured cost assumptions. No validation or held-out strategy evaluation."
+}

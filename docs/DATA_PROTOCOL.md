@@ -72,6 +72,8 @@ Every missing hourly record is reported. Missing data is **not forward-filled or
 
 For later strategy tests, restart rolling-signal warm-up within each continuous segment and do not compute a one-hour return across a missing interval. Segment boundaries are data-quality boundaries, not a trading signal to sell before an outage. This step does not invent liquidation prices, reset capital, or decide what happens to an open position during missing data. The execution/evaluation step must define a common position/accounting rule and disclose excluded intervals and warm-up rows before any strategy comparison. All four conditions must receive identical segmentation and scoring coverage.
 
+Step 4 now defines that rule for the **offline paper replay**: carry cash and BTC across gaps, cancel pending decisions when a gap is observed, restart a common warmup, and label the longer valuation interval explicitly. No gap is filled with fabricated data. See [Paper protocol](PAPER_PROTOCOL.md); forward execution still requires its own observed-feed handling.
+
 Candle prices and volume do not reveal historical bid/ask spreads, available order-book depth, latency, or actual fills. They cannot establish tradable liquidity or exact execution costs. Those limitations must inform the later cost and execution model.
 
 ## Using the splits without leakage
