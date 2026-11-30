@@ -44,7 +44,7 @@
     "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
     "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
     "evolution": "84c669f4f731a7aab4c05f8cc46bf6223f6f1652d259ca9a4b9fdefdaef73fe9",
-    "experiment": "5266b0909e25325febf75f27185c6dba2555488ed72b74141469e01ee46df194",
+    "experiment": "a593af84088183f25448f98e013173b7333e22b43cc1fd9ceab263e1dd7cea51",
     "forward_experiment": "51a05dfc68e3082edea28d7d66a0da56864ae6d8f9adb3f3c64a135f052d5fbb",
     "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
     "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
@@ -86,10 +86,10 @@
     "equity.csv": "7c3268ecbbabed94a8c89542b2b91de31cb339e801e474155261513ceddfd6c9",
     "comparison.csv": "a22bb21ce8ef39b7d0e192cfc3c0b2409c6800e941bb6bcefceef7f126bc2fce",
     "report.md": "1a53520d9edf3ba1e6f7166e349f0e33ea94eb9f499c38a8baed3bc576ea0fe9",
-    "final_state.json": "23e1edbf38ebe3c5c3fd10eb4fe9c4a8db2582d8d19f5c74b3bf8dfb23d9480e"
+    "final_state.json": "75a18420861bee6c5a483aeaec4a805d49191851f07400bd5b7b7d6c61497eb5"
   },
-  "run_directory": "results/four-conditions-smoke-v4",
-  "manifest_sha256": "d9b0f2572f370f7c68bfd0cd67bb42ef7e81e10f85b15423fac70806279ee556",
+  "run_directory": "results/four-conditions-smoke-v6",
+  "manifest_sha256": "ae4068fce997cefac57b9eebab27ea13bbbfbc83317fe4e5b375a3be33433d69",
   "verification": {
     "standalone_ledger_audit": {
       "status": "verified",
@@ -101,10 +101,11 @@
       "admissions": 2
     },
     "separate_process_outputs_identical": true,
-    "tests_passed_locally": 152,
+    "tests_passed_locally": 153,
     "forward_study_started": false,
     "audit_script_sha256": "3a22ee22210c5879f5f452a08505667f05b2ddb3a7eb343550159af7daacb63e",
-    "installed_cli_verified_outside_checkout": true
+    "installed_cli_verified_outside_checkout": true,
+    "policy_memory_isolated_by_account": true
   },
   "condition_means": [
     {

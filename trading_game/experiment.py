@@ -415,28 +415,37 @@ class Cohort:
         if len(segment) < COMMON_WARMUP or decision_at - segment[-1].available_at >= HOUR:
             return []
         latest = segment[-1].timestamp
-        targets = {}
-        for member_id in sorted({i for a in self.arms for i in a.desired.values()}):
-            member = self.registry[member_id]
-            state = self.signal_states.get(member_id)
-            if state and state["bar"] == latest:
-                target = D(state["target"])
-            elif state and state["bar"] == latest - HOUR:
-                target = member.policy.decide(
-                    segment[-COMMON_WARMUP:], decision_at, D(state["target"])
-                ).target_fraction
-            else:
-                target = ZERO
-                for index in range(COMMON_WARMUP - 1, len(segment)):
-                    target = member.policy.decide(
-                        segment[index + 1 - COMMON_WARMUP : index + 1],
-                        segment[index].available_at,
-                        target,
-                    ).target_fraction
-            self.signal_states[member_id] = {"bar": latest, "target": str(target)}
-            targets[member_id] = target * member.request_fraction
-        decisions = []
+        decisions, cache = [], {}
         for arm in self.arms:
+            targets = {}
+            # Each account owns its policy memory. All admitted members keep
+            # observing while off-seat; another condition cannot prime their state.
+            for member_id in arm.members:
+                member = self.registry[member_id]
+                state_key = f"{arm.id}:{member_id}"
+                state = self.signal_states.get(state_key)
+                previous = state["target"] if state and state["bar"] == latest - HOUR else None
+                cache_key = (member_id, previous)
+                if state and state["bar"] == latest:
+                    target = D(state["target"])
+                elif cache_key in cache:
+                    target = cache[cache_key]
+                elif previous is not None:
+                    target = member.policy.decide(
+                        segment[-COMMON_WARMUP:], decision_at, D(previous)
+                    ).target_fraction
+                else:
+                    target = ZERO
+                    for index in range(COMMON_WARMUP - 1, len(segment)):
+                        target = member.policy.decide(
+                            segment[index + 1 - COMMON_WARMUP : index + 1],
+                            segment[index].available_at,
+                            target,
+                        ).target_fraction
+                if not state or state["bar"] != latest:
+                    cache[cache_key] = target
+                self.signal_states[state_key] = {"bar": latest, "target": str(target)}
+                targets[member_id] = target * member.request_fraction
             item = {
                 "decision_at": decision_at,
                 "owners": arm.desired.copy(),

@@ -10,6 +10,7 @@ from trading_game.accounting import PaperConfig
 from trading_game.data_plan import HOUR, DataError
 from trading_game.evolution import CONDITIONS, ExperimentConfig, Member
 from trading_game.experiment import Cohort, run_experiment
+from trading_game.market_data import Candle
 
 D = Decimal
 
@@ -135,6 +136,35 @@ def test_restart_preserves_all_conditions_pending_decisions_and_costs():
     assert left == right
     assert c.mark(now + HOUR, D(110)) == restored.mark(now + HOUR, D(110))
     assert c.snapshot() == restored.snapshot()
+
+
+def test_policy_memory_is_isolated_and_off_seat_members_keep_observing():
+    c = cohort()
+    c.start = START
+    history = [
+        Candle(t.timestamp, D(100), D(100), D(100), D(100), D(1))
+        for t in bars(c.config.history_hours)
+    ]
+    latest = history[-1].timestamp
+    member_id = next(i for i, m in c.registry.items() if m.policy.family == "mean_reversion")
+    for index, arm in enumerate(c.arms):
+        c.signal_states[f"{arm.id}:{member_id}"] = {
+            "bar": latest - HOUR,
+            "target": "1" if index != 1 else "0",
+        }
+        if index < 2:
+            arm.desired = dict.fromkeys(arm.desired, member_id)
+        else:
+            arm.desired = dict.fromkeys(arm.desired, arm.members[0])
+    c.signal_states[f"{c.arms[0].id}:{member_id}"]["bar"] = latest
+    del c.signal_states[f"{c.arms[1].id}:{member_id}"]
+    decisions = c.observe(history, history[-1].available_at)
+    # Zero-variance prices preserve each account's own prior mean-reversion intent.
+    assert set(decisions[0]["requests"].values()) == {"1"}
+    assert set(decisions[1]["requests"].values()) == {"0"}
+    # These members were not in a seat, yet their local memories advanced.
+    for arm in c.arms[2:]:
+        assert c.signal_states[f"{arm.id}:{member_id}"] == {"bar": latest, "target": "1"}
 
 
 def test_gap_cancels_pending_without_discarding_holdings():

@@ -21,6 +21,8 @@ Default settings run all four conditions under both allocation rules and random 
 
 At each round, fixed-mixture and evolving accounts use the same underlying random seat draws for a given seed. Different weights can map the same draw to different policies. Mutation uses a separate deterministic random stream, so generating a candidate cannot shift the seat-assignment randomness. A cache reuses identical past payoff calculations; no condition receives extra future information.
 
+Each account keeps its own policy memory. All admitted members continue observing while they are off-seat. A newly admitted variant warms up from that account's available history; activity in a different condition cannot initialize or alter its remembered intent. Shared computation caches only identical calculations with the same inputs and prior intent.
+
 ## Chronology: selection, admission, then subsequent trading
 
 The default round lasts 168 hours. Before a round, use three consecutive **already observed** one-week windows, each evaluated with a common 337-bar context. This requires 841 hours of past data initially. All policies, including shorter-lookback seeds, use the same warmup budget so future variants cannot receive extra tradable bars.
