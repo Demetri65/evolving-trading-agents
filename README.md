@@ -1,11 +1,11 @@
 # Evolving Trading Agents in Real Crypto Markets
 
-Learning in Games · Fall 2026
+ECE-GY 6263 Game Theory · Fall 2026
 Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared environment, data pipeline, three seed policies, shared-capital allocator and offline paper-account ledger are implemented. The paper replay charges assumed fees/slippage and records both agents against one cash balance. **Policy tuning, pairwise payoff experiments, evolution, and forward/live execution remain to be built.** The Mac mini collector is prepared but has not been activated there. This repository follows the supplied proposal and does not change teammates' responsibilities.
+The shared environment, data pipeline, three seed policies and shared paper account are implemented. Instructor feedback adds **proportional versus uniform allocation experiments, empirical payoff/deviation analysis, replicator population dynamics and a prospective fixed-pair shadow pilot**. Forward shadow trading is the primary evaluation; all money remains simulated. **The four-condition scheduler, evaluated mutation and final forward study remain to be built.** The Mac mini collector and shadow pilot have not been activated there. This repository follows the supplied proposal and preserves teammates' responsibilities. See [the revised research protocol](docs/RESEARCH_PROTOCOL.md) and [how the references inform the code](docs/RESEARCH_REFERENCES.md).
 
 ## Run it on your computer
 
@@ -106,6 +106,29 @@ The default run pairs trend-following with mean-reversion on training data only.
 
 The initial untuned training run **lost $7,991.52**, ending at **$2,008.48**, with **$7,053.51 in fees** and **$587.79 in modeled slippage**. These costs are already included in the loss. This is a recorded implementation run, not a validation result, strategy ranking or evidence of profitability. See the [paper protocol](docs/PAPER_PROTOCOL.md) and [verification receipt](docs/PAPER_SMOKE.json) for the assumptions, gap handling and independent reconciliation.
 
+## Compare allocation rules and population dynamics
+
+```sh
+uv run --locked trading-game allocation-sweep
+uv run --locked trading-game game-experiment
+```
+
+The first command shows how the rules split limited capital. The second evaluates the same six policy/request variants under both rules over 12 training quarters, saving 864 paper episodes, payoff tables, uncertainty estimates, benefits of switching strategies, equilibrium checks and population-share trajectories in `results/allocation-games-v1/`. Each quarter has equal fresh funding; these are separate development experiments, not replacements for the original continuous losing run. Validation and test periods remain reserved. Choose a new `--output` directory for another run.
+
+Population shares measure how common a strategy is, not its dollar allocation. The analysis checks whether a strategy mixture is locally stable and whether simulated population trajectories settle or show repeated oscillations. Findings apply to the evaluated library and frozen payoff table, not to all possible strategies or future markets. See [the research protocol and initial findings](docs/RESEARCH_PROTOCOL.md) and [the reproducibility receipt](docs/RESEARCH_SMOKE.json). The first comparison found changing yearly preferences and uncertainty spanning losses and gains; it does not establish profitability.
+
+## Prepare the forward paper pilot
+
+```sh
+uv run --locked trading-game collect-data
+uv run --locked trading-game shadow-init --days 28
+uv run --locked trading-game shadow-step
+```
+
+Initialize only when ready to start a new prospective window. Each step records the actual observation time and public quote; decisions execute later with modeled costs. Missed hours never receive backdated trades. Configuration/code changes require a fresh pilot, and the SQLite journal preserves restart state and simulated fills. These commands do not install a background service. The existing Mac mini installer schedules collection only.
+
+This is a **fixed-pair infrastructure pilot**, not the completed four-condition experiment. It contains no exchange account or real-order path. Read [the forward protocol](docs/FORWARD_PROTOCOL.md) before activation. The full study must freeze selection/mutation rules and run matched conditions in a new shared observation window.
+
 ## Check your work
 
 Run from the repository folder:
@@ -158,13 +181,13 @@ Does evolutionary selection improve net trading performance after costs, and doe
 - Cash and buy-and-hold BTC benchmarks.
 - Versioned code/configuration, payoff tables and evolution curves, a 6+ page IEEE double-column report, and a short demo.
 
-The proposal allows forward shadow trading when a capped spot pilot is unavailable. No exchange access or order execution is configured here.
+Following instructor feedback, forward shadow trading is the primary evaluation. A real-money pilot is optional, disabled and unnecessary for completing the project. No private exchange access or real-order execution is configured here.
 
 ## Structure
 
-- `trading_game/`: setup CLI, data collection, split guards, seed policies, shared allocator, paper ledger and training-only replays.
+- `trading_game/`: data collection, policies, allocation/accounting, historical empirical games, replicator analysis and the fixed-pair forward paper adapter.
 - `scripts/`: Mac mini background-job installer, preview and removal.
-- `configs/`: versioned historical-data plan, untuned seed-policy settings and explicit paper-account assumptions; live execution and evolution settings remain undecided.
+- `configs/`: versioned historical-data plan, untuned seed-policy settings and paper-account assumptions; evolution settings remain undecided.
 - `data/`: placeholder for data; generated/downloaded files ignored.
 - `results/`: generated signal traces and paper runs, ignored by Git.
 - `tests/`: installation, data-integrity, split-boundary, and information-timing tests.

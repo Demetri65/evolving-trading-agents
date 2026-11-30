@@ -5,10 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "evolving-trading-agents"
 version = "0.1.0"
-description = "Learning in Games research project: evolving trading agents in real crypto markets"
+description = "ECE-GY 6263 Game Theory: evolving trading agents in real crypto markets"
 readme = "README.md"
 requires-python = "==3.12.*"
-dependencies = []
+dependencies = [
+    "numpy>=2,<3",
+    "scipy>=1,<2",
+]
 
 [project.scripts]
 trading-game = "trading_game.__main__:main"

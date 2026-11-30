@@ -33,6 +33,7 @@ class PaperConfig:
     execution_delay_hours: int
     agent_a: str
     agent_b: str
+    allocation_rule: str = "proportional"
 
     def __post_init__(self) -> None:
         for key in (
@@ -61,6 +62,8 @@ class PaperConfig:
         families = {"trend_following", "mean_reversion", "breakout"}
         if self.agent_a not in families or self.agent_b not in families:
             raise DataError("Each seat must name one of the three seed policy families.")
+        if self.allocation_rule not in ("proportional", "uniform"):
+            raise DataError("Allocation rule must be proportional or uniform.")
 
     @classmethod
     def read(cls, path: Path) -> "PaperConfig":
@@ -70,7 +73,9 @@ class PaperConfig:
             if type(version) is not int or version != 1:
                 raise DataError("Unsupported paper configuration schema.")
             for key in cls.__dataclass_fields__:
-                if key not in ("agent_a", "agent_b", "execution_delay_hours"):
+                if key not in data:
+                    continue
+                if key not in ("agent_a", "agent_b", "execution_delay_hours", "allocation_rule"):
                     if type(data[key]) is int:
                         data[key] = Decimal(data[key])
             return cls(**data)
@@ -91,7 +96,7 @@ def allocate(
     current_exposure: dict[str, Decimal],
     config: PaperConfig,
 ) -> Allocation:
-    """Requests use each seat's fixed dollar cap; unmet demand is scaled proportionally.
+    """Requests use each seat's fixed dollar cap and the configured rationing rule.
 
     None preserves current exposure as demand, subject to the same shared limits.
     No score, strategy name, seat order, or future price affects allocation.
@@ -112,8 +117,26 @@ def allocate(
             desired[seat] = request * config.per_agent_exposure_cap_usd
     budget = min(config.shared_exposure_cap_usd, max(ZERO, equity - config.cash_reserve_usd))
     total = sum(desired.values())
-    scale = min(ONE, budget / total) if total else ZERO
-    return Allocation(desired, {seat: desired[seat] * scale for seat in SEATS}, budget)
+    if total <= budget:
+        granted = desired.copy()
+    elif config.allocation_rule == "proportional":
+        scale = budget / total
+        granted = {seat: desired[seat] * scale for seat in SEATS}
+    else:
+        # Uniform rationing: cap each demand at a common water level, redistributing
+        # unused shares of smaller requests. This is not a blanket 50/50 split.
+        granted, remaining, active = {}, budget, list(SEATS)
+        while active:
+            level = remaining / len(active)
+            small = [seat for seat in active if desired[seat] <= level]
+            if not small:
+                granted.update(dict.fromkeys(active, level))
+                break
+            for seat in small:
+                granted[seat] = desired[seat]
+                remaining -= desired[seat]
+                active.remove(seat)
+    return Allocation(desired, granted, budget)
 
 
 @dataclass(frozen=True)

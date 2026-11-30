@@ -1,6 +1,6 @@
 # Project checklist
 
-Shared setup, data, seed policies and the offline shared-capital paper account are implemented. Policy tuning, pairwise/evolutionary experiments and forward/live execution remain open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
+Shared setup, data, policies, both allocation rules, the paper account, matched empirical games, replicator analysis and a fixed-pair forward paper pilot are implemented. Policy tuning, the four-condition scheduler, evaluated mutation and the full forward study remain open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
 
 - [x] Set up the shared Python environment, locked dependencies, setup check, and repository workflow. See [README](../README.md) and [Contributing](../CONTRIBUTING.md).
 - [ ] Both teammates confirm `uv run --locked trading-game check-setup` succeeds on their own computer.
@@ -14,18 +14,25 @@ Shared setup, data, seed policies and the offline shared-capital paper account a
 - [ ] Define and run train-only policy tuning; use validation for predeclared choices and keep the final historical test reserved.
 - [x] Implement the shared-capital allocator, paper costs, reconciled accounting and fixed simulated limits. See [Paper protocol](PAPER_PROTOCOL.md).
 - [ ] Calibrate execution assumptions against available quotes/fills and the actual Coinbase account fee tier before any live pilot or execution-accuracy claim.
-- [ ] Implement pairwise payoff experiments and deviation-gain metrics.
+- [x] Implement matched training-quarter payoff experiments, fixed-opponent deviation gains and paired block-bootstrap uncertainty. See [Research protocol](RESEARCH_PROTOCOL.md).
+- [x] Compare proportional and uniform rationing, including half/full request incentives.
+- [x] Correct the course header to ECE-GY 6263 Game Theory and make forward shadow trading primary.
 - [ ] Add the four conditions: fixed agents, fixed mixture, selection only, selection + mutation.
 - [ ] Evaluate new variants before admission.
-- [ ] Measure net returns, drawdown and turnover against cash/buy-and-hold.
-- [ ] Track population shares and best responses over time.
-- [ ] Add tests and reproducibility checks with the implementation.
-- [ ] Collect forward shadow observations; evaluate pilot feasibility separately.
+- [x] Measure training-episode net returns, drawdown and turnover against cash/buy-and-hold.
+- [ ] Add matched benchmarks and aggregate metrics to the full forward study.
+- [x] Analyze replicator population shares, restricted best responses and local stability on estimated games.
+- [ ] Connect population updates to the two-seat four-condition scheduler.
+- [x] Add known-game, allocation, accounting, receipt-time, restart and reproducibility tests with the implementation.
+- [x] Implement a frozen, restartable fixed-pair forward paper pilot with public quotes and no retrospective fills. See [Forward protocol](FORWARD_PROTOCOL.md).
+- [ ] Activate the pilot on the Mac mini and review observation/fill coverage.
+- [ ] Freeze and run the complete four-condition forward shadow study.
+- [ ] Consider a very small real-money pilot only if separately authorized; it is optional and disabled.
 - [ ] Compare simulated and actual fills only if actual fills are available.
 - [ ] Produce payoff tables, evolution curves, IEEE report and demo.
 
 ## Proposal milestones
 
-Week 1: exchange feed and baselines. Week 2: allocator and payoff experiments. Weeks 3–4: selection, mutation and forward trials. Week 5: capped spot pilot if feasible. Final: analysis, report and demo.
+Week 1: exchange feed and baselines. Week 2: allocator and payoff experiments. Weeks 3–4: selection, mutation and forward trials. Week 5: forward shadow evaluation; a very small capped real-money pilot is optional and separately authorized. Final: analysis, report and demo.
 
 These are relative milestones, not calendar deadlines. Versioned paper limits and execution assumptions are recorded in the paper protocol. Actual live limits/costs, mutation rules and execution controls remain separate decisions; simulation settings are not live-trading authorization.
