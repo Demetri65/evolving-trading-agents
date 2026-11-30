@@ -5,7 +5,7 @@ Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared Python environment and setup check are implemented. **Research experiments, trading logic, market data, and live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
+The shared Python environment, historical BTC-USD downloader, chronological data splits, data-quality checks, and incremental data collector are implemented. A macOS background-job installer is ready for the designated Mac mini; it has not been activated there. **Trading strategies, the capital-allocation game, evolutionary experiments, and forward/live execution are still to be built.** This repository follows the supplied proposal and does not change teammates' responsibilities.
 
 ## Run it on your computer
 
@@ -42,10 +42,35 @@ The first sync downloads the pinned Python **3.12.16** if needed and creates a p
 Setup OK
 Python: 3.12.16
 Project: evolving-trading-agents 0.1.0
-Stage: environment setup. Trading experiments are not implemented yet.
+Stage: setup and historical data. Trading experiments are not implemented yet.
 ```
 
 This checks installation. It does not download market data, run a trading experiment, or place orders. No API keys, exchange account, GPU, or paid service are needed for this step.
+
+## Prepare Bitcoin data
+
+```sh
+uv run --locked trading-game data-plan
+uv run --locked trading-game fetch-data
+uv run --locked trading-game verify-data --reference docs/DATA_SNAPSHOT.json
+```
+
+This downloads hourly **BTC-USD** candles from Coinbase Advanced Trade's public market-data endpoint. Development uses **2022–2024**, validation uses **2025**, and **January–October 2026** is reserved for final historical testing. All periods use UTC and remain in time order. The proposal's forward live-feed test is a separate later step.
+
+Read the [data protocol](docs/DATA_PROTOCOL.md) for the exact boundaries, source records, quality checks, and rules for keeping future information out of decisions. The downloader retains original responses and checksums, does not overwrite existing snapshots, and marks missing hours as breaks between continuous segments instead of filling them. Use `load_segments` for later strategy inputs. A verified dataset is not evidence that a trading strategy is profitable.
+
+The [verified snapshot receipt](docs/DATA_SNAPSHOT.json) records **42,347 actual hourly candles** and **13 missing hours** across the planned periods. Each split has two continuous segments. The reference check compares your plan and normalized CSV fingerprints with that snapshot. If they differ, retain the new files and investigate the difference before combining results. The receipt contains quality counts and fingerprints, not trading results or the raw market dataset.
+
+## Keep collecting new Bitcoin history
+
+```sh
+uv run --locked trading-game collect-data
+uv run --locked trading-game collection-status
+```
+
+`collect-data` catches up once, then exits. Repeating it appends newly completed hours without duplicating them. The growing history starts on **1 November 2026**, immediately after the fixed research snapshot ends. It is stored separately in `data/btc-usd-continuous/history.sqlite3`; the research splits and their fingerprints stay unchanged. Missing hours remain gaps, and interrupted downloads resume automatically.
+
+For automatic collection every five minutes on the Mac mini, follow [Mac mini collection setup](docs/MAC_MINI_COLLECTOR.md). The installer runs on the mini itself, so the repository can be moved there later without copying this MacBook's Python environment or needing SSH now. Downloaded data is local to the collecting machine and is not synchronized through GitHub. Collection alone does not run a trading strategy or count as a forward experiment.
 
 ## Check your work
 
@@ -76,6 +101,15 @@ uv run --locked trading-game check-setup
 
 This fixes a local macOS file attribute; it is not a required step on Windows or Linux.
 
+If another local process keeps restoring that flag, install without an editable link and use the same option when running commands:
+
+```sh
+uv sync --locked --no-editable
+uv run --locked --no-editable trading-game check-setup
+```
+
+For this fallback, include `--no-editable` on subsequent `uv run` commands too. After editing package code, refresh the installed copy with `uv sync --locked --no-editable --reinstall-package evolving-trading-agents`. The standard editable setup remains covered by the GitHub checks.
+
 ## Research question
 
 Does evolutionary selection improve net trading performance after costs, and does the best strategy change as rival policies evolve?
@@ -94,11 +128,12 @@ The proposal allows forward shadow trading when a capped spot pilot is unavailab
 
 ## Structure
 
-- `trading_game/`: installed Python package and setup-check command; research implementation comes next.
-- `configs/`: placeholder for team-agreed experiment configurations.
+- `trading_game/`: setup CLI, public candle downloader, incremental collector, quality checks, and chronological split loader.
+- `scripts/`: Mac mini background-job installer, preview and removal.
+- `configs/`: versioned historical-data plan; trading/evolution settings remain undecided.
 - `data/`: placeholder for data; generated/downloaded files ignored.
 - `results/`: placeholder for measured outputs; no results yet.
-- `tests/`: installation smoke test; trading tests will arrive with their implementations.
+- `tests/`: installation, data-integrity, split-boundary, and information-timing tests.
 - `pyproject.toml`, `uv.lock`, `.python-version`: shared package, tool, and Python versions.
 - `.github/workflows/checks.yml`: automatic setup and code checks on three operating systems.
 - `docs/TODO.md`: proposal-derived checklist.

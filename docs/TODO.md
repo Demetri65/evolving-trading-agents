@@ -1,11 +1,16 @@
 # Project checklist
 
-The shared development setup is implemented. Research items remain open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
+The shared development setup and historical-data pipeline are implemented. Trading and evaluation work remains open. Ownership remains with the team's existing arrangements; the proposal does not define an implementation ownership map.
 
 - [x] Set up the shared Python environment, locked dependencies, setup check, and repository workflow. See [README](../README.md) and [Contributing](../CONTRIBUTING.md).
 - [ ] Both teammates confirm `uv run --locked trading-game check-setup` succeeds on their own computer.
-- [ ] Define chronological train/validation/test periods and data provenance.
-- [ ] Add BTC-USD market-data pipeline and baseline policy families.
+- [x] Define chronological train/validation/test periods and data provenance. See [Data protocol](DATA_PROTOCOL.md).
+- [x] Add the historical BTC-USD market-data pipeline, quality checks, and separate split files.
+- [x] Verify a real Coinbase snapshot and record fingerprints and approved gap segmentation. See [Snapshot receipt](DATA_SNAPSHOT.json).
+- [ ] Both teammates verify matching snapshot fingerprints before combining research results.
+- [x] Add incremental hourly BTC-USD collection, interruption recovery, gap retries, and a macOS background-job installer.
+- [ ] Move the repository to the Mac mini and verify its scheduled collection, sleep settings, and restart behavior. See [Mac mini setup](MAC_MINI_COLLECTOR.md). SSH setup is deferred.
+- [ ] Implement the trend-following, mean-reversion, and breakout baseline policy families.
 - [ ] Specify shared-capital allocator, costs, accounting and limits.
 - [ ] Implement pairwise payoff experiments and deviation-gain metrics.
 - [ ] Add the four conditions: fixed agents, fixed mixture, selection only, selection + mutation.
