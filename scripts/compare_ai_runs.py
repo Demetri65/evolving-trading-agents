@@ -40,6 +40,7 @@ def summarize(run):
     control_events = {i: hashlib.sha256() for i in accounts if not i.endswith("selection_mutation")}
     control_equity = {i: hashlib.sha256() for i in control_events}
     traded, generated_fills, switches = set(), 0, Counter()
+    generated_activity = defaultdict(Counter)
     with (run / "events.jsonl").open() as stream:
         for line in stream:
             event = json.loads(line)
@@ -48,6 +49,9 @@ def summarize(run):
                 if arm in control_events:
                     control_events[arm].update(json.dumps(execution, sort_keys=True).encode())
                 switches[arm] += len(execution["transitioned_seats"])
+                for owner in execution["owners"].values():
+                    if owner.startswith("generated_rule-"):
+                        generated_activity[owner]["active_seat_observations"] += 1
                 for fill in execution["fills"]:
                     category = (
                         "switch"
@@ -59,6 +63,12 @@ def summarize(run):
                         traded.add(fill["strategy_id"])
                         generated_fills += 1
             for decision in event["decisions"]:
+                for seat, owner in decision["owners"].items():
+                    if owner.startswith("generated_rule-"):
+                        generated_activity[owner]["seat_decisions"] += 1
+                        generated_activity[owner]["positive_request_decisions"] += int(
+                            D(decision["requests"][seat]) > 0
+                        )
                 if decision["arm"] in control_events:
                     control_events[decision["arm"]].update(
                         json.dumps(decision, sort_keys=True).encode()
@@ -119,6 +129,7 @@ def summarize(run):
         "unique_admitted": sorted(admitted),
         "unique_traded": sorted(traded),
         "generated_rule_fills": generated_fills,
+        "generated_activity": {i: dict(values) for i, values in generated_activity.items()},
         "replacements": replacements,
         "failed_checks": dict(failures),
         "generation": manifest["generation"],

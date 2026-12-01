@@ -2,6 +2,9 @@
 
 **Paper money only. This is a 2022–2024 training replay, not a live or forward profit result.**
 
+This original Luna result is preserved. See the separately declared
+[Sol and cost-aware admission comparison](AI_SOL_RESULTS.md) for the later revision.
+
 The run scored 2022-02-05T01:00:00+00:00 through 2025-01-01T00:00:00+00:00 after initial warmup: 25,460 hourly observations, 152 weekly population rounds and 24 accounts. The 3 missing training hours remained gaps.
 
 ## Did the agents create new strategies?

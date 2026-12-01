@@ -209,6 +209,39 @@ def test_cost_feedback_rescreens_rejected_rules_without_reading_hidden_window():
     assert context["required_admission_gain"] == pytest.approx(0.0082964)
 
 
+def test_cost_feedback_handles_a_window_shorter_than_first_eligible_fill():
+    config = configuration()  # 24-hour evaluation blocks
+    account = replace(
+        PaperConfig.read(ROOT / "configs/paper_account.toml"), execution_delay_hours=24
+    )
+    c = Cohort(config, account, policies())
+    history = bars(config.history_hours)
+    context = screening_context(
+        PastEvaluator(history, history[-1].available_at, config),
+        c.registry,
+        c.arms,
+        cost_aware=True,
+    )
+    for strategy in context["active_best_and_worst"]:
+        for window in strategy["windows"]:
+            assert window["entries"] == window["exits"] == 0
+            assert window["long_intent_fraction"] == window["turnover"] == 0
+
+
+def test_error_bearing_completion_remains_rejected_but_retains_safe_usage(tmp_path, monkeypatch):
+    monkeypatch.setattr("trading_game.codex_proposer.shutil.which", lambda _: "/codex")
+    error = {"type": "error", "message": "private diagnostic text must not be retained"}
+    proposer = CodexProposer(
+        tmp_path, ExperimentConfig(), runner=fake_runner([], extra_event=error)
+    )
+    member, receipt = proposer.propose({}, round_index=0, screening_cutoff=1)
+    assert member is None and receipt["status"] == "unexpected_tools_or_error"
+    assert receipt["usage"][0]["input_tokens"] == 100
+    assert receipt["event_summary"]["error_events"] == 1
+    assert receipt["event_summary"]["completed_turns"] == 1
+    assert "private diagnostic text" not in next(tmp_path.glob("*.json")).read_text()
+
+
 def test_sol_cost_prompt_is_versioned_and_cannot_reuse_basic_receipt(tmp_path, monkeypatch):
     monkeypatch.setattr("trading_game.codex_proposer.shutil.which", lambda _: "/codex")
     calls = []

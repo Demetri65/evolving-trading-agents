@@ -181,6 +181,14 @@ It uses medium reasoning and a maximum of 160 proposals. Neither configuration
 accesses real trading funds. The model, prompt and admission gate change together;
 their combined result does not identify a model-only effect.
 
+The [completed Sol comparison](docs/AI_SOL_RESULTS.md) reduced the AI condition's
+training loss to **37.99%**, from 45.89–48.05%, but still trailed selection alone's
+33.95% loss in every seed. It produced 136 valid proposals and one admitted rule
+that made simulated trades. The independent audit verified all balances, costs
+and admissions; all three control conditions reproduced their original trading
+paths exactly. Provider failures and the separate admission-only comparison are
+included in the report. This does not establish a profitable trading system.
+
 The new primary forward adapter freezes and runs all four conditions together:
 
 ```sh

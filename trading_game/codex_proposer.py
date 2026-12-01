@@ -137,9 +137,9 @@ def screening_context(evaluator, registry, arms, *, cost_aware=False):
 def cost_screening_context(evaluator, registry, arms):
     """Score strengths and failures on windows 0 and 1 only, including rejected ideas.
 
-    Never pass prior admission outcomes to the model: last week's admission bars
-    may overlap this week's hidden window for other valid round/block settings.
-    Re-evaluate recent definitions on the two currently permitted windows instead.
+    Re-evaluate recent definitions on the two current screening windows instead of
+    mixing in prior admission labels from different windows and opponent mixtures.
+    Valid round spacing already prevents successive admission windows overlapping.
     """
     mutation_arms = [a for a in arms if a.condition == "selection_mutation"]
     active = sorted({i for a in mutation_arms for i in a.members})
@@ -181,7 +181,9 @@ def cost_screening_context(evaluator, registry, arms):
                     **{k: round(v, 6) for k, v in totals.items()},
                     "entries": entries,
                     "exits": exits,
-                    "long_intent_fraction": round(sum(t > 0 for t in signals) / len(signals), 6),
+                    "long_intent_fraction": (
+                        round(sum(t > 0 for t in signals) / len(signals), 6) if signals else 0.0
+                    ),
                 }
             )
         feedback[member_id] = {"id": member_id, "spec": member.spec(), "windows": windows}
@@ -387,10 +389,18 @@ class CodexProposer:
                 if e.get("item", {}).get("type")
                 not in (None, "agent_message", "reasoning", "plan_update")
             ]
+            # Keep available usage and safe event counts even when a response is
+            # rejected after provider errors. Never retain raw error messages.
+            receipt["usage"] = [e["usage"] for e in events if "usage" in e]
+            receipt["event_summary"] = {
+                "error_events": sum(e.get("type") == "error" for e in events),
+                "failed_turns": sum(e.get("type") == "turn.failed" for e in events),
+                "completed_turns": sum(e.get("type") == "turn.completed" for e in events),
+                "unexpected_items": len(forbidden),
+            }
             if forbidden or any(e.get("type") in ("error", "turn.failed") for e in events):
                 receipt["status"] = "unexpected_tools_or_error"
                 return
-            receipt["usage"] = [e["usage"] for e in events if "usage" in e]
             if not output.exists() or output.stat().st_size > 20_000:
                 raise DataError("Missing or oversized structured response.")
             response = json.loads(output.read_text())

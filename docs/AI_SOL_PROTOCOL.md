@@ -26,6 +26,7 @@ Use `configs/experiment-codex-sol.toml`:
 - **GPT-6.2 Sol, medium reasoning**, Standard default speed, existing ChatGPT/Codex
   sign-in. At most 160 calls, one common proposal per eligible weekly round,
   180-second call timeout, no automatic retries or other-model/API fallback.
+  The cap counts CLI invocations; Codex may reconnect internally within one call.
 - **Feedback version 2:** first-two-window net payoff, explicit costs, turnover,
   entries, exits and long-intent fraction. Show the best three and worst three
   active rules, and re-screen the three most recent proposed definitions,
@@ -62,6 +63,8 @@ share and six-member library are unchanged. The four conditions and both
 proportional and uniform allocation remain paired on the same three seeds and
 2022–2024 observations. No account balance is reset by learning. These cost
 assumptions are a declared scenario, not a verified personal Coinbase fee tier.
+Returns include modeled trading fees and slippage. Codex subscription usage is
+recorded separately and is not deducted from the paper account balances.
 
 Replicator selection, empirical payoff tables, equilibrium diagnostics and
 unilateral deviations remain as defined in [the instructor-feedback protocol](RESEARCH_PROTOCOL.md).
@@ -114,3 +117,6 @@ output hashes, reconstructs costs from individual fills, and requires the three
 control conditions' entire decision, execution and equity paths to match exactly.
 It reports per-seed returns and separate costs at owner changes and while owners
 stay the same. The ledger audit additionally checks every cost-aware admission.
+
+The [completed comparison](AI_SOL_RESULTS.md) retains the original Luna run, the
+admission-only diagnostic and the Sol run, including losses and provider failures.
