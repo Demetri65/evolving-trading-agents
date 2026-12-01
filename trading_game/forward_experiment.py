@@ -103,6 +103,10 @@ def load_frozen(output):
         PaperConfig.read(output / "account.toml"),
         load_policies(output / "policies.toml"),
     )
+    if cohort.config.mutation_mode == "codex":
+        from trading_game.codex_proposer import CodexProposer
+
+        cohort.proposer = CodexProposer(output / "proposals", cohort.config)
     return manifest, cohort
 
 

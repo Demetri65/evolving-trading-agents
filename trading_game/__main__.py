@@ -107,6 +107,11 @@ def main() -> int:
         command.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
         command.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
         if name == "experiment-run":
+            command.add_argument(
+                "--replay-proposals",
+                type=Path,
+                help="Replay exact saved AI proposals without model calls",
+            )
             command.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
             command.add_argument("--output", type=Path, default=Path("results/four-conditions-v1"))
             command.add_argument(
@@ -144,9 +149,7 @@ def main() -> int:
             )
 
             config = ExperimentConfig.read(args.experiment)
-            print(
-                "Paper money only. Mutation changes bounded parameters within the three families."
-            )
+            print(f"Paper money only. Mutation mode: {config.mutation_mode}.")
             print(
                 json.dumps(
                     plain(
@@ -176,6 +179,7 @@ def main() -> int:
                 args.experiment,
                 args.output,
                 max_rounds=args.max_rounds,
+                replay_proposals=args.replay_proposals,
             )
             print(
                 f"Completed {report['rounds']} rounds across {report['accounts']} paper accounts."
@@ -307,7 +311,7 @@ def main() -> int:
             print("Setup OK")
             print(f"Python: {platform.python_version()}")
             print(f"Project: evolving-trading-agents {project_version}")
-            print("Stage: four-condition paper experiments and evaluated parameter mutation.")
+            print("Stage: four-condition paper experiments and evaluated strategy generation.")
             return 0
         if args.command == "data-plan":
             plan = DataPlan.read(args.config)

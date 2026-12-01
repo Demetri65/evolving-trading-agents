@@ -20,6 +20,7 @@ Shared setup, data, policies, both allocation rules, the paper account, matched 
 - [x] Correct the course header to ECE-GY 6263 Game Theory and make forward shadow trading primary.
 - [x] Add all four conditions with matched prices/costs and paired random seeds. See [Evolution protocol](EVOLUTION_PROTOCOL.md).
 - [x] Generate bounded parameter variants and evaluate them against fixed opponents before admission on a later past-data window.
+- [x] Add Codex subscription generation of new rule combinations, continuing replacement at capacity, recorded proposals and offline replay. See [AI strategy protocol](AI_STRATEGY_PROTOCOL.md).
 - [x] Measure training-episode net returns, drawdown and turnover against cash/buy-and-hold.
 - [x] Add matched cash/buy-and-hold benchmarks and aggregate metrics to the full forward adapter.
 - [x] Analyze replicator population shares, restricted best responses and local stability on estimated games.

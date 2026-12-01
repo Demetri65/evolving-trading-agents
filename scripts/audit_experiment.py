@@ -43,6 +43,30 @@ def audit(run, dataset):
     fee_rate, slip_rate = D(settings["fee_bps"]) / 10000, D(settings["slippage_bps"]) / 10000
     ids = [a["arm"] for a in report["summary"]["accounts"]]
     rounds = [json.loads(line) for line in (run / "rounds.jsonl").read_text().splitlines()]
+    if report.get("generation"):
+        directory = (
+            Path(report["proposal_replay"])
+            if report.get("proposal_replay")
+            else (run / "proposals")
+        )
+        receipts = {}
+        for name, expected in report["generation"]["receipt_sha256"].items():
+            path = directory / name
+            check(sha256(path.read_bytes()).hexdigest() == expected, "AI receipt changed.")
+            receipt = json.loads(path.read_text())
+            fingerprint = sha256(
+                json.dumps(receipt["request"], sort_keys=True).encode()
+            ).hexdigest()
+            check(fingerprint == receipt["request_sha256"], "AI request fingerprint mismatch.")
+            receipts[fingerprint] = receipt
+        for update in rounds:
+            generation = update.get("generation")
+            if generation:
+                receipt = receipts[generation["request_sha256"]]
+                check(
+                    receipt["request"]["screening_cutoff"] == update["windows"][1]["end_exclusive"],
+                    "AI prompt cutoff includes the admission window.",
+                )
     initial_members = rounds[0]["arms"][0]["members_before"]
     families = {report["strategy_registry"][i]["family"]: i for i in initial_members}
     fixed = {s: families[settings[s]] for s in SEATS}

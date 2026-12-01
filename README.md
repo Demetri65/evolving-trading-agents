@@ -143,6 +143,24 @@ Outputs include `report.md`, `comparison.csv`, all trades/account valuations and
 
 The [recorded development check](docs/EVOLUTION_RESULTS.md) ran four weekly rounds and 24 paper accounts. Two of 24 candidate evaluations led to admission, representing the same distinct variant under the two allocators. All four conditions had negative average returns in this window; mutation did not improve on selection alone. The [verification receipt](docs/EVOLUTION_SMOKE.json) preserves the settings, audit and reproducibility evidence.
 
+### Let Codex invent new trading rules
+
+The AI mode creates new combinations of trading conditions and continues proposing
+when the active library is full. Accepted replacements keep the same paper account
+and pay all switching costs. It uses your ChatGPT-authenticated Codex CLI, with
+GPT-6 Luna at Standard speed by default, and one shared proposal per simulated week.
+
+```sh
+codex login status
+uv run --locked trading-game experiment-run --experiment configs/experiment-codex.toml --output results/ai-training-v1
+```
+
+This runs through training history only, starting with the same three proposal
+families. Invalid or rejected proposals leave the existing strategies trading.
+Generation consumes your Codex allowance; it never switches to API-key billing.
+Read [the AI strategy protocol](docs/AI_STRATEGY_PROTOCOL.md) for limits, saved
+proposal replay, and the distinction between historical development and forward evidence.
+
 The new primary forward adapter freezes and runs all four conditions together:
 
 ```sh
@@ -150,6 +168,9 @@ uv run --locked trading-game experiment-forward-init --days 28
 uv run --locked trading-game experiment-forward-step
 uv run --locked trading-game experiment-forward-report
 ```
+
+To include AI-generated rules in a **new** forward study, pass
+`--experiment configs/experiment-codex.toml` to `experiment-forward-init`.
 
 Initialize only when ready to collect a new common forward window. Collection must supply enough past context first; repeat collection and the observation step on the same machine. No background service, Mac mini trial or real-money trading is activated by this code change. The older `shadow-*` commands remain available for the simpler fixed-pair infrastructure pilot.
 

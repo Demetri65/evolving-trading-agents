@@ -6,6 +6,13 @@ This implements the four conditions in section 3 of the submitted 17 October pro
 
 The proposal does not fix a mutation generator, update cadence, population capacity or admission threshold. The versioned choices below make those open details testable. They are initial implementation choices, not values selected to maximize the observed result.
 
+This document describes the original `configs/experiment.toml` parameter-mutation
+condition, retained for reproducibility. The additional
+[`configs/experiment-codex.toml` mode](AI_STRATEGY_PROTOCOL.md) generates new rule
+combinations through Codex, uses the best screened incumbent as its comparator,
+and keeps generating with evaluated replacement at capacity. Its other three
+conditions, accounting, timing and admission thresholds remain the same.
+
 ## What the four conditions do
 
 | Condition | Population and active seats |

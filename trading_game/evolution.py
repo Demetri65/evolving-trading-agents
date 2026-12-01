@@ -15,6 +15,7 @@ from trading_game.data_plan import HOUR, DataError
 from trading_game.game_analysis import distribution, matrix, replicator_rhs
 from trading_game.market_data import digest
 from trading_game.research import episode
+from trading_game.rule_policy import RulePolicy
 from trading_game.strategies import Breakout, MeanReversion, Policy, TrendFollowing
 
 CONDITIONS = ("fixed_agents", "fixed_mixture", "selection_only", "selection_mutation")
@@ -43,8 +44,23 @@ class ExperimentConfig:
     mutation_share: float = 0.05
     minimum_admission_gain: float = 0.0005
     maximum_candidate_drawdown: float = 0.15
+    mutation_mode: str = "parameters"
+    codex_model: str = "gpt-6-luna"
+    codex_reasoning: str = "low"
+    codex_max_calls: int = 160
+    codex_timeout_seconds: int = 120
 
     def __post_init__(self):
+        if self.mutation_mode not in ("parameters", "codex"):
+            raise DataError("mutation_mode must be parameters or codex.")
+        if self.codex_model not in ("gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol"):
+            raise DataError("Choose an explicitly supported Codex model.")
+        if self.codex_reasoning not in ("low", "medium"):
+            raise DataError("Use low or medium reasoning for bounded generation.")
+        for key, lower, upper in (("codex_max_calls", 1, 1000), ("codex_timeout_seconds", 10, 300)):
+            value = getattr(self, key)
+            if type(value) is not int or not lower <= value <= upper:
+                raise DataError(f"{key} must be an integer in [{lower}, {upper}].")
         if (
             not 1 <= len(self.seeds) <= 10
             or len(set(self.seeds)) != len(self.seeds)
@@ -107,11 +123,20 @@ class Member:
             raise DataError("Mutation exposure fractions must be 0.5, 0.75 or 1.")
         if self.policy.required_history > COMMON_WARMUP:
             raise DataError("Policy exceeds the fixed common warmup budget.")
+        if isinstance(self.policy, RulePolicy):
+            return
+        if self.policy.family not in GRIDS:
+            raise DataError("Unknown policy family.")
         for key, allowed in GRIDS[self.policy.family].items():
             if getattr(self.policy, key) not in allowed:
                 raise DataError(f"{self.policy.family}.{key} is outside the frozen mutation grid.")
 
     def spec(self):
+        if isinstance(self.policy, RulePolicy):
+            return {
+                **self.policy.specification(),
+                "request_fraction": format(self.request_fraction.normalize(), "f"),
+            }
         parameters = {
             key: format(value.normalize(), "f") if isinstance(value, Decimal) else value
             for key, value in asdict(self.policy).items()
@@ -130,6 +155,10 @@ class Member:
 
     @classmethod
     def restore(cls, spec):
+        if spec["family"] == RulePolicy.family:
+            if spec.get("implementation") != "rule-language-v1":
+                raise DataError("Unknown generated rule implementation.")
+            return cls(RulePolicy.restore(spec["parameters"]), Decimal(spec["request_fraction"]))
         classes = {p.family: p for p in (TrendFollowing, MeanReversion, Breakout)}
         parameters = spec["parameters"].copy()
         for key in ("entry_z", "exit_z"):

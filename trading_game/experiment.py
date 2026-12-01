@@ -259,8 +259,9 @@ class HoldBenchmark:
 
 
 class Cohort:
-    def __init__(self, config, account, policies):
+    def __init__(self, config, account, policies, *, proposer=None):
         self.config, self.account_config = config, account
+        self.proposer = proposer
         initial = [Member(p) for p in policies]
         self.registry = {m.id: m for m in initial}
         families = {m.policy.family: m.id for m in initial}
@@ -303,6 +304,18 @@ class Cohort:
             "windows": evaluator.window_description() if evaluator else [],
             "arms": [],
         }
+        generated, generation = None, None
+        if evaluator and self.config.mutation_mode == "codex":
+            from trading_game.codex_proposer import screening_context
+
+            if self.proposer is None:
+                raise DataError("Codex mutation requires a recorded proposal provider.")
+            generated, generation = self.proposer.propose(
+                screening_context(evaluator, self.registry, self.arms),
+                round_index=self.round_index,
+                screening_cutoff=evaluator.windows[1][-1].available_at,
+            )
+            report["generation"] = generation
         for arm in self.arms:
             before = arm.shares.copy()
             members_before = arm.members.copy()
@@ -320,41 +333,75 @@ class Cohort:
                     )
                 if arm.condition == "selection_mutation":
                     mutation = {"status": "capacity_reached", "accepted": False}
-                    if len(arm.members) < self.config.max_population:
+                    proposal = None
+                    if self.config.mutation_mode == "codex":
+                        values = tables[:2].mean(axis=0) @ arm.shares
+                        parent_id = arm.members[int(np.argmax(values))]
+                        mutation = {"status": generation["status"], "accepted": False}
+                        if generated is not None:
+                            if generated.id in arm.members:
+                                mutation["status"] = "duplicate_active_rule"
+                            else:
+                                proposal = (
+                                    generated,
+                                    {
+                                        "kind": "ai_generated_rule",
+                                        "request_sha256": generation["request_sha256"],
+                                    },
+                                )
+                    elif len(arm.members) < self.config.max_population:
                         rng = generator(arm.seed, self.round_index, "mutation")
                         parent_id = sample_member(arm.members, arm.shares, rng.random())
                         proposal = propose_mutation(self.registry[parent_id], arm.members, rng)
                         mutation = {"status": "no_new_neighbor", "accepted": False}
-                        if proposal:
-                            child, change = proposal
-                            self.registry[child.id] = child
-                            expanded, drawdowns = evaluator.table(
-                                [self.registry[i] for i in arm.members] + [child],
-                                arm.account.config,
-                            )
-                            mutation = {
-                                "status": "evaluated",
-                                "parent_id": parent_id,
-                                "child_id": child.id,
-                                "child_spec": child.spec(),
-                                "change": change,
-                                "child_payoffs_against_incumbents": expanded[:, -1, :-1].tolist(),
-                                **mutation_admission(
-                                    expanded[:, -1, :-1],
-                                    tables,
-                                    arm.shares,
-                                    arm.members.index(parent_id),
-                                    drawdowns[:, -1, :-1],
-                                    self.config,
-                                ),
-                            }
-                            if mutation["accepted"]:
-                                arm.members.append(child.id)
-                                arm.shares = [
-                                    x * (1 - self.config.mutation_share) for x in arm.shares
-                                ]
-                                arm.shares.append(self.config.mutation_share)
-                                tables = expanded
+                    if proposal:
+                        child, change = proposal
+                        self.registry[child.id] = child
+                        expanded, drawdowns = evaluator.table(
+                            [self.registry[i] for i in arm.members] + [child], arm.account.config
+                        )
+                        mutation = {
+                            "status": "evaluated",
+                            "parent_id": parent_id,
+                            "child_id": child.id,
+                            "child_spec": child.spec(),
+                            "change": change,
+                            "child_payoffs_against_incumbents": expanded[:, -1, :-1].tolist(),
+                            **mutation_admission(
+                                expanded[:, -1, :-1],
+                                tables,
+                                arm.shares,
+                                arm.members.index(parent_id),
+                                drawdowns[:, -1, :-1],
+                                self.config,
+                            ),
+                        }
+                        if mutation["accepted"]:
+                            retained = list(range(len(arm.members)))
+                            if len(arm.members) >= self.config.max_population:
+                                # Retire lowest screening-payoff member, deterministic ties.
+                                # Positions remain with their owner until a costed seat switch.
+                                retired = min(
+                                    retained,
+                                    key=lambda i: (
+                                        float((tables[:2].mean(axis=0) @ arm.shares)[i]),
+                                        arm.members[i],
+                                    ),
+                                )
+                                mutation["retired_id"] = arm.members[retired]
+                                retained.remove(retired)
+                            weights = np.asarray([arm.shares[i] for i in retained])
+                            if len(retained) != len(arm.members):
+                                weights = (
+                                    weights / weights.sum()
+                                    if weights.sum()
+                                    else (np.ones(len(retained)) / len(retained))
+                                )
+                            arm.members = [arm.members[i] for i in retained] + [child.id]
+                            arm.shares = (weights * (1 - self.config.mutation_share)).tolist()
+                            arm.shares.append(self.config.mutation_share)
+                            indices = retained + [expanded.shape[1] - 1]
+                            tables = expanded[:, indices, :][:, :, indices]
             if arm.condition != "fixed_agents":
                 rng = generator(arm.seed, self.round_index, "seats")
                 arm.desired = {
@@ -593,7 +640,14 @@ def write_report(output, report):
 
 
 def run_experiment(
-    dataset, policies_path, account_path, experiment_path, output, *, max_rounds=None
+    dataset,
+    policies_path,
+    account_path,
+    experiment_path,
+    output,
+    *,
+    max_rounds=None,
+    replay_proposals=None,
 ):
     config, account = ExperimentConfig.read(experiment_path), PaperConfig.read(account_path)
     policies = load_policies(policies_path)
@@ -604,6 +658,14 @@ def run_experiment(
     source = json.loads((dataset / "manifest.json").read_text())
     cohort = Cohort(config, account, policies)
     output.mkdir(parents=True, exist_ok=False)
+    if config.mutation_mode == "codex":
+        from trading_game.codex_proposer import CodexProposer
+
+        cohort.proposer = CodexProposer(
+            replay_proposals or output / "proposals", config, replay=replay_proposals is not None
+        )
+    elif replay_proposals is not None:
+        raise DataError("Proposal replay requires codex mutation mode.")
     for name, path in (
         ("experiment.toml", experiment_path),
         ("account.toml", account_path),
@@ -636,6 +698,7 @@ def run_experiment(
         "mutations_admitted": 0,
         "scored_observations": 0,
         "missing_scored_hours": 0,
+        "proposal_replay": str(replay_proposals) if replay_proposals else None,
     }
     manifest = output / "manifest.json"
     save_json(manifest, report)
@@ -736,6 +799,22 @@ def run_experiment(
                 for n in ("rounds.jsonl", "events.jsonl", "equity.csv")
             },
         )
+        if config.mutation_mode == "codex":
+            proposal_files = sorted(cohort.proposer.directory.glob("*.json"))
+            receipts = [json.loads(p.read_text()) for p in proposal_files]
+            report["generation"] = {
+                "successful_proposals": sum(r["status"] == "proposed" for r in receipts),
+                "unique_proposals": len(
+                    {r["member_id"] for r in receipts if r["status"] == "proposed"}
+                ),
+                "recorded_calls_attempted": sum(r["call_attempted"] for r in receipts),
+                "live_calls_this_run": 0
+                if replay_proposals
+                else sum(r["call_attempted"] for r in receipts),
+                "receipt_sha256": {p.name: digest(p.read_bytes()) for p in proposal_files},
+                "historical_limitation": "Model pretraining may contain these dates. "
+                "Anonymization cannot establish unseen historical performance.",
+            }
         save_json(output / "final_state.json", cohort.snapshot())
         write_report(output, report)
         report["output_sha256"].update(
