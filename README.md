@@ -167,6 +167,20 @@ The [completed 2022–2024 AI training replay](docs/AI_TRAINING_RESULTS.md) gene
 alone. The capability works; this run did not demonstrate a profitable strategy.
 The full ledger audit and saved-proposal replay are recorded with the results.
 
+A separate [GPT-6.2 Sol experiment](docs/AI_SOL_PROTOCOL.md) gives the generator
+feedback on costs, turnover and unsuccessful ideas, and requires candidates to
+cover an outgoing position's liquidation cost with consistent screening gains.
+The original configuration and evidence remain available. To run the Sol protocol
+through your existing Codex sign-in:
+
+```sh
+uv run --locked trading-game experiment-run --experiment configs/experiment-codex-sol.toml --output results/ai-sol-training-v2
+```
+
+It uses medium reasoning and a maximum of 160 proposals. Neither configuration
+accesses real trading funds. The model, prompt and admission gate change together;
+their combined result does not identify a model-only effect.
+
 The new primary forward adapter freezes and runs all four conditions together:
 
 ```sh

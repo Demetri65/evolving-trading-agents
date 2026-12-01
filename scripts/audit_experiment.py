@@ -81,6 +81,46 @@ def audit(run, dataset):
         for arm in update["arms"]:
             check(abs(sum(arm["shares_after"]) - 1) <= 1e-12, "Invalid population mass.")
             mutation = arm["mutation"]
+            if (
+                report["config"].get("cost_aware_admission")
+                and mutation
+                and mutation.get("status") == "evaluated"
+            ):
+                reserve_cost = (
+                    D(settings["per_agent_exposure_cap_usd"])
+                    * (slip_rate + fee_rate * (1 - slip_rate))
+                    / (initial / 2)
+                )
+                hurdle = float(reserve_cost) + report["config"]["minimum_admission_gain"]
+                check(
+                    abs(mutation["transition_cost_reserve"] - float(reserve_cost)) < 1e-14,
+                    "Wrong outgoing-sale reserve.",
+                )
+                check(
+                    abs(mutation["required_gain_with_transition"] - hurdle) < 1e-14,
+                    "Wrong cost-aware admission hurdle.",
+                )
+                child, parent = (
+                    mutation["child_expected_payoffs"],
+                    mutation["parent_expected_payoffs"],
+                )
+                expected_checks = {
+                    "screening_covers_transition": mutation["screening_gain"] > hurdle,
+                    "admission_parent_covers_transition": mutation["admission_parent_gain"]
+                    > hurdle,
+                    "admission_population_covers_transition": mutation["admission_population_gain"]
+                    > hurdle,
+                    "screening_consistent": all(child[i] > parent[i] for i in (0, 1)),
+                    "admission_covers_cash_and_transition": child[2] >= float(reserve_cost),
+                }
+                check(
+                    all(mutation["checks"].get(k) == v for k, v in expected_checks.items()),
+                    "Cost-aware admission decision does not match its evidence.",
+                )
+                check(
+                    mutation["accepted"] == all(mutation["checks"].values()),
+                    "Candidate accepted/rejected contrary to its recorded checks.",
+                )
             if mutation and mutation.get("accepted"):
                 check(all(mutation["checks"].values()), "Admitted candidate failed a check.")
                 check(

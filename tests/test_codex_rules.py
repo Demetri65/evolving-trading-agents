@@ -296,7 +296,10 @@ def test_generated_policy_can_be_evaluated_under_both_allocation_rules():
         assert np.isfinite(drawdown).all()
 
 
-def test_forward_codex_generation_survives_restart_and_uses_receipt_time(tmp_path, monkeypatch):
+@pytest.mark.parametrize("feedback", ["basic", "cost_aware"])
+def test_forward_codex_generation_survives_restart_and_uses_receipt_time(
+    tmp_path, monkeypatch, feedback
+):
     from test_forward_experiment import at, quote
 
     from trading_game.forward_experiment import forward_step, initialize_forward
@@ -305,6 +308,7 @@ def test_forward_codex_generation_survives_restart_and_uses_receipt_time(tmp_pat
     settings.write_text(
         'schema_version=1\nseeds=[17]\nallocation_rules=["proportional"]\n'
         'round_hours=24\nevaluation_block_hours=24\nmutation_mode="codex"\n'
+        f'codex_feedback="{feedback}"\ncost_aware_admission=true\n'
     )
     config = ExperimentConfig.read(settings)
     history = bars(config.history_hours)

@@ -98,3 +98,19 @@ uv run --locked python scripts/audit_experiment.py results/codex-sol-training-20
 Each run saves the exact prompt, model, reasoning, response, source/config/data
 hashes and call outcomes. Exact proposal replay makes no model calls. The new
 protocol gets separate output directories and never overwrites the Luna evidence.
+
+### Secondary admission-only diagnostic
+
+`scripts/replay_candidate_schedule.py` can re-evaluate the original Luna candidate
+schedule with `cost_aware_admission = true` and the original `basic` feedback mode.
+It makes no model calls, verifies the source receipts and information cutoffs,
+and labels the output as a frozen-candidate ablation. Holding proposals fixed
+isolates the gate's effect conditional on those historical proposals. It does
+not represent what Luna would propose after seeing a different population and is
+not exact prompt replay. This diagnostic is not used to retune the declared gate.
+
+`scripts/compare_ai_runs.py OLD NEW --output PATH` verifies both completed runs'
+output hashes, reconstructs costs from individual fills, and requires the three
+control conditions' entire decision, execution and equity paths to match exactly.
+It reports per-seed returns and separate costs at owner changes and while owners
+stay the same. The ledger audit additionally checks every cost-aware admission.
