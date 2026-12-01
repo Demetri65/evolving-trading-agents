@@ -311,7 +311,12 @@ class Cohort:
             if self.proposer is None:
                 raise DataError("Codex mutation requires a recorded proposal provider.")
             generated, generation = self.proposer.propose(
-                screening_context(evaluator, self.registry, self.arms),
+                screening_context(
+                    evaluator,
+                    self.registry,
+                    self.arms,
+                    cost_aware=self.config.codex_feedback == "cost_aware",
+                ),
                 round_index=self.round_index,
                 screening_cutoff=evaluator.windows[1][-1].available_at,
             )
@@ -374,6 +379,7 @@ class Cohort:
                                 arm.members.index(parent_id),
                                 drawdowns[:, -1, :-1],
                                 self.config,
+                                arm.account.config,
                             ),
                         }
                         if mutation["accepted"]:

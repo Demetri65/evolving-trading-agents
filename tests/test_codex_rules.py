@@ -163,7 +163,8 @@ def test_timeout_and_tool_use_are_not_trading_candidates_or_auto_retried(tmp_pat
     assert p.propose({}, round_index=1, screening_cutoff=1)[1]["status"] == "timeout"
 
 
-def test_prompt_excludes_later_admission_prices_and_payoffs():
+@pytest.mark.parametrize("cost_aware", [False, True])
+def test_prompt_excludes_later_admission_prices_and_payoffs(cost_aware):
     config = configuration()
     c = Cohort(config, PaperConfig.read(ROOT / "configs/paper_account.toml"), policies())
     history = bars(config.history_hours)
@@ -173,10 +174,59 @@ def test_prompt_excludes_later_admission_prices_and_payoffs():
     ]
     a = PastEvaluator(history, history[-1].available_at, config)
     b = PastEvaluator(changed, changed[-1].available_at, config)
-    assert screening_context(a, c.registry, c.arms) == screening_context(b, c.registry, c.arms)
-    context = json.dumps(screening_context(a, c.registry, c.arms))
+    assert screening_context(a, c.registry, c.arms, cost_aware=cost_aware) == screening_context(
+        b, c.registry, c.arms, cost_aware=cost_aware
+    )
+    context = json.dumps(screening_context(a, c.registry, c.arms, cost_aware=cost_aware))
     assert str(history[-1].timestamp) not in context
     assert "BTC" not in context
+
+
+def test_cost_feedback_rescreens_rejected_rules_without_reading_hidden_window():
+    config = replace(configuration(), cost_aware_admission=True)
+    c = Cohort(config, PaperConfig.read(ROOT / "configs/paper_account.toml"), policies())
+    rejected = proposal_member(proposal())
+    c.registry[rejected.id] = rejected  # archived, but never admitted to any account
+    history = bars(config.history_hours)
+
+    class ScreeningOnly(PastEvaluator):
+        def pair(self, left, right, window, account):
+            assert window in (0, 1), "Prompt evaluated the hidden admission window"
+            return super().pair(left, right, window, account)
+
+    context = screening_context(
+        ScreeningOnly(history, history[-1].available_at, config),
+        c.registry,
+        c.arms,
+        cost_aware=True,
+    )
+    feedback = context["recent_generated_rules_rescreened"][0]
+    assert feedback["id"] == rejected.id
+    assert len(feedback["windows"]) == 2
+    for window in feedback["windows"]:
+        assert window["cost_payoff"] >= 0 and window["turnover"] >= 0
+        assert 0 <= window["long_intent_fraction"] <= 1
+    assert context["required_admission_gain"] == pytest.approx(0.0082964)
+
+
+def test_sol_cost_prompt_is_versioned_and_cannot_reuse_basic_receipt(tmp_path, monkeypatch):
+    monkeypatch.setattr("trading_game.codex_proposer.shutil.which", lambda _: "/codex")
+    calls = []
+    config = ExperimentConfig(
+        codex_model="gpt-6.2-sol", codex_reasoning="medium", codex_feedback="cost_aware"
+    )
+    proposer = CodexProposer(tmp_path, config, runner=fake_runner(calls))
+    proposer.propose({}, round_index=0, screening_cutoff=1)
+    command, kwargs = calls[0]
+    assert command[command.index("--model") + 1] == "gpt-6.2-sol"
+    assert 'model_reasoning_effort="medium"' in command
+    assert "buy/hold spread" in kwargs["input"]
+    receipt = json.loads(next(tmp_path.glob("*.json")).read_text())
+    assert receipt["request"]["protocol"] == "codex-rule-proposal-v2"
+    with pytest.raises(DataError, match="No exact recorded"):
+        CodexProposer(tmp_path, replace(config, codex_feedback="basic"), replay=True).propose(
+            {}, round_index=0, screening_cutoff=1
+        )
 
 
 def test_generation_continues_at_capacity_and_failure_keeps_existing_traders():

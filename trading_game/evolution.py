@@ -49,8 +49,14 @@ class ExperimentConfig:
     codex_reasoning: str = "low"
     codex_max_calls: int = 160
     codex_timeout_seconds: int = 120
+    codex_feedback: str = "basic"
+    cost_aware_admission: bool = False
 
     def __post_init__(self):
+        if self.codex_feedback not in ("basic", "cost_aware"):
+            raise DataError("codex_feedback must be basic or cost_aware.")
+        if type(self.cost_aware_admission) is not bool:
+            raise DataError("cost_aware_admission must be a boolean.")
         if self.mutation_mode not in ("parameters", "codex"):
             raise DataError("mutation_mode must be parameters or codex.")
         if self.codex_model not in ("gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol"):
@@ -226,7 +232,24 @@ def select_shares(payoffs, shares, duration):
     return (updated / updated.sum()).tolist()
 
 
-def mutation_admission(child_payoffs, incumbent_tables, shares, parent_index, drawdowns, config):
+def transition_cost_reserve(account):
+    """One capped outgoing sale, in the same initial-seat-funding payoff units.
+
+    Fresh evaluation episodes already charge a candidate's incoming trades, but
+    do not liquidate the outgoing owner's inventory. This conservative reserve
+    prices one such sale; it is not a bound on all later switches or price risk.
+    """
+    fee, slip = account.fee_bps / 10000, account.slippage_bps / 10000
+    return float(
+        account.per_agent_exposure_cap_usd
+        * (slip + fee * (1 - slip))
+        / (account.initial_cash_usd / 2)
+    )
+
+
+def mutation_admission(
+    child_payoffs, incumbent_tables, shares, parent_index, drawdowns, config, account=None
+):
     tables = np.asarray(incumbent_tables, dtype=float)
     child = np.asarray(child_payoffs, dtype=float)
     if tables.ndim != 3 or tables.shape[0] != 3:
@@ -253,6 +276,20 @@ def mutation_admission(child_payoffs, incumbent_tables, shares, parent_index, dr
         "admission_nonnegative_after_costs": bool(expected[2] >= 0),
         "drawdown_within_limit": bool(np.max(drawdowns) <= config.maximum_candidate_drawdown),
     }
+    extra = {}
+    if config.cost_aware_admission:
+        if account is None:
+            raise DataError("Cost-aware admission requires the actual paper cost configuration.")
+        reserve = transition_cost_reserve(account)
+        hurdle = config.minimum_admission_gain + reserve
+        checks.update(
+            screening_covers_transition=development_gain > hurdle,
+            admission_parent_covers_transition=holdout_parent_gain > hurdle,
+            admission_population_covers_transition=holdout_population_gain > hurdle,
+            screening_consistent=bool(np.all(expected[:2] > parent[:2])),
+            admission_covers_cash_and_transition=bool(expected[2] >= reserve),
+        )
+        extra = {"transition_cost_reserve": reserve, "required_gain_with_transition": hurdle}
     return {
         "accepted": all(checks.values()),
         "checks": checks,
@@ -264,6 +301,7 @@ def mutation_admission(child_payoffs, incumbent_tables, shares, parent_index, dr
         "admission_parent_gain": holdout_parent_gain,
         "admission_population_gain": holdout_population_gain,
         "maximum_pair_account_drawdown": float(np.max(drawdowns)),
+        **extra,
         "claim": "Past-only screening, not a statistical or forward-profit guarantee.",
     }
 

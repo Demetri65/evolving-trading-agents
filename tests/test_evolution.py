@@ -17,6 +17,7 @@ from trading_game.evolution import (
     mutation_admission,
     propose_mutation,
     select_shares,
+    transition_cost_reserve,
 )
 from trading_game.market_data import Candle
 from trading_game.strategies import MeanReversion, load_policies
@@ -116,6 +117,31 @@ def test_fitness_uses_three_chronological_windows_and_rejects_future_or_missing_
     assert np.isfinite(table).all()
 
 
+def test_cost_aware_gate_prices_outgoing_sale_and_rejects_inconsistent_gains():
+    account = PaperConfig.read(ROOT / "configs/paper_account.toml")
+    config = ExperimentConfig(cost_aware_admission=True)
+    reserve = transition_cost_reserve(account)
+    # $6000 sold at 5 bps below mark, plus 60 bps fee on that fill / $5000 funding.
+    assert reserve == pytest.approx((3 + 5997 * 0.006) / 5000)
+    tables, dd, shares = np.zeros((3, 3, 3)), np.zeros((3, 3)), [1 / 3] * 3
+
+    def check(payoffs, settings=config):
+        return mutation_admission(np.asarray(payoffs), tables, shares, 0, dd, settings, account)
+
+    small = np.full((3, 3), 0.005)
+    assert check(small, ExperimentConfig())["accepted"]
+    rejected = check(small)
+    assert not rejected["accepted"]
+    assert not rejected["checks"]["admission_parent_covers_transition"]
+    assert rejected["required_gain_with_transition"] == pytest.approx(reserve + 0.0005)
+    inconsistent = np.array([[-0.001] * 3, [0.04] * 3, [0.02] * 3])
+    assert check(inconsistent)["checks"]["screening_covers_transition"]
+    assert not check(inconsistent)["checks"]["screening_consistent"]
+    assert check(np.full((3, 3), 0.02))["accepted"]
+    with pytest.raises(DataError, match="actual paper cost"):
+        mutation_admission(small, tables, shares, 0, dd, config)
+
+
 @pytest.mark.parametrize(
     "update",
     [
@@ -129,6 +155,8 @@ def test_fitness_uses_three_chronological_windows_and_rejects_future_or_missing_
         {"selection_time": float("nan")},
         {"mutation_share": 1},
         {"max_population": 2},
+        {"codex_feedback": "unbounded"},
+        {"cost_aware_admission": 1},
     ],
 )
 def test_invalid_experiment_controls_rejected(update):

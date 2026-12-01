@@ -4,6 +4,10 @@ ECE-GY 6263 Game Theory. All money is simulated. This extends the proposal's
 selection-plus-mutation condition; the other three conditions are unchanged.
 It starts with the submitted trend-following, mean-reversion and breakout policies.
 
+This page preserves the original Luna protocol. The separately declared
+[GPT-6.2 Sol revision](AI_SOL_PROTOCOL.md) adds cost and failure feedback and a
+stricter admission gate; use `configs/experiment-codex-sol.toml` for that experiment.
+
 ## What happens each week
 
 1. Replay the same three past weekly windows used by the existing evaluator.

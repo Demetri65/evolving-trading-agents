@@ -10,7 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from trading_game.data_plan import DataError
-from trading_game.evolution import Member
+from trading_game.evolution import COMMON_WARMUP, Member, transition_cost_reserve
 from trading_game.market_data import digest, save_json
 from trading_game.rule_policy import RulePolicy, proposal_schema
 
@@ -47,6 +47,28 @@ rationale must be short, plain English; describe a testable hypothesis, not prof
 Use screening feedback to improve prior ideas or explore a different combination.
 """
 
+COST_INSTRUCTIONS = """
+Cost-aware research protocol v2:
+Study the two screening windows separately, including weak and recent proposals.
+Net payoff already subtracts actual trading costs. The separate cost and turnover
+fields explain failures; do not subtract them a second time. Entries/exits count
+intent changes, not tiny dollar rebalances. No entries means no evidence of a
+profitable trading rule, even if sitting in cash beat a losing strategy.
+At these costs a buy and sell need about 2*(fee_bps+slippage_bps)/10000 in price
+movement just to break even. A new owner also incurs an outgoing liquidation.
+Look for persistent signals whose plausible holding horizon can absorb that cost.
+Use distinct entry and exit conditions (a buy/hold spread), not a hair-trigger
+reversal of the same threshold. Longer lookbacks or confirmation may help, but
+do not assume that longer is always better or that past momentum must continue.
+Choose one simple, testable change in logic supported by the supplied feedback.
+Avoid adding many gates that never fire. Rationale: briefly identify the observed
+failure, the proposed change, and how it could still fail. Do not promise profit.
+The gate also requires improvement in BOTH screening windows and, when enabled,
+an advantage exceeding the supplied transition-cost hurdle on their mean and on
+the later admission window. You cannot see that later window. All thresholds are
+decimal fractions in the feature's units, not percentages. Respect every bound.
+"""
+
 
 def proposal_member(response):
     if not isinstance(response, dict) or set(response) != {
@@ -68,8 +90,10 @@ def proposal_member(response):
     )
 
 
-def screening_context(evaluator, registry, arms):
+def screening_context(evaluator, registry, arms, *, cost_aware=False):
     """Never expose window 3 or its scores, dates, absolute prices or asset name."""
+    if cost_aware:
+        return cost_screening_context(evaluator, registry, arms)
     bars = evaluator.windows[1]
     # At most 28 normalized daily blocks including warmup; no raw price identity.
     daily = []
@@ -107,6 +131,95 @@ def screening_context(evaluator, registry, arms):
         "fees_bps_per_fill": str(arms[0].account.config.fee_bps),
         "slippage_bps_per_fill": str(arms[0].account.config.slippage_bps),
         "meaning": "Payoffs are net seat PnL divided by fixed initial seat funding.",
+    }
+
+
+def cost_screening_context(evaluator, registry, arms):
+    """Score strengths and failures on windows 0 and 1 only, including rejected ideas.
+
+    Never pass prior admission outcomes to the model: last week's admission bars
+    may overlap this week's hidden window for other valid round/block settings.
+    Re-evaluate recent definitions on the two currently permitted windows instead.
+    """
+    mutation_arms = [a for a in arms if a.condition == "selection_mutation"]
+    active = sorted({i for a in mutation_arms for i in a.members})
+    recent = [m.id for m in registry.values() if isinstance(m.policy, RulePolicy)][-3:]
+    feedback = {}
+    for member_id in dict.fromkeys(active + recent):
+        member = registry[member_id]
+        windows = []
+        for window in (0, 1):
+            totals = dict.fromkeys(("net_payoff", "cost_payoff", "turnover"), 0.0)
+            for arm in mutation_arms:
+                denominator = float(arm.account.config.initial_cash_usd / 2)
+                for other_id, weight in zip(arm.members, arm.shares, strict=True):
+                    other = registry[other_id]
+                    for seat, left, right in ((0, member, other), (1, other, member)):
+                        result = evaluator.pair(left, right, window, arm.account.config)
+                        scale = float(weight) / (2 * len(mutation_arms))
+                        totals["net_payoff"] += scale * float(result["payoffs"][seat])
+                        totals["cost_payoff"] += (
+                            scale
+                            * (
+                                float(result["seat_fees_usd"][seat])
+                                + float(result["seat_slippage_usd"][seat])
+                            )
+                            / denominator
+                        )
+                        totals["turnover"] += scale * float(result["seat_turnover"][seat])
+            # Match the delayed fills scored inside this episode, excluding the
+            # last decisions which cannot execute before its end.
+            delay = mutation_arms[0].account.config.execution_delay_hours
+            signals = evaluator.signal(member, window)[COMMON_WARMUP - 1 : -1 - delay]
+            previous, entries, exits = 0, 0, 0
+            for target in signals:
+                entries += int(target > 0 and previous == 0)
+                exits += int(target == 0 and previous > 0)
+                previous = target
+            windows.append(
+                {
+                    **{k: round(v, 6) for k, v in totals.items()},
+                    "entries": entries,
+                    "exits": exits,
+                    "long_intent_fraction": round(sum(t > 0 for t in signals) / len(signals), 6),
+                }
+            )
+        feedback[member_id] = {"id": member_id, "spec": member.spec(), "windows": windows}
+    ranking = sorted(
+        active,
+        key=lambda i: (-sum(w["net_payoff"] for w in feedback[i]["windows"]), i),
+    )
+    selected = list(dict.fromkeys(ranking[:3] + ranking[-3:]))
+    bars, daily = evaluator.windows[1], []
+    for start in range(0, len(bars), 24):
+        block = bars[start : start + 24]
+        daily.append(
+            {
+                "hours": len(block),
+                "return": round(float(block[-1].close / block[0].open - 1), 6),
+                "range": round(
+                    float(max(c.high for c in block) / min(c.low for c in block) - 1), 6
+                ),
+            }
+        )
+    account = mutation_arms[0].account.config
+    reserve = transition_cost_reserve(account) if evaluator.config.cost_aware_admission else 0
+    return {
+        "daily_past_summaries": daily[-28:],
+        "active_best_and_worst": [feedback[i] for i in selected],
+        "recent_generated_rules_rescreened": [feedback[i] for i in recent],
+        "fees_bps_per_fill": str(account.fee_bps),
+        "slippage_bps_per_fill": str(account.slippage_bps),
+        "transition_cost_reserve": reserve,
+        "required_admission_gain": evaluator.config.minimum_admission_gain + reserve,
+        "screening_consistency_required": evaluator.config.cost_aware_admission,
+        "meaning": (
+            "Two screening windows, oldest first. Net and cost payoffs use initial seat "
+            "funding; turnover is both buy and sell notional divided by that funding. "
+            "Averages use each mutation account's incumbent opponent shares and both "
+            "seat orders. Initial warmup is excluded from activity. Recent ideas are "
+            "retested here, not labeled by hidden admission outcomes."
+        ),
     }
 
 
@@ -161,9 +274,11 @@ class CodexProposer:
             self.directory.mkdir(parents=True, exist_ok=True)
 
     def propose(self, context, *, round_index, screening_cutoff):
-        prompt = INSTRUCTIONS + "\nResearch context:\n" + json.dumps(context, sort_keys=True)
+        cost_aware = self.config.codex_feedback == "cost_aware"
+        instructions = INSTRUCTIONS + (COST_INSTRUCTIONS if cost_aware else "")
+        prompt = instructions + "\nResearch context:\n" + json.dumps(context, sort_keys=True)
         request = {
-            "protocol": PROTOCOL,
+            "protocol": "codex-rule-proposal-v2" if cost_aware else PROTOCOL,
             "round": round_index,
             "screening_cutoff": screening_cutoff,
             "model": self.config.codex_model,

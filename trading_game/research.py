@@ -113,6 +113,12 @@ def episode(candles, signals, variants, config):
             "mean_requested_usd": [requested[s] / len(candles) for s in SEATS],
             "mean_granted_usd": [granted[s] / len(candles) for s in SEATS],
             "fills": len(account.fills),
+            "seat_fees_usd": [account.fees[s] for s in SEATS],
+            "seat_slippage_usd": [account.slippage[s] for s in SEATS],
+            "seat_turnover": [
+                sum(t.btc * t.fill_price for t in account.fills if t.seat == s) / denominator
+                for s in SEATS
+            ],
         }
     )
 
