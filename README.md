@@ -161,6 +161,12 @@ Generation consumes your Codex allowance; it never switches to API-key billing.
 Read [the AI strategy protocol](docs/AI_STRATEGY_PROTOCOL.md) for limits, saved
 proposal replay, and the distinction between historical development and forward evidence.
 
+The [completed 2022–2024 AI training replay](docs/AI_TRAINING_RESULTS.md) generated
+144 valid proposals from 147 Codex calls and admitted seven distinct rules. The AI condition lost
+45.89–48.05% on average, depending on allocation, versus a 33.95% loss for selection
+alone. The capability works; this run did not demonstrate a profitable strategy.
+The full ledger audit and saved-proposal replay are recorded with the results.
+
 The new primary forward adapter freezes and runs all four conditions together:
 
 ```sh

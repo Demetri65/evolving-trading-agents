@@ -51,7 +51,7 @@ class Predicate:
             "window": self.window,
             "slow_window": self.slow_window,
             "operator": self.operator,
-            "threshold": format(self.threshold.normalize(), "f"),
+            "threshold": format((self.threshold or D(0)).normalize(), "f"),
         }
 
     def value(self, bars):

@@ -224,10 +224,27 @@ class CodexProposer:
         environment = {
             k: v
             for k, v in os.environ.items()
-            if k not in {"OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"}
+            if k not in {"OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL", "CODEX_ACCESS_TOKEN"}
         }
         with tempfile.TemporaryDirectory(prefix="trading-rule-") as temporary:
             directory = Path(temporary)
+            auth = self.runner(
+                [executable, "login", "status"],
+                text=True,
+                capture_output=True,
+                cwd=directory,
+                env=environment,
+                timeout=10,
+                check=False,
+            )
+            if (
+                auth.returncode
+                or "logged in using chatgpt" not in (auth.stdout + auth.stderr).lower()
+            ):
+                # Reject before enforcing a different login method: do not clear a
+                # teammate's existing API-key session or accidentally bill that key.
+                receipt["status"] = "chatgpt_login_required"
+                return
             schema, output = directory / "schema.json", directory / "response.json"
             instructions = directory / "instructions.txt"
             instructions.write_text(SYSTEM)

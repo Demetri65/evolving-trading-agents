@@ -104,6 +104,8 @@ def test_invalid_model_rules_are_rejected(change):
 
 def fake_runner(calls, *, extra_event=None):
     def run(command, **kw):
+        if command[1:] == ["login", "status"]:
+            return subprocess.CompletedProcess(command, 0, "", "Logged in using ChatGPT")
         calls.append((command, kw))
         Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(proposal()))
         events = [{"type": "turn.completed", "usage": {"input_tokens": 100, "output_tokens": 50}}]
@@ -298,3 +300,21 @@ def test_corrupted_saved_response_cannot_be_replayed(tmp_path, monkeypatch):
     file.write_text(json.dumps(saved))
     with pytest.raises(DataError, match="fingerprint changed"):
         p.propose({}, round_index=0, screening_cutoff=0)
+
+
+def test_api_login_is_rejected_before_exec_without_changing_authentication(tmp_path, monkeypatch):
+    monkeypatch.setattr("trading_game.codex_proposer.shutil.which", lambda _: "/codex")
+    calls = []
+
+    def api_login(command, **kwargs):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0, "Logged in using an API key", "")
+
+    p = CodexProposer(tmp_path, ExperimentConfig(), runner=api_login)
+    member, receipt = p.propose({}, round_index=0, screening_cutoff=0)
+    assert member is None and receipt["status"] == "chatgpt_login_required"
+    assert calls == [["/codex", "login", "status"]]
+
+
+def test_negative_zero_threshold_does_not_create_a_new_rule():
+    assert proposal_member(proposal("0")).id == proposal_member(proposal("-0.0")).id

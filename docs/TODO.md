@@ -12,7 +12,8 @@ Shared setup, data, policies, both allocation rules, the paper account, matched 
 - [ ] Move the repository to the Mac mini and verify its scheduled collection, sleep settings, and restart behavior. See [Mac mini setup](MAC_MINI_COLLECTOR.md). SSH setup is deferred.
 - [x] Implement the trend-following, mean-reversion, and breakout baseline policy families with versioned settings and a training-only signal preview. See [Strategy protocol](STRATEGY_PROTOCOL.md).
 - [x] Implement past-only selection/mutation and run a bounded training integration check with retained results.
-- [ ] Complete full-period training experiments and predeclared comparisons; use validation for frozen choices and keep the final historical test reserved.
+- [x] Complete the first full 2022–2024 four-condition training replay with AI-generated rules, audited accounting and retained losses. See [AI training results](AI_TRAINING_RESULTS.md).
+- [ ] Freeze further research choices before validation and keep the final historical test reserved; collect the primary forward comparison.
 - [x] Implement the shared-capital allocator, paper costs, reconciled accounting and fixed simulated limits. See [Paper protocol](PAPER_PROTOCOL.md).
 - [ ] Calibrate execution assumptions against available quotes/fills and the actual Coinbase account fee tier before any live pilot or execution-accuracy claim.
 - [x] Implement matched training-quarter payoff experiments, fixed-opponent deviation gains and paired block-bootstrap uncertainty. See [Research protocol](RESEARCH_PROTOCOL.md).

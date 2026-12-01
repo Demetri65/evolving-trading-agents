@@ -159,7 +159,9 @@ def main() -> int:
                             "initial_members": [
                                 Member(p).spec() for p in load_policies(args.policies)
                             ],
-                            "mutation_grids": GRIDS,
+                            "mutation_grids": GRIDS
+                            if config.mutation_mode == "parameters"
+                            else None,
                             "common_warmup": COMMON_WARMUP,
                             "required_past_hours": config.history_hours,
                             "account": asdict(PaperConfig.read(args.account)),
