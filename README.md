@@ -189,6 +189,34 @@ and admissions; all three control conditions reproduced their original trading
 paths exactly. Provider failures and the separate admission-only comparison are
 included in the report. This does not establish a profitable trading system.
 
+## Compare cost-aware starting strategies
+
+The original selection-only loss also reflects frequent entries and exits. The
+[cost-filter protocol](docs/BASELINE_COST_PROTOCOL.md) adds a fixed 1.31% signal
+buffer to the same three families. That threshold comes from the existing paper
+fees and slippage. It leaves windows, capital limits, selection and allocation
+rules unchanged. Parameter mutations inherit the buffer.
+
+Run the matched four-condition comparison without any model calls:
+
+```sh
+uv run --locked trading-game experiment-run --policies configs/baseline_policies.toml --output results/baseline-original-training-2022-2024-v2
+uv run --locked trading-game experiment-run --policies configs/cost_aware_policies.toml --output results/baseline-filtered-training-2022-2024-v2
+uv run --locked python scripts/audit_experiment.py results/baseline-original-training-2022-2024-v2
+uv run --locked python scripts/audit_experiment.py results/baseline-filtered-training-2022-2024-v2
+uv run --locked python scripts/compare_policy_runs.py results/baseline-original-training-2022-2024-v2 results/baseline-filtered-training-2022-2024-v2 --output results/baseline-cost-comparison.json
+```
+
+These commands use training data only and refuse to overwrite old runs. The
+original profile stays available for reproduction; pass `--policies` explicitly
+to select the revised profile. [Results and diagnosis](docs/BASELINE_COST_RESULTS.md)
+separate saved-trade cost attribution from a zero-cost counterfactual. The fixed
+buffer is a research refinement, not a promise that future trades will pay for
+themselves. The earlier AI results use the original starting profile; this
+comparison does not re-evaluate AI generation against the revised strategies.
+
+## Start the primary forward study
+
 The new primary forward adapter freezes and runs all four conditions together:
 
 ```sh

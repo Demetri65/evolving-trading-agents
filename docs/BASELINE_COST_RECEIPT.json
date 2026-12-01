@@ -1,0 +1,1682 @@
+{
+  "protocol": "matched-cost-filter-profile-v1",
+  "only_policy_filter_changed": true,
+  "old": {
+    "run": "results/baseline-original-training-2022-2024-v2",
+    "manifest_sha256": "5fd554868f5af9e67105b314585689d6fdad0fe59d2aca49e0ceb48bc05c9b0c",
+    "config": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "allocation_rules": [
+        "proportional",
+        "uniform"
+      ],
+      "round_hours": 168,
+      "evaluation_block_hours": 168,
+      "selection_time": 10.0,
+      "max_population": 6,
+      "mutation_share": 0.05,
+      "minimum_admission_gain": 0.0005,
+      "maximum_candidate_drawdown": 0.15,
+      "mutation_mode": "parameters",
+      "codex_model": "gpt-6-luna",
+      "codex_reasoning": "low",
+      "codex_max_calls": 160,
+      "codex_timeout_seconds": 120,
+      "codex_feedback": "basic",
+      "cost_aware_admission": false
+    },
+    "account": {
+      "initial_cash_usd": "10000.0",
+      "shared_exposure_cap_usd": "8000.0",
+      "per_agent_exposure_cap_usd": "6000.0",
+      "cash_reserve_usd": "2000.0",
+      "fee_bps": "60.0",
+      "slippage_bps": "5.0",
+      "btc_step": "0.00000001",
+      "execution_delay_hours": 1,
+      "agent_a": "trend_following",
+      "agent_b": "mean_reversion",
+      "allocation_rule": "proportional"
+    },
+    "source_sha256": {
+      "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+      "__main__": "41379154b88c65a18a1f1c32e911b9ca79dc03582d9a71edb2fa069596b2a45b",
+      "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+      "codex_proposer": "445257b3b578e8f9b6c61a2760d993d12f07ab4147316d8b492f03212b835fd5",
+      "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+      "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+      "evolution": "db528d249eec3d6f6d2f52b50fd40dcc6857ae1cd73e3deb30ce6ba57c3a78f1",
+      "experiment": "c27c363ec07089d3b4e52a61c7839d113d58d3effc38136a1f23580e6bd90fe6",
+      "forward_experiment": "ed6a0f84e55818cf27da99b0675e6885a9796584774d2467b11089bee42844e5",
+      "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+      "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+      "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+      "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+      "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+      "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+      "strategies": "8afa831c17f25bee8c4f957a63c71d8f50b9b56b0d818f788c72cd25e333a03b",
+      "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+    },
+    "config_sha256": {
+      "experiment.toml": "3c33d6f41e5167d976d3df7aa6898e0fd0c2e9488c0b43e1585e98ff4bd31320",
+      "account.toml": "7f725084819a7c3f7753c02d8e5f3af780515d2a0a7966f599ba3909be431b29",
+      "policies.toml": "23e17a765e0085b294cf2ee7c360bca36c4f2e57bf7df032441fbfb616a6122d"
+    },
+    "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+    "first_scored_decision": 1644022800,
+    "final_timestamp": 1735689600,
+    "scored_observations": 25460,
+    "rounds": 152,
+    "evaluations": 708,
+    "admissions": 12,
+    "unique_admitted": [
+      "breakout-2aa297b4809b2eec",
+      "breakout-4d9ee59dd8562f4f",
+      "mean_reversion-c71cb116df50aae4",
+      "trend_following-c78828133b88a1c6"
+    ],
+    "unique_traded": [],
+    "generated_rule_fills": 0,
+    "generated_activity": {},
+    "replacements": 0,
+    "failed_checks": {
+      "screening_beats_parent": 508,
+      "admission_nonnegative_after_costs": 272,
+      "admission_beats_parent": 588,
+      "admission_beats_population": 515,
+      "drawdown_within_limit": 54
+    },
+    "generation": {},
+    "benchmarks": {
+      "cash": {
+        "net_return": "0",
+        "max_drawdown": "0"
+      },
+      "buy_hold_full": {
+        "timestamp": 1735689600,
+        "equity_usd": "22458.5253545052685988",
+        "net_return": "1.24585253545052685988",
+        "max_drawdown": "0.6743737114556887001034616036",
+        "turnover_both_sides": "0.99403578046552002",
+        "fees_usd": "59.6421468279312012",
+        "slippage_usd": "4.96769505480020",
+        "entry_at": 1644026400,
+        "ongoing_exposure_caps": false
+      },
+      "buy_hold_initial_cap": {
+        "timestamp": 1735689600,
+        "equity_usd": "19966.8199728832122378",
+        "net_return": "0.99668199728832122378",
+        "max_drawdown": "0.5543744880575947786603305579",
+        "turnover_both_sides": "0.79522859958073437",
+        "fees_usd": "47.7137159748440622",
+        "slippage_usd": "3.97415591994370",
+        "entry_at": 1644026400,
+        "ongoing_exposure_caps": false
+      }
+    },
+    "groups": [
+      {
+        "rule": "proportional",
+        "condition": "fixed_agents",
+        "net_return": -0.7991373924225863,
+        "equity_usd": 2008.6260757741372,
+        "fees_usd": 6910.671223495156,
+        "slippage_usd": 575.8891424212068,
+        "max_drawdown": 0.8075202816767482,
+        "turnover_both_sides": 115.17785372491926,
+        "switch_cost_usd": 0.0,
+        "same_policy_cost_usd": 7486.560365916363,
+        "gross_price_pnl_usd": -504.8135583095,
+        "policy_switches": 0,
+        "seed_net_returns": {
+          "17": -0.7991373924225863,
+          "29": -0.7991373924225863,
+          "43": -0.7991373924225863
+        }
+      },
+      {
+        "rule": "proportional",
+        "condition": "fixed_mixture",
+        "net_return": -0.7951425144089959,
+        "equity_usd": 2048.574855910041,
+        "fees_usd": 6613.115037287328,
+        "slippage_usd": 551.0927229695981,
+        "max_drawdown": 0.8016548321718632,
+        "turnover_both_sides": 110.2185839547888,
+        "switch_cost_usd": 702.2884748100834,
+        "same_policy_cost_usd": 6461.919285446842,
+        "gross_price_pnl_usd": -787.2173838330334,
+        "policy_switches": 201.66666666666666,
+        "seed_net_returns": {
+          "17": -0.7941869013102291,
+          "29": -0.7962174158762122,
+          "43": -0.7950232260405464
+        }
+      },
+      {
+        "rule": "proportional",
+        "condition": "selection_only",
+        "net_return": -0.3395343623807768,
+        "equity_usd": 6604.6563761922325,
+        "fees_usd": 5811.716758421049,
+        "slippage_usd": 484.3104550393182,
+        "max_drawdown": 0.46772165550016553,
+        "turnover_both_sides": 96.86194597368416,
+        "switch_cost_usd": 186.94531198498652,
+        "same_policy_cost_usd": 6109.0819014753815,
+        "gross_price_pnl_usd": 2900.6835896526,
+        "policy_switches": 10.333333333333334,
+        "seed_net_returns": {
+          "17": -0.250767146059194,
+          "29": -0.3888161978172657,
+          "43": -0.3790197432658706
+        }
+      },
+      {
+        "rule": "proportional",
+        "condition": "selection_mutation",
+        "net_return": -0.34761850262293814,
+        "equity_usd": 6523.814973770618,
+        "fees_usd": 5745.125236460199,
+        "slippage_usd": 478.7611232970166,
+        "max_drawdown": 0.4732338796944753,
+        "turnover_both_sides": 95.75208727433665,
+        "switch_cost_usd": 250.07158733339688,
+        "same_policy_cost_usd": 5973.814772423818,
+        "gross_price_pnl_usd": 2747.7013335278334,
+        "policy_switches": 18,
+        "seed_net_returns": {
+          "17": -0.2467240539313481,
+          "29": -0.3888161978172657,
+          "43": -0.4073152561202007
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "fixed_agents",
+        "net_return": -0.7991373924225863,
+        "equity_usd": 2008.6260757741372,
+        "fees_usd": 6910.671223495156,
+        "slippage_usd": 575.8891424212068,
+        "max_drawdown": 0.8075202816767482,
+        "turnover_both_sides": 115.17785372491926,
+        "switch_cost_usd": 0.0,
+        "same_policy_cost_usd": 7486.560365916363,
+        "gross_price_pnl_usd": -504.8135583095,
+        "policy_switches": 0,
+        "seed_net_returns": {
+          "17": -0.7991373924225863,
+          "29": -0.7991373924225863,
+          "43": -0.7991373924225863
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "fixed_mixture",
+        "net_return": -0.7951425144089959,
+        "equity_usd": 2048.574855910041,
+        "fees_usd": 6613.115037287328,
+        "slippage_usd": 551.0927229695981,
+        "max_drawdown": 0.8016548321718632,
+        "turnover_both_sides": 110.2185839547888,
+        "switch_cost_usd": 702.2884748100834,
+        "same_policy_cost_usd": 6461.919285446842,
+        "gross_price_pnl_usd": -787.2173838330334,
+        "policy_switches": 201.66666666666666,
+        "seed_net_returns": {
+          "17": -0.7941869013102291,
+          "29": -0.7962174158762122,
+          "43": -0.7950232260405464
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "selection_only",
+        "net_return": -0.3395343623807768,
+        "equity_usd": 6604.6563761922325,
+        "fees_usd": 5811.716758421049,
+        "slippage_usd": 484.3104550393182,
+        "max_drawdown": 0.46772165550016553,
+        "turnover_both_sides": 96.86194597368416,
+        "switch_cost_usd": 186.94531198498652,
+        "same_policy_cost_usd": 6109.0819014753815,
+        "gross_price_pnl_usd": 2900.6835896526,
+        "policy_switches": 10.333333333333334,
+        "seed_net_returns": {
+          "17": -0.250767146059194,
+          "29": -0.3888161978172657,
+          "43": -0.3790197432658706
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "selection_mutation",
+        "net_return": -0.34761850262293814,
+        "equity_usd": 6523.814973770618,
+        "fees_usd": 5745.125236460199,
+        "slippage_usd": 478.7611232970166,
+        "max_drawdown": 0.4732338796944753,
+        "turnover_both_sides": 95.75208727433665,
+        "switch_cost_usd": 250.07158733339688,
+        "same_policy_cost_usd": 5973.814772423818,
+        "gross_price_pnl_usd": 2747.7013335278334,
+        "policy_switches": 18,
+        "seed_net_returns": {
+          "17": -0.2467240539313481,
+          "29": -0.3888161978172657,
+          "43": -0.4073152561202007
+        }
+      }
+    ],
+    "control_event_sha256": {
+      "proportional/17/fixed_agents": "17f03c8b92b2d57b59b90d3e51e50778351c49f64a01a845ba9993cca790f1c9",
+      "proportional/17/fixed_mixture": "caecaba06a76edb320418615017a4d6add092ffb93c4b5f18377f02a40d23326",
+      "proportional/17/selection_only": "85bee9573fc6a5e2d02f8a5ecff4315bf4fb614c9e049eb6ec8b8f9446955838",
+      "proportional/29/fixed_agents": "447dbdca545aeefab92daa0c97cc09e8193c766fe41881eba960aeb33b20ceaf",
+      "proportional/29/fixed_mixture": "d21d4d746bcbde04c27bd5eec61ceead26b3f4fa1e8c09d78f653bf54a60dd3c",
+      "proportional/29/selection_only": "9b5622ecbc687776884d3c39e991f2281ef2009a7874d19c0f1b68ffb528bc84",
+      "proportional/43/fixed_agents": "65b934559518a24cbc39617e45d29f0693f33ce5121955d9f892d54d8502aa4c",
+      "proportional/43/fixed_mixture": "4891c94fd3b0d39f6ede9cf7717e0a3b1216cd1a839c21467ef45b1bae5b3806",
+      "proportional/43/selection_only": "cf61e06bfc022206426dcc564ab3f017cccc2d62146439c1496434846e415853",
+      "uniform/17/fixed_agents": "7c771bf0bd369c23e474d78a2399f3660af223d53508bc02b7cb3eb4b10e219e",
+      "uniform/17/fixed_mixture": "beb7ac30da12820a5a5ac90a1ed37674e11e698c52e842331ca68f89574c35c6",
+      "uniform/17/selection_only": "0148691a9b4b315805287fed76f2c5bd5b7a525027a2fb1e6d8ca33f629d2593",
+      "uniform/29/fixed_agents": "d248bca1e49e15dfe3fcc892e39ed414bd9b38ecb805d0919501b92534778614",
+      "uniform/29/fixed_mixture": "4a0699d0a68a7df12a2985371cd98704b3bd2b91fd844f7292e3a698fb423f09",
+      "uniform/29/selection_only": "38d9af97c865dbd56cb244a87220c08f4b7ee12913f6deeaeb2e874de60e964b",
+      "uniform/43/fixed_agents": "cb85952532f28fc0ad7fd882c78e01934c8151d1a36a194d164c3bd5cddf9829",
+      "uniform/43/fixed_mixture": "1d58d26750e4236e3e5761f628f9e8cb5f5f10031ab40db36e0e776d405f3983",
+      "uniform/43/selection_only": "371d0b33ec793343399cd20432d9d8f9db32724bd5b9a0f424c7711a7b3de6dc"
+    },
+    "control_equity_sha256": {
+      "proportional/17/fixed_agents": "771cb7df102a50c2e59378b74c606f0bad129732dacf60a3427ac1d33f58be62",
+      "proportional/17/fixed_mixture": "f612f5048f6b7de7f71955d9b8d426f1943c1f31dbc52189b45215c93fcd8079",
+      "proportional/17/selection_only": "19cd070e49c943755f6015d5f5f1427828f9097352d4aec2f3396c2ba695f518",
+      "proportional/29/fixed_agents": "c2562362b32d3457f0f125453513081834a203e68a63d93465c016a232887e80",
+      "proportional/29/fixed_mixture": "b2e9ca5decbd5959f3d5e6710572a91f23901d612c11234f0cda709e0f6e73d1",
+      "proportional/29/selection_only": "d31193a8d084ef18665f72802e2e05e9bf2448e7fb6ae161f3c3858b707399ca",
+      "proportional/43/fixed_agents": "fc879e5588d61ffbf19e3080164f59cd4723473fef40e8b280f82dbccf61c312",
+      "proportional/43/fixed_mixture": "6e59e5715f4e927cb740175ba825a14df8e3ee4af1c3eaf5a3dbf41a8b67c763",
+      "proportional/43/selection_only": "b660e14a58da9f8b7865ae1aa5d9699852e453c63d0787420770be432f1bb181",
+      "uniform/17/fixed_agents": "cd76470980f9460756a2a4c2b721d6cbb763b72bc3ac353ec171cb6faaffcda3",
+      "uniform/17/fixed_mixture": "a67bb5b14992f3165f391dfa6d7ea5459fd3a12fedb61e9297e0415b794d194c",
+      "uniform/17/selection_only": "11b51cb1e4e7c847f46671abe7593a38a92f8697120230523aa7ee4cf16d9ee1",
+      "uniform/29/fixed_agents": "49290a901eba9d9365a1d9b09153a21855d9fa3fceeefbb5c19241a92b46cc72",
+      "uniform/29/fixed_mixture": "7d2c9f4ddc31ad105a7a1a9c2d2028ef3e608fce11520bc603b1cf81c73614de",
+      "uniform/29/selection_only": "d6ebc37a894734ac8ac33bab4be6585a23db4708e6462b4e1c41c8f922cea99c",
+      "uniform/43/fixed_agents": "7ac68802a4136c0c60da7325883039522eae25aa230f779d18a6a458dd653b76",
+      "uniform/43/fixed_mixture": "9bd809f9e73202aab3888bbfd5838be9d11478314f9c4a2dbac4c6389c8acc39",
+      "uniform/43/selection_only": "89dbfcb2e026c58e205b67e88a665064a16dc6d6027e97753bab373036264395"
+    },
+    "output_sha256": {
+      "rounds.jsonl": "a1af42dde69a62f131d5f60929fda54b8f96d56d40d59eda897dd35e60971def",
+      "events.jsonl": "2464c969e687b8565971c07f011ee5d649800fbd6b40c5c586baad47167a9b22",
+      "equity.csv": "954ca4665d04e704e39228d0144330dfcb4c21403cf93969dc8ae8c2447861dd",
+      "comparison.csv": "a673a728a6a9c97d2fc5e7f86d9b114010c1687f6406560f86e0ad6ce262c7a0",
+      "report.md": "9534d8678e38402d4485c8347c28ce892eddf6c9490373631ee285ad147dd427",
+      "final_state.json": "b40622b70a7c6583568f1dcc2e0cbc7bf6bd1cd153246236bc85177546798f20"
+    },
+    "package_versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "strategy_registry": {
+      "trend_following-2cb613ce2e6d87fa": {
+        "implementation": "baseline-v1",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 168
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-4dc3971ff81d9aea": {
+        "implementation": "baseline-v1",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 24,
+          "entry_z": "2",
+          "exit_z": "0"
+        },
+        "request_fraction": "1"
+      },
+      "breakout-7c4b787dfa5df2bc": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 24
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-c78828133b88a1c6": {
+        "implementation": "baseline-v1",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 336
+        },
+        "request_fraction": "1"
+      },
+      "breakout-0cc5c97267addaf7": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 24
+        },
+        "request_fraction": "0.75"
+      },
+      "breakout-2aa297b4809b2eec": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 72,
+          "exit_hours": 24
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-c1fac7ff3f4b4c99": {
+        "implementation": "baseline-v1",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 24,
+          "entry_z": "1.5",
+          "exit_z": "0"
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-0568e21958cea9e8": {
+        "implementation": "baseline-v1",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 12,
+          "slow_hours": 168
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-860d369470b99773": {
+        "implementation": "baseline-v1",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 72
+        },
+        "request_fraction": "1"
+      },
+      "breakout-4d9ee59dd8562f4f": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 336,
+          "exit_hours": 24
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-ae6a6d973e00265e": {
+        "implementation": "baseline-v1",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 24,
+          "entry_z": "2.5",
+          "exit_z": "0"
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-c71cb116df50aae4": {
+        "implementation": "baseline-v1",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 24,
+          "entry_z": "2",
+          "exit_z": "0.5"
+        },
+        "request_fraction": "1"
+      },
+      "breakout-0120a6e97719a749": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 12
+        },
+        "request_fraction": "1"
+      },
+      "breakout-d6407cca19587f3f": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 48
+        },
+        "request_fraction": "1"
+      },
+      "breakout-f3898af88260c5e3": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 72,
+          "exit_hours": 24
+        },
+        "request_fraction": "0.75"
+      },
+      "breakout-7e7a4c1eb9813956": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 72,
+          "exit_hours": 48
+        },
+        "request_fraction": "1"
+      },
+      "breakout-1d83ed5b7d3df052": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 24,
+          "exit_hours": 24
+        },
+        "request_fraction": "1"
+      },
+      "breakout-48218213ebaffa87": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 336,
+          "exit_hours": 48
+        },
+        "request_fraction": "1"
+      },
+      "breakout-361de60ca4ec5297": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 336,
+          "exit_hours": 24
+        },
+        "request_fraction": "0.75"
+      },
+      "breakout-55ab2a26daec336f": {
+        "implementation": "baseline-v1",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 72,
+          "exit_hours": 12
+        },
+        "request_fraction": "1"
+      }
+    }
+  },
+  "new": {
+    "run": "results/baseline-filtered-training-2022-2024-v2",
+    "manifest_sha256": "b4dacd6b02e73f7143fd0af8d7963fcae9a2314a7aa003f08170795e87696808",
+    "config": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "allocation_rules": [
+        "proportional",
+        "uniform"
+      ],
+      "round_hours": 168,
+      "evaluation_block_hours": 168,
+      "selection_time": 10.0,
+      "max_population": 6,
+      "mutation_share": 0.05,
+      "minimum_admission_gain": 0.0005,
+      "maximum_candidate_drawdown": 0.15,
+      "mutation_mode": "parameters",
+      "codex_model": "gpt-6-luna",
+      "codex_reasoning": "low",
+      "codex_max_calls": 160,
+      "codex_timeout_seconds": 120,
+      "codex_feedback": "basic",
+      "cost_aware_admission": false
+    },
+    "account": {
+      "initial_cash_usd": "10000.0",
+      "shared_exposure_cap_usd": "8000.0",
+      "per_agent_exposure_cap_usd": "6000.0",
+      "cash_reserve_usd": "2000.0",
+      "fee_bps": "60.0",
+      "slippage_bps": "5.0",
+      "btc_step": "0.00000001",
+      "execution_delay_hours": 1,
+      "agent_a": "trend_following",
+      "agent_b": "mean_reversion",
+      "allocation_rule": "proportional"
+    },
+    "source_sha256": {
+      "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+      "__main__": "41379154b88c65a18a1f1c32e911b9ca79dc03582d9a71edb2fa069596b2a45b",
+      "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+      "codex_proposer": "445257b3b578e8f9b6c61a2760d993d12f07ab4147316d8b492f03212b835fd5",
+      "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+      "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+      "evolution": "db528d249eec3d6f6d2f52b50fd40dcc6857ae1cd73e3deb30ce6ba57c3a78f1",
+      "experiment": "c27c363ec07089d3b4e52a61c7839d113d58d3effc38136a1f23580e6bd90fe6",
+      "forward_experiment": "ed6a0f84e55818cf27da99b0675e6885a9796584774d2467b11089bee42844e5",
+      "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+      "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+      "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+      "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+      "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+      "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+      "strategies": "8afa831c17f25bee8c4f957a63c71d8f50b9b56b0d818f788c72cd25e333a03b",
+      "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+    },
+    "config_sha256": {
+      "experiment.toml": "3c33d6f41e5167d976d3df7aa6898e0fd0c2e9488c0b43e1585e98ff4bd31320",
+      "account.toml": "7f725084819a7c3f7753c02d8e5f3af780515d2a0a7966f599ba3909be431b29",
+      "policies.toml": "c4125817b8ea671eec0bca21dee1df560d0378fd7fbcb449e5d5fc1c25b77c56"
+    },
+    "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+    "first_scored_decision": 1644022800,
+    "final_timestamp": 1735689600,
+    "scored_observations": 25460,
+    "rounds": 152,
+    "evaluations": 882,
+    "admissions": 4,
+    "unique_admitted": [
+      "breakout-87fa1dc3ae755109",
+      "trend_following-a523eb49b9e27d20"
+    ],
+    "unique_traded": [],
+    "generated_rule_fills": 0,
+    "generated_activity": {},
+    "replacements": 0,
+    "failed_checks": {
+      "screening_beats_parent": 817,
+      "admission_beats_parent": 842,
+      "admission_beats_population": 778,
+      "admission_nonnegative_after_costs": 108,
+      "drawdown_within_limit": 36
+    },
+    "generation": {},
+    "benchmarks": {
+      "cash": {
+        "net_return": "0",
+        "max_drawdown": "0"
+      },
+      "buy_hold_full": {
+        "timestamp": 1735689600,
+        "equity_usd": "22458.5253545052685988",
+        "net_return": "1.24585253545052685988",
+        "max_drawdown": "0.6743737114556887001034616036",
+        "turnover_both_sides": "0.99403578046552002",
+        "fees_usd": "59.6421468279312012",
+        "slippage_usd": "4.96769505480020",
+        "entry_at": 1644026400,
+        "ongoing_exposure_caps": false
+      },
+      "buy_hold_initial_cap": {
+        "timestamp": 1735689600,
+        "equity_usd": "19966.8199728832122378",
+        "net_return": "0.99668199728832122378",
+        "max_drawdown": "0.5543744880575947786603305579",
+        "turnover_both_sides": "0.79522859958073437",
+        "fees_usd": "47.7137159748440622",
+        "slippage_usd": "3.97415591994370",
+        "entry_at": 1644026400,
+        "ongoing_exposure_caps": false
+      }
+    },
+    "groups": [
+      {
+        "rule": "proportional",
+        "condition": "fixed_agents",
+        "net_return": -0.7857974412368597,
+        "equity_usd": 2142.025587631403,
+        "fees_usd": 6918.864675892744,
+        "slippage_usd": 576.5719656899527,
+        "max_drawdown": 0.7964466364519055,
+        "turnover_both_sides": 115.31441126487907,
+        "switch_cost_usd": 0.0,
+        "same_policy_cost_usd": 7495.436641582697,
+        "gross_price_pnl_usd": -362.5377707859,
+        "policy_switches": 0,
+        "seed_net_returns": {
+          "17": -0.7857974412368597,
+          "29": -0.7857974412368597,
+          "43": -0.7857974412368597
+        }
+      },
+      {
+        "rule": "proportional",
+        "condition": "fixed_mixture",
+        "net_return": -0.774552033833313,
+        "equity_usd": 2254.479661666871,
+        "fees_usd": 5968.077749758741,
+        "slippage_usd": 497.33949245412106,
+        "max_drawdown": 0.7848258813721849,
+        "turnover_both_sides": 99.46796249597902,
+        "switch_cost_usd": 1132.100382712307,
+        "same_policy_cost_usd": 5333.316859500555,
+        "gross_price_pnl_usd": -1280.1030961202666,
+        "policy_switches": 201.66666666666666,
+        "seed_net_returns": {
+          "17": -0.771456488862837,
+          "29": -0.7742938323272843,
+          "43": -0.7779057803098174
+        }
+      },
+      {
+        "rule": "proportional",
+        "condition": "selection_only",
+        "net_return": 0.012476279187851888,
+        "equity_usd": 10124.762791878518,
+        "fees_usd": 2879.673978345518,
+        "slippage_usd": 239.9736426313964,
+        "max_drawdown": 0.4149193175997931,
+        "turnover_both_sides": 47.99456630575863,
+        "switch_cost_usd": 343.2865339732764,
+        "same_policy_cost_usd": 2776.361087003638,
+        "gross_price_pnl_usd": 3244.410412855433,
+        "policy_switches": 15,
+        "seed_net_returns": {
+          "17": 0.05713505427610112,
+          "29": 0.048060661657827006,
+          "43": -0.06776687837037246
+        }
+      },
+      {
+        "rule": "proportional",
+        "condition": "selection_mutation",
+        "net_return": 0.0227636361961156,
+        "equity_usd": 10227.636361961157,
+        "fees_usd": 2905.8148175391966,
+        "slippage_usd": 242.15207869574758,
+        "max_drawdown": 0.40974331154056226,
+        "turnover_both_sides": 48.43024695898661,
+        "switch_cost_usd": 377.14128346206735,
+        "same_policy_cost_usd": 2770.8256127728764,
+        "gross_price_pnl_usd": 3375.6032581961003,
+        "policy_switches": 18.333333333333332,
+        "seed_net_returns": {
+          "17": 0.097951231110596,
+          "29": 0.03810655584812325,
+          "43": -0.06776687837037246
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "fixed_agents",
+        "net_return": -0.7857974412368597,
+        "equity_usd": 2142.025587631403,
+        "fees_usd": 6918.864675892744,
+        "slippage_usd": 576.5719656899527,
+        "max_drawdown": 0.7964466364519055,
+        "turnover_both_sides": 115.31441126487907,
+        "switch_cost_usd": 0.0,
+        "same_policy_cost_usd": 7495.436641582697,
+        "gross_price_pnl_usd": -362.5377707859,
+        "policy_switches": 0,
+        "seed_net_returns": {
+          "17": -0.7857974412368597,
+          "29": -0.7857974412368597,
+          "43": -0.7857974412368597
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "fixed_mixture",
+        "net_return": -0.774552033833313,
+        "equity_usd": 2254.479661666871,
+        "fees_usd": 5968.077749758741,
+        "slippage_usd": 497.33949245412106,
+        "max_drawdown": 0.7848258813721849,
+        "turnover_both_sides": 99.46796249597902,
+        "switch_cost_usd": 1132.100382712307,
+        "same_policy_cost_usd": 5333.316859500555,
+        "gross_price_pnl_usd": -1280.1030961202666,
+        "policy_switches": 201.66666666666666,
+        "seed_net_returns": {
+          "17": -0.771456488862837,
+          "29": -0.7742938323272843,
+          "43": -0.7779057803098174
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "selection_only",
+        "net_return": 0.012476279187851888,
+        "equity_usd": 10124.762791878518,
+        "fees_usd": 2879.673978345518,
+        "slippage_usd": 239.9736426313964,
+        "max_drawdown": 0.4149193175997931,
+        "turnover_both_sides": 47.99456630575863,
+        "switch_cost_usd": 343.2865339732764,
+        "same_policy_cost_usd": 2776.361087003638,
+        "gross_price_pnl_usd": 3244.410412855433,
+        "policy_switches": 15,
+        "seed_net_returns": {
+          "17": 0.05713505427610112,
+          "29": 0.048060661657827006,
+          "43": -0.06776687837037246
+        }
+      },
+      {
+        "rule": "uniform",
+        "condition": "selection_mutation",
+        "net_return": 0.0227636361961156,
+        "equity_usd": 10227.636361961157,
+        "fees_usd": 2905.8148175391966,
+        "slippage_usd": 242.15207869574758,
+        "max_drawdown": 0.40974331154056226,
+        "turnover_both_sides": 48.43024695898661,
+        "switch_cost_usd": 377.14128346206735,
+        "same_policy_cost_usd": 2770.8256127728764,
+        "gross_price_pnl_usd": 3375.6032581961003,
+        "policy_switches": 18.333333333333332,
+        "seed_net_returns": {
+          "17": 0.097951231110596,
+          "29": 0.03810655584812325,
+          "43": -0.06776687837037246
+        }
+      }
+    ],
+    "control_event_sha256": {
+      "proportional/17/fixed_agents": "04b6e27e1156c41a23c808b524ee620bc4dafa1089cefc54754b855527db90ec",
+      "proportional/17/fixed_mixture": "703cc71327c009fd16b1a6a49f6225f89b053a385d011a44c2308e22f94f7ff2",
+      "proportional/17/selection_only": "1ba2dc93bbdd000dc1c46e411b9f285bba2ce3bfc0a07a47bfc50c13eaf984b6",
+      "proportional/29/fixed_agents": "ec4e5b5d7c56b5acfd1855a32616c18e81f2a7678a30711fa666049dfe8e996c",
+      "proportional/29/fixed_mixture": "9e59e4d82a0cb912b0dd70e12238f4d0d1c5b6512a45b1142139749a47c632bd",
+      "proportional/29/selection_only": "f1e5099cece49226769613d58f46db01d300359e9b10bad6af561017c870259a",
+      "proportional/43/fixed_agents": "bbbb83ca1ad76a59ff7365729f145e5fc8569b4d206e319180bc4e1665f0614d",
+      "proportional/43/fixed_mixture": "08809e3c11cce26996a01be3cf66b87997f2550374167323eb7d5eda08779e9b",
+      "proportional/43/selection_only": "7cd61b02050cc0b06afdd1b373a7022e329d73374ceaeeecb9e05a73bafedb97",
+      "uniform/17/fixed_agents": "230cd9b4e5ae1834b622b06ff651df8eb52ab98b424962bc9868ced9f0d00140",
+      "uniform/17/fixed_mixture": "4224792aab0760f23c2908142216533db6a1a6fa6fdc42d57f0de6875da44e1d",
+      "uniform/17/selection_only": "43ff7d27d569bbf23c70b698e0d44d12df6e14dfccf1c6309611dfc75c413fa3",
+      "uniform/29/fixed_agents": "4e5e49c5ded5892444fcd7ade19315c8ddec487fa7bdaa34ee15ece32a50cb8b",
+      "uniform/29/fixed_mixture": "f60241affd35b56de6eeb581efd0205b60fda9cc27b0fcae925d7130fef6e4e3",
+      "uniform/29/selection_only": "9c99cf1c9dc9e2da1f1b55504bdf283b259e421a9be1cea68b1c60a384a7a136",
+      "uniform/43/fixed_agents": "a90844ce176ded3061fff9cb7a80c305c5e02df851eec336ca2da286997ed34b",
+      "uniform/43/fixed_mixture": "681cc62be1233d0a3494992551a4791253e64367ad79a4ffab42a9822cf938b5",
+      "uniform/43/selection_only": "a688056598aa5ca6b3558d89c469c9cb1b7845e889e95b83d9503070c215f0c1"
+    },
+    "control_equity_sha256": {
+      "proportional/17/fixed_agents": "87468c22becbbcbc5b216060b581e46d86f4537e43381f29952c319ba9b26528",
+      "proportional/17/fixed_mixture": "e377ff5817982e38f44b4454418a12011770824aff9fec7a936f98a315afd4f9",
+      "proportional/17/selection_only": "7af2024d34df1d009fc9fc8f1cf5c17e9a0282d1fa6ba50681b89e36646a738d",
+      "proportional/29/fixed_agents": "476bacfd1fee4fd74e43ab5c78c2df35dcf1641829619694661c9b8e2a4afaac",
+      "proportional/29/fixed_mixture": "13b603d51a50b74ceaaef750753acd6919fe1c6dd5e9a860839520b627588161",
+      "proportional/29/selection_only": "69889a2965c059a27ab353827579179d575ca83f40e0b83f755a405d9b5e4ac1",
+      "proportional/43/fixed_agents": "5cfb5db55a2fbaab8f4edcbb011431af99dd2aaa44670fb353be1897f0f20d56",
+      "proportional/43/fixed_mixture": "441f40b3a2e4a194ecd7b94e5a7de14b9cab201cfbb308a1a4adf7c738306227",
+      "proportional/43/selection_only": "bff2092ec8e18d6077e698883750f0cac066072b6f507377f2dd8113a0042bcf",
+      "uniform/17/fixed_agents": "ecb6bf348d2fe84a1f6ac7735aee27dd035db823b71ea9f4e0851a61f9852792",
+      "uniform/17/fixed_mixture": "34d27e48d4b53b4ea239ab341446329c894485cb0671e07e7a0e8b305262a773",
+      "uniform/17/selection_only": "1ad3efc24e3a8b59cb4f5d40718ae1ed99119456f27af4e57d280ad1d2e3bce8",
+      "uniform/29/fixed_agents": "5d05d6d72ae428d0a56dfd637e16243fd2acbc9fb76df40834180e72f7cf38b2",
+      "uniform/29/fixed_mixture": "0b17881f6675ad71970e16ec0df2dee2c4f585c747e603625d8413b25993d9ec",
+      "uniform/29/selection_only": "1b7f8481639e1e4868fa9d1e045f3b8b76f214ceb44931a68e25b20644d27ce7",
+      "uniform/43/fixed_agents": "d4a485095ed740a69e5a47e99a05adf17fda68a1761e0bd0244eaf236c9b0b6a",
+      "uniform/43/fixed_mixture": "00e8fffe2e0f9b55cc89d8a60c5dbcb4d0a96750c86b1767b65eac2a0d69f0fe",
+      "uniform/43/selection_only": "b15b9e61908c17f051e0c1a53336a7c5fa46571d0d30e37c5fd038362f565dd1"
+    },
+    "output_sha256": {
+      "rounds.jsonl": "3bafc14d8814ead7f43018b14ce829012630a2b12ac1055e32b5a77e9454ea11",
+      "events.jsonl": "7ea72478202cd53137d127f2afbc09d43d8c79e3cf04ddc86881f85340e33b30",
+      "equity.csv": "d2f879619621b86851a61571c438647e37021aaf7f0d5642a89f19345c098184",
+      "comparison.csv": "f5c438aa777a7e486b87999d8722065bbb3f60dd6279a3b1d046654dbd29fb89",
+      "report.md": "495628b4d46c9bb2c23357b2488cfb42fabd683e6037bbd93ea6344e14e91e6a",
+      "final_state.json": "96890f6ba43189008dfc250244dea84794b153a46ec22f31aacc4f2a7aecfa31"
+    },
+    "package_versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "strategy_registry": {
+      "trend_following-6e1a30a6778d8ab9": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 168,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-a47d84ef78102b39": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 24,
+          "entry_z": "2",
+          "exit_z": "0",
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "breakout-ca5ff0c440893ecb": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 24,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-a523eb49b9e27d20": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 336,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "breakout-fd04a85ba14bb340": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 24,
+          "filter_bps": 131
+        },
+        "request_fraction": "0.75"
+      },
+      "breakout-84695d77ba418012": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 72,
+          "exit_hours": 24,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-a4a1aea742235136": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 24,
+          "entry_z": "1.5",
+          "exit_z": "0",
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-ade130152b6ddfb4": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 12,
+          "slow_hours": 168,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-fae5b583eb48dd18": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 72,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "breakout-87fa1dc3ae755109": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 336,
+          "exit_hours": 24,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-a61c9b38d0148308": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 12,
+          "entry_z": "2",
+          "exit_z": "0",
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "mean_reversion-f807f962ecf2bc37": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "mean_reversion",
+        "parameters": {
+          "lookback_hours": 24,
+          "entry_z": "2.5",
+          "exit_z": "0",
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-18b23f98f908d15e": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 12,
+          "slow_hours": 336,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "breakout-5b1dd9abe2605467": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 48,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "breakout-7b942da5ac5b6783": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 168,
+          "exit_hours": 12,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "trend_following-7b77f1f90c3ba060": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 48,
+          "slow_hours": 168,
+          "filter_bps": 131
+        },
+        "request_fraction": "1"
+      },
+      "breakout-c6aba1357f80d72f": {
+        "implementation": "baseline-cost-filter-v2",
+        "family": "breakout",
+        "parameters": {
+          "entry_hours": 336,
+          "exit_hours": 24,
+          "filter_bps": 131
+        },
+        "request_fraction": "0.75"
+      }
+    }
+  },
+  "changes": [
+    {
+      "rule": "proportional",
+      "condition": "fixed_agents",
+      "new_minus_old": {
+        "net_return": 0.013339951185726617,
+        "equity_usd": 133.3995118572659,
+        "fees_usd": 8.193452397588771,
+        "slippage_usd": 0.6828232687458922,
+        "max_drawdown": -0.011073645224842665,
+        "turnover_both_sides": 0.13655753995981001
+      },
+      "paired_seed_return_change_pp": {
+        "17": 1.3339951185726617,
+        "29": 1.3339951185726617,
+        "43": 1.3339951185726617
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "fixed_mixture",
+      "new_minus_old": {
+        "net_return": 0.020590480575682912,
+        "equity_usd": 205.90480575682977,
+        "fees_usd": -645.0372875285866,
+        "slippage_usd": -53.753230515477014,
+        "max_drawdown": -0.016828950799678277,
+        "turnover_both_sides": -10.750621458809775
+      },
+      "paired_seed_return_change_pp": {
+        "17": 2.2730412447392045,
+        "29": 2.192358354892787,
+        "43": 1.7117445730729042
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_only",
+      "new_minus_old": {
+        "net_return": 0.35201064156862866,
+        "equity_usd": 3520.106415686286,
+        "fees_usd": -2932.042780075531,
+        "slippage_usd": -244.3368124079218,
+        "max_drawdown": -0.05280233790037242,
+        "turnover_both_sides": -48.867379667925526
+      },
+      "paired_seed_return_change_pp": {
+        "17": 30.790220033529508,
+        "29": 43.687685947509266,
+        "43": 31.12528648954982
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_mutation",
+      "new_minus_old": {
+        "net_return": 0.37038213881905374,
+        "equity_usd": 3703.8213881905385,
+        "fees_usd": -2839.310418921002,
+        "slippage_usd": -236.609044601269,
+        "max_drawdown": -0.06349056815391302,
+        "turnover_both_sides": -47.32184031535004
+      },
+      "paired_seed_return_change_pp": {
+        "17": 34.46752850419441,
+        "29": 42.69227536653889,
+        "43": 33.95483777498283
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_agents",
+      "new_minus_old": {
+        "net_return": 0.013339951185726617,
+        "equity_usd": 133.3995118572659,
+        "fees_usd": 8.193452397588771,
+        "slippage_usd": 0.6828232687458922,
+        "max_drawdown": -0.011073645224842665,
+        "turnover_both_sides": 0.13655753995981001
+      },
+      "paired_seed_return_change_pp": {
+        "17": 1.3339951185726617,
+        "29": 1.3339951185726617,
+        "43": 1.3339951185726617
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_mixture",
+      "new_minus_old": {
+        "net_return": 0.020590480575682912,
+        "equity_usd": 205.90480575682977,
+        "fees_usd": -645.0372875285866,
+        "slippage_usd": -53.753230515477014,
+        "max_drawdown": -0.016828950799678277,
+        "turnover_both_sides": -10.750621458809775
+      },
+      "paired_seed_return_change_pp": {
+        "17": 2.2730412447392045,
+        "29": 2.192358354892787,
+        "43": 1.7117445730729042
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_only",
+      "new_minus_old": {
+        "net_return": 0.35201064156862866,
+        "equity_usd": 3520.106415686286,
+        "fees_usd": -2932.042780075531,
+        "slippage_usd": -244.3368124079218,
+        "max_drawdown": -0.05280233790037242,
+        "turnover_both_sides": -48.867379667925526
+      },
+      "paired_seed_return_change_pp": {
+        "17": 30.790220033529508,
+        "29": 43.687685947509266,
+        "43": 31.12528648954982
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_mutation",
+      "new_minus_old": {
+        "net_return": 0.37038213881905374,
+        "equity_usd": 3703.8213881905385,
+        "fees_usd": -2839.310418921002,
+        "slippage_usd": -236.609044601269,
+        "max_drawdown": -0.06349056815391302,
+        "turnover_both_sides": -47.32184031535004
+      },
+      "paired_seed_return_change_pp": {
+        "17": 34.46752850419441,
+        "29": 42.69227536653889,
+        "43": 33.95483777498283
+      }
+    }
+  ],
+  "selection_only_diagnosis": {
+    "old": {
+      "run": "results/baseline-original-training-2022-2024-v2",
+      "condition": "selection_only",
+      "accounts": [
+        {
+          "arm": "proportional/17/selection_only",
+          "net_pnl": -2507.6714605919396,
+          "cost": 7019.2411294903395,
+          "marked_price_pnl_before_costs": 4511.5696688984,
+          "cost_by_category": {
+            "owner_change": 169.0642875595961,
+            "resize": 330.78966781228655,
+            "signal_entry": 3238.5597142744396,
+            "signal_exit": 3280.8274598440175
+          },
+          "fill_counts": {
+            "owner_change": 5,
+            "resize": 1425,
+            "signal_entry": 161,
+            "signal_exit": 162
+          },
+          "closed_cycles": 164,
+          "median_holding_hours": 57.0,
+          "net_profitable_cycles": 55,
+          "positive_price_pnl_cycles": 72,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-7c4b787dfa5df2bc": "-2201.20837939101390260",
+            "mean_reversion-4dc3971ff81d9aea": "-44.03559720810811160",
+            "trend_following-2cb613ce2e6d87fa": "-262.42748399281769060"
+          }
+        },
+        {
+          "arm": "proportional/29/selection_only",
+          "net_pnl": -3888.1619781726567,
+          "cost": 6245.364697343157,
+          "marked_price_pnl_before_costs": 2357.2027191705,
+          "cost_by_category": {
+            "owner_change": 155.7358674857271,
+            "resize": 256.43534474671486,
+            "signal_exit": 2999.460724415823,
+            "signal_entry": 2833.732760694892
+          },
+          "fill_counts": {
+            "owner_change": 5,
+            "resize": 670,
+            "signal_exit": 176,
+            "signal_entry": 171
+          },
+          "closed_cycles": 176,
+          "median_holding_hours": 54.0,
+          "net_profitable_cycles": 55,
+          "positive_price_pnl_cycles": 75,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-7c4b787dfa5df2bc": "-1898.57043246362301600",
+            "mean_reversion-4dc3971ff81d9aea": "-919.03964458320850460",
+            "trend_following-2cb613ce2e6d87fa": "-1070.55190112582531790"
+          }
+        },
+        {
+          "arm": "proportional/43/selection_only",
+          "net_pnl": -3790.1974326587065,
+          "cost": 5623.475813547607,
+          "marked_price_pnl_before_costs": 1833.2783808889,
+          "cost_by_category": {
+            "owner_change": 236.03578090963634,
+            "resize": 270.5413844196673,
+            "signal_entry": 2543.6537063653777,
+            "signal_exit": 2573.244941852925
+          },
+          "fill_counts": {
+            "owner_change": 7,
+            "resize": 420,
+            "signal_entry": 163,
+            "signal_exit": 164
+          },
+          "closed_cycles": 167,
+          "median_holding_hours": 56.0,
+          "net_profitable_cycles": 52,
+          "positive_price_pnl_cycles": 70,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-7c4b787dfa5df2bc": "-2013.64467060145697820",
+            "mean_reversion-4dc3971ff81d9aea": "-534.97619127919354710",
+            "trend_following-2cb613ce2e6d87fa": "-1241.57657077805585800"
+          }
+        },
+        {
+          "arm": "uniform/17/selection_only",
+          "net_pnl": -2507.6714605919396,
+          "cost": 7019.2411294903395,
+          "marked_price_pnl_before_costs": 4511.5696688984,
+          "cost_by_category": {
+            "owner_change": 169.0642875595961,
+            "resize": 330.78966781228655,
+            "signal_entry": 3238.5597142744396,
+            "signal_exit": 3280.8274598440175
+          },
+          "fill_counts": {
+            "owner_change": 5,
+            "resize": 1425,
+            "signal_entry": 161,
+            "signal_exit": 162
+          },
+          "closed_cycles": 164,
+          "median_holding_hours": 57.0,
+          "net_profitable_cycles": 55,
+          "positive_price_pnl_cycles": 72,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-7c4b787dfa5df2bc": "-2201.20837939101390260",
+            "mean_reversion-4dc3971ff81d9aea": "-44.03559720810811160",
+            "trend_following-2cb613ce2e6d87fa": "-262.42748399281769060"
+          }
+        },
+        {
+          "arm": "uniform/29/selection_only",
+          "net_pnl": -3888.1619781726567,
+          "cost": 6245.364697343157,
+          "marked_price_pnl_before_costs": 2357.2027191705,
+          "cost_by_category": {
+            "owner_change": 155.7358674857271,
+            "resize": 256.43534474671486,
+            "signal_exit": 2999.460724415823,
+            "signal_entry": 2833.732760694892
+          },
+          "fill_counts": {
+            "owner_change": 5,
+            "resize": 670,
+            "signal_exit": 176,
+            "signal_entry": 171
+          },
+          "closed_cycles": 176,
+          "median_holding_hours": 54.0,
+          "net_profitable_cycles": 55,
+          "positive_price_pnl_cycles": 75,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-7c4b787dfa5df2bc": "-1898.57043246362301600",
+            "mean_reversion-4dc3971ff81d9aea": "-919.03964458320850460",
+            "trend_following-2cb613ce2e6d87fa": "-1070.55190112582531790"
+          }
+        },
+        {
+          "arm": "uniform/43/selection_only",
+          "net_pnl": -3790.1974326587065,
+          "cost": 5623.475813547607,
+          "marked_price_pnl_before_costs": 1833.2783808889,
+          "cost_by_category": {
+            "owner_change": 236.03578090963634,
+            "resize": 270.5413844196673,
+            "signal_entry": 2543.6537063653777,
+            "signal_exit": 2573.244941852925
+          },
+          "fill_counts": {
+            "owner_change": 7,
+            "resize": 420,
+            "signal_entry": 163,
+            "signal_exit": 164
+          },
+          "closed_cycles": 167,
+          "median_holding_hours": 56.0,
+          "net_profitable_cycles": 52,
+          "positive_price_pnl_cycles": 70,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-7c4b787dfa5df2bc": "-2013.64467060145697820",
+            "mean_reversion-4dc3971ff81d9aea": "-534.97619127919354710",
+            "trend_following-2cb613ce2e6d87fa": "-1241.57657077805585800"
+          }
+        }
+      ],
+      "means": [
+        {
+          "rule": "proportional",
+          "net_pnl": -3395.3436238077675,
+          "cost": 6296.027213460367,
+          "marked_price_pnl_before_costs": 2900.6835896526,
+          "closed_cycles": 169,
+          "net_profitable_cycles": 54,
+          "positive_price_pnl_cycles": 72.33333333333333,
+          "cost_by_category": {
+            "owner_change": 186.94531198498652,
+            "signal_entry": 2871.9820604449033,
+            "signal_exit": 2951.177708704255,
+            "resize": 285.9221323262229
+          },
+          "median_holding_hours_by_seed": [
+            57.0,
+            54.0,
+            56.0
+          ]
+        },
+        {
+          "rule": "uniform",
+          "net_pnl": -3395.3436238077675,
+          "cost": 6296.027213460367,
+          "marked_price_pnl_before_costs": 2900.6835896526,
+          "closed_cycles": 169,
+          "net_profitable_cycles": 54,
+          "positive_price_pnl_cycles": 72.33333333333333,
+          "cost_by_category": {
+            "owner_change": 186.94531198498652,
+            "signal_entry": 2871.9820604449033,
+            "signal_exit": 2951.177708704255,
+            "resize": 285.9221323262229
+          },
+          "median_holding_hours_by_seed": [
+            57.0,
+            54.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    "new": {
+      "run": "results/baseline-filtered-training-2022-2024-v2",
+      "condition": "selection_only",
+      "accounts": [
+        {
+          "arm": "proportional/17/selection_only",
+          "net_pnl": 571.3505427610112,
+          "cost": 3270.7545885452887,
+          "marked_price_pnl_before_costs": 3842.1051313063,
+          "cost_by_category": {
+            "owner_change": 294.70124340263993,
+            "resize": 542.5544032180128,
+            "signal_entry": 1225.290680814886,
+            "signal_exit": 1208.20826110975
+          },
+          "fill_counts": {
+            "owner_change": 9,
+            "resize": 2246,
+            "signal_entry": 53,
+            "signal_exit": 52
+          },
+          "closed_cycles": 57,
+          "median_holding_hours": 109.0,
+          "net_profitable_cycles": 19,
+          "positive_price_pnl_cycles": 28,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-ca5ff0c440893ecb": "2023.19680611841832000",
+            "mean_reversion-a47d84ef78102b39": "-448.56374439857869020",
+            "trend_following-6e1a30a6778d8ab9": "-1003.28251895882846090"
+          }
+        },
+        {
+          "arm": "proportional/29/selection_only",
+          "net_pnl": 480.60661657827006,
+          "cost": 3473.77247216783,
+          "marked_price_pnl_before_costs": 3954.3790887461,
+          "cost_by_category": {
+            "owner_change": 363.39809208257833,
+            "resize": 423.1050686407362,
+            "signal_exit": 1341.4186556903455,
+            "signal_entry": 1345.8506557541698
+          },
+          "fill_counts": {
+            "owner_change": 14,
+            "resize": 2006,
+            "signal_exit": 59,
+            "signal_entry": 61
+          },
+          "closed_cycles": 67,
+          "median_holding_hours": 93.0,
+          "net_profitable_cycles": 23,
+          "positive_price_pnl_cycles": 30,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-ca5ff0c440893ecb": "2841.49437823005288190",
+            "mean_reversion-a47d84ef78102b39": "-1017.85457789769527790",
+            "trend_following-6e1a30a6778d8ab9": "-1343.03318375408751570"
+          }
+        },
+        {
+          "arm": "proportional/43/selection_only",
+          "net_pnl": -677.6687837037246,
+          "cost": 2614.4158022176243,
+          "marked_price_pnl_before_costs": 1936.7470185139,
+          "cost_by_category": {
+            "owner_change": 371.76026643461097,
+            "resize": 336.36008239514246,
+            "signal_entry": 938.2412955787606,
+            "signal_exit": 968.0541578091105
+          },
+          "fill_counts": {
+            "owner_change": 13,
+            "resize": 562,
+            "signal_entry": 49,
+            "signal_exit": 48
+          },
+          "closed_cycles": 55,
+          "median_holding_hours": 132.0,
+          "net_profitable_cycles": 17,
+          "positive_price_pnl_cycles": 22,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-ca5ff0c440893ecb": "1787.12557778082806010",
+            "mean_reversion-a47d84ef78102b39": "-398.42698295427515270",
+            "trend_following-6e1a30a6778d8ab9": "-2066.36737853027741570"
+          }
+        },
+        {
+          "arm": "uniform/17/selection_only",
+          "net_pnl": 571.3505427610112,
+          "cost": 3270.7545885452887,
+          "marked_price_pnl_before_costs": 3842.1051313063,
+          "cost_by_category": {
+            "owner_change": 294.70124340263993,
+            "resize": 542.5544032180128,
+            "signal_entry": 1225.290680814886,
+            "signal_exit": 1208.20826110975
+          },
+          "fill_counts": {
+            "owner_change": 9,
+            "resize": 2246,
+            "signal_entry": 53,
+            "signal_exit": 52
+          },
+          "closed_cycles": 57,
+          "median_holding_hours": 109.0,
+          "net_profitable_cycles": 19,
+          "positive_price_pnl_cycles": 28,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-ca5ff0c440893ecb": "2023.19680611841832000",
+            "mean_reversion-a47d84ef78102b39": "-448.56374439857869020",
+            "trend_following-6e1a30a6778d8ab9": "-1003.28251895882846090"
+          }
+        },
+        {
+          "arm": "uniform/29/selection_only",
+          "net_pnl": 480.60661657827006,
+          "cost": 3473.77247216783,
+          "marked_price_pnl_before_costs": 3954.3790887461,
+          "cost_by_category": {
+            "owner_change": 363.39809208257833,
+            "resize": 423.1050686407362,
+            "signal_exit": 1341.4186556903455,
+            "signal_entry": 1345.8506557541698
+          },
+          "fill_counts": {
+            "owner_change": 14,
+            "resize": 2006,
+            "signal_exit": 59,
+            "signal_entry": 61
+          },
+          "closed_cycles": 67,
+          "median_holding_hours": 93.0,
+          "net_profitable_cycles": 23,
+          "positive_price_pnl_cycles": 30,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-ca5ff0c440893ecb": "2841.49437823005288190",
+            "mean_reversion-a47d84ef78102b39": "-1017.85457789769527790",
+            "trend_following-6e1a30a6778d8ab9": "-1343.03318375408751570"
+          }
+        },
+        {
+          "arm": "uniform/43/selection_only",
+          "net_pnl": -677.6687837037246,
+          "cost": 2614.4158022176243,
+          "marked_price_pnl_before_costs": 1936.7470185139,
+          "cost_by_category": {
+            "owner_change": 371.76026643461097,
+            "resize": 336.36008239514246,
+            "signal_entry": 938.2412955787606,
+            "signal_exit": 968.0541578091105
+          },
+          "fill_counts": {
+            "owner_change": 13,
+            "resize": 562,
+            "signal_entry": 49,
+            "signal_exit": 48
+          },
+          "closed_cycles": 55,
+          "median_holding_hours": 132.0,
+          "net_profitable_cycles": 17,
+          "positive_price_pnl_cycles": 22,
+          "open_positions": 0,
+          "strategy_pnl": {
+            "breakout-ca5ff0c440893ecb": "1787.12557778082806010",
+            "mean_reversion-a47d84ef78102b39": "-398.42698295427515270",
+            "trend_following-6e1a30a6778d8ab9": "-2066.36737853027741570"
+          }
+        }
+      ],
+      "means": [
+        {
+          "rule": "proportional",
+          "net_pnl": 124.7627918785189,
+          "cost": 3119.6476209769144,
+          "marked_price_pnl_before_costs": 3244.410412855433,
+          "closed_cycles": 59.666666666666664,
+          "net_profitable_cycles": 19.666666666666668,
+          "positive_price_pnl_cycles": 26.666666666666668,
+          "cost_by_category": {
+            "owner_change": 343.2865339732764,
+            "signal_entry": 1169.7942107159388,
+            "signal_exit": 1172.5603582030687,
+            "resize": 434.0065180846305
+          },
+          "median_holding_hours_by_seed": [
+            109.0,
+            93.0,
+            132.0
+          ]
+        },
+        {
+          "rule": "uniform",
+          "net_pnl": 124.7627918785189,
+          "cost": 3119.6476209769144,
+          "marked_price_pnl_before_costs": 3244.410412855433,
+          "closed_cycles": 59.666666666666664,
+          "net_profitable_cycles": 19.666666666666668,
+          "positive_price_pnl_cycles": 26.666666666666668,
+          "cost_by_category": {
+            "owner_change": 343.2865339732764,
+            "signal_entry": 1169.7942107159388,
+            "signal_exit": 1172.5603582030687,
+            "resize": 434.0065180846305
+          },
+          "median_holding_hours_by_seed": [
+            109.0,
+            93.0,
+            132.0
+          ]
+        }
+      ]
+    }
+  },
+  "selection_games": {
+    "old": [
+      {
+        "rule": "proportional",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 61,
+        "mean_restricted_population_regret": 0.009243376381266022,
+        "rounds_with_locally_stable_mixed_equilibrium": 0,
+        "last_population_shares": {
+          "trend_following-2cb613ce2e6d87fa": 6.514589961671594e-09,
+          "mean_reversion-4dc3971ff81d9aea": 2.069401647709166e-28,
+          "breakout-7c4b787dfa5df2bc": 0.99999999348541
+        }
+      },
+      {
+        "rule": "uniform",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 61,
+        "mean_restricted_population_regret": 0.009243376381266022,
+        "rounds_with_locally_stable_mixed_equilibrium": 0,
+        "last_population_shares": {
+          "trend_following-2cb613ce2e6d87fa": 6.514589961671594e-09,
+          "mean_reversion-4dc3971ff81d9aea": 2.069401647709166e-28,
+          "breakout-7c4b787dfa5df2bc": 0.99999999348541
+        }
+      }
+    ],
+    "new": [
+      {
+        "rule": "proportional",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 18,
+        "mean_restricted_population_regret": 0.009840557724880353,
+        "rounds_with_locally_stable_mixed_equilibrium": 1,
+        "last_population_shares": {
+          "trend_following-6e1a30a6778d8ab9": 2.94629184822106e-06,
+          "mean_reversion-a47d84ef78102b39": 2.782662934502344e-20,
+          "breakout-ca5ff0c440893ecb": 0.9999970537081517
+        }
+      },
+      {
+        "rule": "uniform",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 18,
+        "mean_restricted_population_regret": 0.009840557724880353,
+        "rounds_with_locally_stable_mixed_equilibrium": 1,
+        "last_population_shares": {
+          "trend_following-6e1a30a6778d8ab9": 2.94629184822106e-06,
+          "mean_reversion-a47d84ef78102b39": 2.782662934502344e-20,
+          "breakout-ca5ff0c440893ecb": 0.9999970537081517
+        }
+      }
+    ]
+  },
+  "original_controls_reproduce_prior_ai_experiment": true,
+  "frozen_source_commit": "585568993cde91eb6e126854dcd286359bb49c63",
+  "verification": {
+    "tests_passed": 206,
+    "lint": "passed",
+    "formatting": "passed",
+    "installed_package_tests": "passed",
+    "legacy_sol_four_week_output_hashes": "exact_match",
+    "revised_final_state_restore": "exact_match"
+  },
+  "audits": {
+    "original": {
+      "status": "verified",
+      "accounts": 24,
+      "rounds": 152,
+      "fills": 48032,
+      "account_marks": 611040,
+      "policy_switches": 1380,
+      "admissions": 12
+    },
+    "filtered": {
+      "status": "verified",
+      "accounts": 24,
+      "rounds": 152,
+      "fills": 50750,
+      "account_marks": 611040,
+      "policy_switches": 1410,
+      "admissions": 4
+    }
+  },
+  "legacy_sol_replay_output_sha256": {
+    "rounds.jsonl": "da43092e5bdfdcd74714316f1278904986074c58988d35f0a2d66774a5533783",
+    "events.jsonl": "9a090a487b9e5ece03d8c7faa0ed0cb52e62fa7314e63294ccd833a95d6e5c3b",
+    "equity.csv": "24921f2577af722f6fe67300d8eb8a5bbfc40a39ae1a637044aeb88dce270d72",
+    "comparison.csv": "e0888b68da964c215378d85ec7dc1cf73ab2fdb28ebe210c1a1ea020857fb5a3",
+    "report.md": "fda8ad7f4fb44fd21c564ef6d1acac087f633d9ad439a770d549492eea15c68f",
+    "final_state.json": "d3bdfe6bd5845d37f5c920b25113a3bafff0e9b6cee22d7845b0740875e8fb6b"
+  }
+}
