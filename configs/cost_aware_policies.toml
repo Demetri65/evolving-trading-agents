@@ -1,0 +1,20 @@
+# One predeclared research refinement, not a fitted or proven profitable profile.
+# ceil(10000 * ((1+.0005)*(1+.006)/((1-.0005)*(1-.006)) - 1)) = 131 bps.
+# Frozen from paper_account.toml costs; not automatically recalibrated on prices.
+schema_version = 1
+
+[trend_following]
+fast_hours = 24
+slow_hours = 168
+filter_bps = 131
+
+[mean_reversion]
+lookback_hours = 24
+entry_z = 2.0
+exit_z = 0.0
+filter_bps = 131
+
+[breakout]
+entry_hours = 168
+exit_hours = 24
+filter_bps = 131

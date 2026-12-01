@@ -146,6 +146,7 @@ class Member:
         parameters = {
             key: format(value.normalize(), "f") if isinstance(value, Decimal) else value
             for key, value in asdict(self.policy).items()
+            if key != "filter_bps" or value != 0
         }
         return {
             **self.policy.specification(),

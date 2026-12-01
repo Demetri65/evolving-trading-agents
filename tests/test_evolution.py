@@ -67,6 +67,39 @@ def test_equivalent_decimals_do_not_create_fake_new_strategies():
     assert a.id == b.id
 
 
+def test_legacy_ids_and_restore_stay_compatible_with_saved_experiments():
+    expected = (
+        ("trend_following-31fff91003a7", "trend_following-2cb613ce2e6d87fa"),
+        ("mean_reversion-9241d5418f74", "mean_reversion-4dc3971ff81d9aea"),
+        ("breakout-77775cd5af01", "breakout-7c4b787dfa5df2bc"),
+    )
+    for policy, (policy_id, member_id) in zip(policies(), expected, strict=True):
+        member = Member(policy)
+        assert policy.policy_id == policy_id and member.id == member_id
+        assert "filter_bps" not in member.spec()["parameters"]
+        assert Member.restore(member.spec()) == member
+        assert replace(policy, filter_bps=0).policy_id == policy_id
+
+
+def test_cost_filter_is_preserved_through_mutation_and_state_restore():
+    from trading_game.experiment import Cohort
+
+    revised = load_policies(ROOT / "configs/cost_aware_policies.toml")
+    for policy in revised:
+        parent = Member(policy)
+        for seed in range(10):
+            child, change = propose_mutation(parent, [parent.id], generator(seed, 0, "test"))
+            assert change["parameter"] != "filter_bps"
+            assert child.policy.filter_bps == 131
+            assert Member.restore(child.spec()) == child
+    cohort = Cohort(
+        ExperimentConfig(), PaperConfig.read(ROOT / "configs/paper_account.toml"), revised
+    )
+    saved = cohort.snapshot()
+    cohort.restore(saved)
+    assert cohort.snapshot() == saved
+
+
 def test_replicator_selection_matches_analytic_logistic_solution():
     result = select_shares([[0.1, 0.1], [-0.1, -0.1]], [0.5, 0.5], 10)
     assert result[0] == pytest.approx(1 / (1 + math.exp(-2)), abs=1e-9)
