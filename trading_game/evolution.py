@@ -53,8 +53,10 @@ class ExperimentConfig:
     cost_aware_admission: bool = False
 
     def __post_init__(self):
-        if self.codex_feedback not in ("basic", "cost_aware", "behavioral"):
-            raise DataError("codex_feedback must be basic, cost_aware or behavioral.")
+        if self.codex_feedback not in ("basic", "cost_aware", "behavioral", "regime_examples"):
+            raise DataError(
+                "codex_feedback must be basic, cost_aware, behavioral or regime_examples."
+            )
         if type(self.cost_aware_admission) is not bool:
             raise DataError("cost_aware_admission must be a boolean.")
         if self.mutation_mode not in ("parameters", "codex"):
@@ -99,6 +101,11 @@ class ExperimentConfig:
     @property
     def history_hours(self):
         return COMMON_WARMUP + 3 * self.evaluation_block_hours
+
+    @property
+    def retained_hours(self):
+        extra = 12 * self.evaluation_block_hours if self.codex_feedback == "regime_examples" else 0
+        return self.history_hours + extra
 
     @classmethod
     def read(cls, path: Path):
@@ -325,12 +332,36 @@ class PastEvaluator:
             ):
                 raise DataError("Insufficient continuous, matched history for past-window fitness.")
             self.windows.append(bars)
+        self.episode_windows = list(self.windows)
+        self.regime_examples = []
+        if config.codex_feedback == "regime_examples":
+            block = config.evaluation_block_hours
+            boundary = self.windows[0][COMMON_WARMUP].timestamp
+            older = {c.timestamp: c for c in candles if c.available_at <= boundary}
+            counts = {"up": 0, "down": 0, "sideways": 0}
+            for age in range(1, 13):
+                stop = boundary - (age - 1) * block * HOUR
+                start = stop - (COMMON_WARMUP + block) * HOUR
+                timestamps = range(start, stop, HOUR)
+                if not all(t in older for t in timestamps):
+                    continue
+                sample = [older[t] for t in timestamps]
+                move = sample[-1].close / sample[COMMON_WARMUP].open - 1
+                direction = "sideways"
+                if move > Decimal("0.02"):
+                    direction = "up"
+                elif move < Decimal("-0.02"):
+                    direction = "down"
+                if counts[direction] < 2:
+                    self.regime_examples.append((direction, age, move, len(self.episode_windows)))
+                    self.episode_windows.append(sample)
+                    counts[direction] += 1
         self.signals, self.results = {}, {}
 
     def signal(self, member, window):
         key = (member.id, window)
         if key not in self.signals:
-            bars, previous, targets = self.windows[window], Decimal(0), []
+            bars, previous, targets = self.episode_windows[window], Decimal(0), []
             for index, candle in enumerate(bars):
                 target = None
                 if index + 1 >= COMMON_WARMUP:
@@ -348,7 +379,7 @@ class PastEvaluator:
         if key not in self.results:
             signals = {m.id: self.signal(m, window) for m in (left, right)}
             self.results[key] = episode(
-                self.windows[window],
+                self.episode_windows[window],
                 signals,
                 ((left.id, left.request_fraction), (right.id, right.request_fraction)),
                 account,

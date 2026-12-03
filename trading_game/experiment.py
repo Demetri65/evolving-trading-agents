@@ -315,7 +315,8 @@ class Cohort:
                     evaluator,
                     self.registry,
                     self.arms,
-                    cost_aware=self.config.codex_feedback in ("cost_aware", "behavioral"),
+                    cost_aware=self.config.codex_feedback
+                    in ("cost_aware", "behavioral", "regime_examples"),
                 ),
                 round_index=self.round_index,
                 screening_cutoff=evaluator.windows[1][-1].available_at,
@@ -464,7 +465,7 @@ class Cohort:
             return []
         if any(c.available_at > decision_at for c in history):
             raise DataError("Policy decisions cannot use future candles.")
-        segment = contiguous_segments(history)[-1]
+        segment = contiguous_segments(history[-self.config.history_hours :])[-1]
         if len(segment) < COMMON_WARMUP or decision_at - segment[-1].available_at >= HOUR:
             return []
         latest = segment[-1].timestamp
@@ -708,7 +709,7 @@ def run_experiment(
     }
     manifest = output / "manifest.json"
     save_json(manifest, report)
-    history = deque(maxlen=config.history_hours)
+    history = deque(maxlen=config.retained_hours)
     previous, marks = None, None
     fields = (
         "timestamp",

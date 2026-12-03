@@ -94,8 +94,10 @@ def screening_context(evaluator, registry, arms, *, cost_aware=False):
     """Never expose window 3 or its scores, dates, absolute prices or asset name."""
     if cost_aware:
         context = cost_screening_context(evaluator, registry, arms)
-        if evaluator.config.codex_feedback == "behavioral":
+        if evaluator.config.codex_feedback in ("behavioral", "regime_examples"):
             context.update(behavioral_feedback(evaluator, registry, arms, context))
+        if evaluator.config.codex_feedback == "regime_examples":
+            context["older_market_examples"] = regime_feedback(evaluator, registry, arms, context)
         return context
     bars = evaluator.windows[1]
     # At most 28 normalized daily blocks including warmup; no raw price identity.
@@ -298,6 +300,61 @@ def behavioral_feedback(evaluator, registry, arms, context):
     return {"behavior_by_screening_week": feedback}
 
 
+REGIME_INSTRUCTIONS = """
+Compare the SAME rule across completed older up, down and sideways market periods.
+Labels describe what already happened and are unavailable when trading. Use only
+observable rule features. Each example tests the same starting opponents at equal
+weights, both seat positions and each capital allocation rule. Net payoff is after
+costs as a fraction of initial seat funding. Compare a rule with the baseline mix
+in the same example. A zero payoff can mean staying in cash. Missing categories
+mean insufficient history. Cite a tradeoff in the older examples when available
+and propose one change that could survive a different market direction.
+"""
+
+
+def regime_feedback(evaluator, registry, arms, context):
+    fixed = [arm for arm in arms if arm.condition == "fixed_mixture"]
+    opponents = fixed[0].members
+    accounts = {arm.rule: arm.account.config for arm in fixed}
+    recent = [r["id"] for r in context["recent_generated_rules_rescreened"][-1:]]
+    examples = []
+    for direction, age, move, window in evaluator.regime_examples:
+        payoffs = {}
+        for identity in dict.fromkeys([*opponents, *recent]):
+            member = registry[identity]
+            by_allocation = {}
+            for rule, account in accounts.items():
+                values = []
+                for other_id in opponents:
+                    other = registry[other_id]
+                    values.append(
+                        float(evaluator.pair(member, other, window, account)["payoffs"][0])
+                    )
+                    values.append(
+                        float(evaluator.pair(other, member, window, account)["payoffs"][1])
+                    )
+                by_allocation[rule] = round(sum(values) / len(values), 6)
+            payoffs[identity] = by_allocation
+        examples.append(
+            {
+                "direction": direction,
+                "blocks_before_screen": age,
+                "market_return": round(float(move), 6),
+                "rule_net_payoffs": payoffs,
+                "equal_mix_net_payoffs": {
+                    rule: round(sum(payoffs[i][rule] for i in opponents) / len(opponents), 6)
+                    for rule in accounts
+                },
+            }
+        )
+    return {
+        "block_hours": evaluator.config.evaluation_block_hours,
+        "sideways_band": 0.02,
+        "opponent_ids": opponents,
+        "examples": examples,
+    }
+
+
 def codex_command(executable, config, schema, output, instructions):
     command = [
         executable,
@@ -349,19 +406,20 @@ class CodexProposer:
             self.directory.mkdir(parents=True, exist_ok=True)
 
     def propose(self, context, *, round_index, screening_cutoff):
-        cost_aware = self.config.codex_feedback in ("behavioral", "cost_aware")
+        cost_aware = self.config.codex_feedback in ("behavioral", "cost_aware", "regime_examples")
         instructions = INSTRUCTIONS + (COST_INSTRUCTIONS if cost_aware else "")
-        if self.config.codex_feedback == "behavioral":
+        if self.config.codex_feedback in ("behavioral", "regime_examples"):
             instructions += BEHAVIOR_INSTRUCTIONS
+        if self.config.codex_feedback == "regime_examples":
+            instructions += REGIME_INSTRUCTIONS
         prompt = instructions + "\nResearch context:\n" + json.dumps(context, sort_keys=True)
         request = {
-            "protocol": (
-                "codex-behavioral-v3"
-                if self.config.codex_feedback == "behavioral"
-                else "codex-rule-proposal-v2"
-                if cost_aware
-                else PROTOCOL
-            ),
+            "protocol": {
+                "regime_examples": "codex-regime-examples-v4",
+                "behavioral": "codex-behavioral-v3",
+                "cost_aware": "codex-rule-proposal-v2",
+                "basic": PROTOCOL,
+            }[self.config.codex_feedback],
             "round": round_index,
             "screening_cutoff": screening_cutoff,
             "model": self.config.codex_model,

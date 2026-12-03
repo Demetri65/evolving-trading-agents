@@ -236,6 +236,8 @@ The [completed Sol comparison](docs/AI_FILTERED_RESULTS.md) returned −1.89% un
 
 The [rule-generation study](docs/AI_RULE_GENERATION.md) traces all 120 original proposals through admission and tests a revised Sol generator on matched training weeks.
 
+The [market-direction pilot](docs/AI_REGIME_EXAMPLES.md) compares both generators with Sol after giving it older examples of the same rule in rising, falling, and sideways Bitcoin markets.
+
 ## Start the primary forward study
 
 The new primary forward adapter freezes and runs all four conditions together:

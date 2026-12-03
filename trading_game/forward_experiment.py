@@ -132,7 +132,9 @@ def forward_step(output, database, *, fetch=public_quote, now=clock):
                 }
         # Snapshot inputs before any possibly slow fitness work. Late arrivals cannot
         # enter this round retroactively. Fills and decisions use a later receipt time.
-        history, receipts = observed_history(database, cutoff, cohort.config.history_hours)
+        due = cohort.next_update is None or cutoff >= cohort.next_update
+        limit = cohort.config.retained_hours if due else cohort.config.history_hours
+        history, receipts = observed_history(database, cutoff, limit)
         fresh = bool(history and 0 <= cutoff - history[-1].available_at <= MAX_CANDLE_AGE)
         update = None
         if fresh and (len(history) >= cohort.config.history_hours or cohort.start is not None):

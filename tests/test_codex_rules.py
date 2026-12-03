@@ -13,7 +13,7 @@ from test_experiment import configuration, fake_evaluator
 from trading_game.accounting import PaperConfig
 from trading_game.codex_proposer import CodexProposer, proposal_member, screening_context
 from trading_game.data_plan import HOUR, DataError
-from trading_game.evolution import ExperimentConfig, Member, PastEvaluator
+from trading_game.evolution import COMMON_WARMUP, ExperimentConfig, Member, PastEvaluator
 from trading_game.experiment import Cohort
 from trading_game.market_data import Candle
 from trading_game.rule_policy import Predicate
@@ -163,12 +163,12 @@ def test_timeout_and_tool_use_are_not_trading_candidates_or_auto_retried(tmp_pat
     assert p.propose({}, round_index=1, screening_cutoff=1)[1]["status"] == "timeout"
 
 
-@pytest.mark.parametrize("feedback", ["basic", "cost_aware", "behavioral"])
+@pytest.mark.parametrize("feedback", ["basic", "cost_aware", "behavioral", "regime_examples"])
 def test_prompt_excludes_later_admission_prices_and_payoffs(feedback):
     cost_aware = feedback != "basic"
     config = replace(configuration(), codex_feedback=feedback)
     c = Cohort(config, PaperConfig.read(ROOT / "configs/paper_account.toml"), policies())
-    history = bars(config.history_hours)
+    history = bars(config.retained_hours)
     changed = history[:-24] + [
         replace(b, open=b.open * 2, high=b.high * 2, low=b.low * 2, close=b.close * 2)
         for b in history[-24:]
@@ -181,6 +181,65 @@ def test_prompt_excludes_later_admission_prices_and_payoffs(feedback):
     context = json.dumps(screening_context(a, c.registry, c.arms, cost_aware=cost_aware))
     assert str(history[-1].timestamp) not in context
     assert "BTC" not in context
+
+
+def test_regime_examples_use_same_rules_and_only_completed_older_blocks():
+    config = replace(
+        configuration(),
+        codex_feedback="regime_examples",
+        allocation_rules=("proportional", "uniform"),
+    )
+    block = config.evaluation_block_hours
+    history = prices([100] * config.retained_hours)
+    # Most recent older block first. Both exact boundaries count as sideways.
+    closes = [104, 98, 95, 102, 105, 99, 104, 96]
+    for age, close in enumerate(closes, start=1):
+        last = len(history) - (3 + age - 1) * block - 1
+        history[last] = replace(
+            history[last], close=D(close), high=D(max(100, close)), low=D(min(100, close))
+        )
+    evaluator = PastEvaluator(history, history[-1].available_at, config)
+    assert len(evaluator.windows) == 3
+    assert [(label, age) for label, age, _, _ in evaluator.regime_examples] == [
+        ("up", 1),
+        ("sideways", 2),
+        ("down", 3),
+        ("sideways", 4),
+        ("up", 5),
+        ("down", 8),
+    ]
+    for _, age, _, index in evaluator.regime_examples:
+        sample = evaluator.episode_windows[index]
+        assert len(sample) == COMMON_WARMUP + block
+        assert (
+            sample[-1].available_at
+            == evaluator.windows[0][COMMON_WARMUP].timestamp - (age - 1) * block * HOUR
+        )
+    cohort = Cohort(config, PaperConfig.read(ROOT / "configs/paper_account.toml"), policies())
+    candidate = proposal_member(proposal())
+    cohort.registry[candidate.id] = candidate
+    ctx = screening_context(evaluator, cohort.registry, cohort.arms, cost_aware=True)
+    archive = ctx["older_market_examples"]
+    opponents = archive["opponent_ids"]
+    for item in archive["examples"]:
+        assert set(item["rule_net_payoffs"]) == {*opponents, candidate.id}
+        for rule in config.allocation_rules:
+            assert item["equal_mix_net_payoffs"][rule] == pytest.approx(
+                np.mean([item["rule_net_payoffs"][i][rule] for i in opponents]), abs=1e-6
+            )
+    assert len(evaluator.table([candidate], cohort.account_config)[0]) == 3
+
+
+def test_older_example_requires_continuous_warmup_and_does_not_delay_start():
+    config = replace(configuration(), codex_feedback="regime_examples")
+    history = bars(config.history_hours + config.evaluation_block_hours)
+
+    def examples(candles):
+        return PastEvaluator(candles, candles[-1].available_at, config).regime_examples
+
+    assert len(examples(history)) == 1
+    assert not examples(history[:3] + history[4:])
+    assert not examples(history[-config.history_hours :])
 
 
 def test_cost_feedback_rescreens_rejected_rules_without_reading_hidden_window():
@@ -366,7 +425,7 @@ def test_generated_policy_can_be_evaluated_under_both_allocation_rules():
         assert np.isfinite(drawdown).all()
 
 
-@pytest.mark.parametrize("feedback", ["basic", "cost_aware", "behavioral"])
+@pytest.mark.parametrize("feedback", ["basic", "cost_aware", "behavioral", "regime_examples"])
 def test_forward_codex_generation_survives_restart_and_uses_receipt_time(
     tmp_path, monkeypatch, feedback
 ):
