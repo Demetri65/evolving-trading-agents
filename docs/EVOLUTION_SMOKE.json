@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "mode": "historical_training_walk_forward",
+  "course": "ECE-GY 6263 Game Theory",
+  "primary_evaluation": "forward_shadow_trading",
+  "split": "train",
+  "real_orders_enabled": false,
+  "config": {
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "allocation_rules": [
+      "proportional",
+      "uniform"
+    ],
+    "round_hours": 168,
+    "evaluation_block_hours": 168,
+    "selection_time": 10.0,
+    "max_population": 6,
+    "mutation_share": 0.05,
+    "minimum_admission_gain": 0.0005,
+    "maximum_candidate_drawdown": 0.15
+  },
+  "account": {
+    "initial_cash_usd": "10000.0",
+    "shared_exposure_cap_usd": "8000.0",
+    "per_agent_exposure_cap_usd": "6000.0",
+    "cash_reserve_usd": "2000.0",
+    "fee_bps": "60.0",
+    "slippage_bps": "5.0",
+    "btc_step": "0.00000001",
+    "execution_delay_hours": 1,
+    "agent_a": "trend_following",
+    "agent_b": "mean_reversion",
+    "allocation_rule": "proportional"
+  },
+  "source_sha256": {
+    "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+    "__main__": "dc3d06cb0b5e3c953aef40f6c06b96fd670164340f2044ee6b25a556acec9bbb",
+    "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+    "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+    "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+    "evolution": "84c669f4f731a7aab4c05f8cc46bf6223f6f1652d259ca9a4b9fdefdaef73fe9",
+    "experiment": "a593af84088183f25448f98e013173b7333e22b43cc1fd9ceab263e1dd7cea51",
+    "forward_experiment": "51a05dfc68e3082edea28d7d66a0da56864ae6d8f9adb3f3c64a135f052d5fbb",
+    "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+    "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+    "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+    "research": "bf003b8244ab984b9fc9d0654e3818ac5eb9036e4130fad559f1d5f06269f9cc",
+    "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+    "strategies": "88eaf55904d6560818a3b0558f13eadbc80a5bb47e6eea0e600a2bd1d7e17329",
+    "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+  },
+  "config_sha256": {
+    "experiment.toml": "3c33d6f41e5167d976d3df7aa6898e0fd0c2e9488c0b43e1585e98ff4bd31320",
+    "account.toml": "7f725084819a7c3f7753c02d8e5f3af780515d2a0a7966f599ba3909be431b29",
+    "policies.toml": "23e17a765e0085b294cf2ee7c360bca36c4f2e57bf7df032441fbfb616a6122d"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+  "common_warmup": 337,
+  "max_rounds": 4,
+  "conditions": [
+    "fixed_agents",
+    "fixed_mixture",
+    "selection_only",
+    "selection_mutation"
+  ],
+  "accounts": 24,
+  "rounds": 4,
+  "mutation_evaluations": 24,
+  "mutations_admitted": 2,
+  "first_scored_decision": 1644022800,
+  "final_timestamp": 1646442000,
+  "scored_observations": 672,
+  "missing_scored_hours": 0,
+  "output_sha256": {
+    "rounds.jsonl": "eef2ecce77e4c9132face9d480a214a47955b2902a6d8021a347c47e0d522f17",
+    "events.jsonl": "981d4d449f6d48e5f2caf5f25ea9b7fa9ee3c72654b67c90d3dea1a6b6ad15c9",
+    "equity.csv": "7c3268ecbbabed94a8c89542b2b91de31cb339e801e474155261513ceddfd6c9",
+    "comparison.csv": "a22bb21ce8ef39b7d0e192cfc3c0b2409c6800e941bb6bcefceef7f126bc2fce",
+    "report.md": "1a53520d9edf3ba1e6f7166e349f0e33ea94eb9f499c38a8baed3bc576ea0fe9",
+    "final_state.json": "75a18420861bee6c5a483aeaec4a805d49191851f07400bd5b7b7d6c61497eb5"
+  },
+  "run_directory": "results/four-conditions-smoke-v6",
+  "manifest_sha256": "ae4068fce997cefac57b9eebab27ea13bbbfbc83317fe4e5b375a3be33433d69",
+  "verification": {
+    "standalone_ledger_audit": {
+      "status": "verified",
+      "accounts": 24,
+      "rounds": 4,
+      "fills": 10468,
+      "account_marks": 16128,
+      "policy_switches": 84,
+      "admissions": 2
+    },
+    "separate_process_outputs_identical": true,
+    "tests_passed_locally": 153,
+    "forward_study_started": false,
+    "audit_script_sha256": "3a22ee22210c5879f5f452a08505667f05b2ddb3a7eb343550159af7daacb63e",
+    "installed_cli_verified_outside_checkout": true,
+    "policy_memory_isolated_by_account": true
+  },
+  "condition_means": [
+    {
+      "rule": "proportional",
+      "condition": "fixed_agents",
+      "net_return": -0.1589752207905234,
+      "max_drawdown": 0.19399183033872525,
+      "turnover_both_sides": 24.741120381390985
+    },
+    {
+      "rule": "proportional",
+      "condition": "fixed_mixture",
+      "net_return": -0.09903211521932632,
+      "max_drawdown": 0.14697769341403893,
+      "turnover_both_sides": 15.47137627723022
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_only",
+      "net_return": -0.0821200487093084,
+      "max_drawdown": 0.14149978815192502,
+      "turnover_both_sides": 13.769615957387671
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_mutation",
+      "net_return": -0.08545603061208844,
+      "max_drawdown": 0.1417599755540315,
+      "turnover_both_sides": 13.643461634036884
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_agents",
+      "net_return": -0.1589752207905234,
+      "max_drawdown": 0.19399183033872525,
+      "turnover_both_sides": 24.741120381390985
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_mixture",
+      "net_return": -0.09903211521932632,
+      "max_drawdown": 0.14697769341403893,
+      "turnover_both_sides": 15.47137627723022
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_only",
+      "net_return": -0.0821200487093084,
+      "max_drawdown": 0.14149978815192502,
+      "turnover_both_sides": 13.769615957387671
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_mutation",
+      "net_return": -0.08545603061208844,
+      "max_drawdown": 0.1417599755540315,
+      "turnover_both_sides": 13.643461634036884
+    }
+  ],
+  "benchmarks": {
+    "cash": {
+      "net_return": "0",
+      "max_drawdown": "0"
+    },
+    "buy_hold_full": {
+      "timestamp": 1646442000,
+      "equity_usd": "9324.6565474320685988",
+      "net_return": "-0.06753434525679314012",
+      "max_drawdown": "0.2369944425436469048991486463",
+      "turnover_both_sides": "0.99403578046552002",
+      "fees_usd": "59.6421468279312012",
+      "slippage_usd": "4.96769505480020",
+      "entry_at": 1644026400,
+      "ongoing_exposure_caps": false
+    },
+    "buy_hold_initial_cap": {
+      "timestamp": 1646442000,
+      "equity_usd": "9459.7252547890122378",
+      "net_return": "-0.05402747452109877622",
+      "max_drawdown": "0.1928742733287449312266112513",
+      "turnover_both_sides": "0.79522859958073437",
+      "fees_usd": "47.7137159748440622",
+      "slippage_usd": "3.97415591994370",
+      "entry_at": 1644026400,
+      "ongoing_exposure_caps": false
+    }
+  },
+  "paired_comparisons": [
+    {
+      "rule": "proportional",
+      "difference": "selection_only minus fixed_mixture",
+      "paired_seed_differences": [
+        0.06195137192900233,
+        -0.03039796024154945,
+        0.019182787842600912
+      ],
+      "mean_difference": 0.01691206651001793
+    },
+    {
+      "rule": "proportional",
+      "difference": "selection_mutation minus selection_only",
+      "paired_seed_differences": [
+        -0.010007945708340097,
+        0.0,
+        0.0
+      ],
+      "mean_difference": -0.0033359819027800326
+    },
+    {
+      "rule": "proportional",
+      "difference": "fixed_mixture minus fixed_agents",
+      "paired_seed_differences": [
+        0.09646332775250113,
+        0.067203381896248,
+        0.01616260706484207
+      ],
+      "mean_difference": 0.059943105571197065
+    },
+    {
+      "rule": "uniform",
+      "difference": "selection_only minus fixed_mixture",
+      "paired_seed_differences": [
+        0.06195137192900233,
+        -0.03039796024154945,
+        0.019182787842600912
+      ],
+      "mean_difference": 0.01691206651001793
+    },
+    {
+      "rule": "uniform",
+      "difference": "selection_mutation minus selection_only",
+      "paired_seed_differences": [
+        -0.010007945708340097,
+        0.0,
+        0.0
+      ],
+      "mean_difference": -0.0033359819027800326
+    },
+    {
+      "rule": "uniform",
+      "difference": "fixed_mixture minus fixed_agents",
+      "paired_seed_differences": [
+        0.09646332775250113,
+        0.067203381896248,
+        0.01616260706484207
+      ],
+      "mean_difference": 0.059943105571197065
+    }
+  ],
+  "admissions": [
+    {
+      "round": 0,
+      "arm": "proportional/17/selection_mutation",
+      "information_cutoff": 1644022800,
+      "status": "evaluated",
+      "parent_id": "trend_following-2cb613ce2e6d87fa",
+      "child_id": "trend_following-c78828133b88a1c6",
+      "child_spec": {
+        "implementation": "baseline-v1",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 336
+        },
+        "request_fraction": "1"
+      },
+      "change": {
+        "parameter": "slow_hours",
+        "from": "168",
+        "to": "336"
+      },
+      "child_payoffs_against_incumbents": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.03534251979738034,
+          0.039531246443367404,
+          0.026214010621289013
+        ]
+      ],
+      "accepted": true,
+      "checks": {
+        "screening_beats_parent": true,
+        "admission_beats_parent": true,
+        "admission_beats_population": true,
+        "admission_nonnegative_after_costs": true,
+        "drawdown_within_limit": true
+      },
+      "opponent_shares": [
+        0.2973320413327172,
+        0.27013883974123015,
+        0.43252911892605267
+      ],
+      "child_expected_payoffs": [
+        0.0,
+        0.0,
+        0.03252571152247729
+      ],
+      "parent_expected_payoffs": [
+        -0.03282284638988304,
+        -0.04260530200614718,
+        -0.017337471001021114
+      ],
+      "population_expected_payoffs": [
+        -0.04595175784374726,
+        -0.0023082469137426713,
+        -0.026453421131144364
+      ],
+      "screening_gain": 0.037714074198015105,
+      "admission_parent_gain": 0.0498631825234984,
+      "admission_population_gain": 0.05897913265362165,
+      "maximum_pair_account_drawdown": 0.08160263904573202,
+      "claim": "Past-only screening, not a statistical or forward-profit guarantee."
+    },
+    {
+      "round": 0,
+      "arm": "uniform/17/selection_mutation",
+      "information_cutoff": 1644022800,
+      "status": "evaluated",
+      "parent_id": "trend_following-2cb613ce2e6d87fa",
+      "child_id": "trend_following-c78828133b88a1c6",
+      "child_spec": {
+        "implementation": "baseline-v1",
+        "family": "trend_following",
+        "parameters": {
+          "fast_hours": 24,
+          "slow_hours": 336
+        },
+        "request_fraction": "1"
+      },
+      "change": {
+        "parameter": "slow_hours",
+        "from": "168",
+        "to": "336"
+      },
+      "child_payoffs_against_incumbents": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.03534251979738034,
+          0.039531246443367404,
+          0.026214010621289013
+        ]
+      ],
+      "accepted": true,
+      "checks": {
+        "screening_beats_parent": true,
+        "admission_beats_parent": true,
+        "admission_beats_population": true,
+        "admission_nonnegative_after_costs": true,
+        "drawdown_within_limit": true
+      },
+      "opponent_shares": [
+        0.2973320413327172,
+        0.27013883974123015,
+        0.43252911892605267
+      ],
+      "child_expected_payoffs": [
+        0.0,
+        0.0,
+        0.03252571152247729
+      ],
+      "parent_expected_payoffs": [
+        -0.03282284638988304,
+        -0.04260530200614718,
+        -0.017337471001021114
+      ],
+      "population_expected_payoffs": [
+        -0.04595175784374726,
+        -0.0023082469137426713,
+        -0.026453421131144364
+      ],
+      "screening_gain": 0.037714074198015105,
+      "admission_parent_gain": 0.0498631825234984,
+      "admission_population_gain": 0.05897913265362165,
+      "maximum_pair_account_drawdown": 0.08160263904573202,
+      "claim": "Past-only screening, not a statistical or forward-profit guarantee."
+    }
+  ]
+}

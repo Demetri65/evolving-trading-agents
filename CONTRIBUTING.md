@@ -44,7 +44,7 @@ Anshul needs to accept the collaborator invitation before pushing. Cloning and r
 - uv: `0.13.10`, required by `pyproject.toml` and used by GitHub Actions.
 - `uv.lock` records exact resolved package versions for all supported platforms. Commit it.
 - `uv sync --locked` installs the recorded environment and rejects a stale lockfile. Run it after pulling dependency changes.
-- The initial runtime uses Python's standard library. pytest and Ruff are development tools. Add data or modeling packages with the feature that actually uses them.
+- The runtime uses Python's standard library plus locked NumPy/SciPy versions for empirical-game and population calculations. pytest and Ruff are development tools. Add data or modeling packages with the feature that actually uses them.
 - Keep generated data, results, environments, and credentials out of Git. `.gitignore` already excludes them. Small fixtures for future tests can live under `tests/fixtures/`.
 
 For an intentional dependency change, use `uv add PACKAGE` or `uv add --dev PACKAGE`, then rerun the checks and commit both `pyproject.toml` and `uv.lock`. Explain the need in the pull request. Don't edit the lockfile manually or regenerate it just to get past an installation error.

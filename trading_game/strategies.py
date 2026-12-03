@@ -13,6 +13,12 @@ from trading_game.market_data import Candle, digest
 ZERO = Decimal(0)
 ONE = Decimal(1)
 IMPLEMENTATION_VERSION = "baseline-v1"
+COST_FILTER_VERSION = "baseline-cost-filter-v2"
+
+
+def validate_filter(value: int) -> None:
+    if type(value) is not int or not 0 <= value <= 1000:
+        raise DataError("filter_bps must be a whole number between 0 and 1000.")
 
 
 def hours(value: int, name: str, minimum: int = 1) -> None:
@@ -46,9 +52,12 @@ class Policy:
         parameters = {
             key: format(value, "f") if isinstance(value, Decimal) else value
             for key, value in asdict(self).items()
+            if key != "filter_bps" or value != 0
         }
         return {
-            "implementation": IMPLEMENTATION_VERSION,
+            "implementation": (
+                COST_FILTER_VERSION if getattr(self, "filter_bps", 0) else IMPLEMENTATION_VERSION
+            ),
             "family": self.family,
             "parameters": parameters,
         }
@@ -107,9 +116,11 @@ class Policy:
 class TrendFollowing(Policy):
     fast_hours: int
     slow_hours: int
+    filter_bps: int = 0
     family: ClassVar[str] = "trend_following"
 
     def __post_init__(self) -> None:
+        validate_filter(self.filter_bps)
         hours(self.fast_hours, "fast_hours")
         hours(self.slow_hours, "slow_hours", 2)
         if self.fast_hours >= self.slow_hours:
@@ -122,9 +133,12 @@ class TrendFollowing(Policy):
     def _signal(self, history: list[Candle], previous_target: Decimal) -> Decision:
         fast = sum(c.close for c in history[-self.fast_hours :]) / self.fast_hours
         slow = sum(c.close for c in history) / self.slow_hours
-        if fast > slow:
+        band = Decimal(self.filter_bps) / 10000
+        if fast > slow * (ONE + band):
             return Decision(ONE, "fast_average_above_slow")
-        return Decision(ZERO, "fast_average_not_above_slow")
+        if fast <= slow * (ONE - band):
+            return Decision(ZERO, "fast_average_not_above_slow")
+        return Decision(previous_target, "inside_cost_band_keep_request")
 
 
 @dataclass(frozen=True)
@@ -132,9 +146,11 @@ class MeanReversion(Policy):
     lookback_hours: int
     entry_z: Decimal
     exit_z: Decimal
+    filter_bps: int = 0
     family: ClassVar[str] = "mean_reversion"
 
     def __post_init__(self) -> None:
+        validate_filter(self.filter_bps)
         hours(self.lookback_hours, "lookback_hours", 2)
         decimal_value(self.entry_z, "entry_z")
         decimal_value(self.exit_z, "exit_z")
@@ -153,6 +169,9 @@ class MeanReversion(Policy):
             return Decision(previous_target, "zero_reference_variance")
         z = (history[-1].close - mean) / variance.sqrt()
         if z <= -self.entry_z:
+            # The distance back to the mean is a hurdle, not a return forecast.
+            if mean / history[-1].close - ONE < Decimal(self.filter_bps) / 10000:
+                return Decision(previous_target, "recovery_smaller_than_cost_hurdle")
             return Decision(ONE, "price_below_lower_band")
         if z >= self.exit_z:
             return Decision(ZERO, "price_recovered_to_exit_band")
@@ -163,9 +182,11 @@ class MeanReversion(Policy):
 class Breakout(Policy):
     entry_hours: int
     exit_hours: int
+    filter_bps: int = 0
     family: ClassVar[str] = "breakout"
 
     def __post_init__(self) -> None:
+        validate_filter(self.filter_bps)
         hours(self.entry_hours, "entry_hours", 2)
         hours(self.exit_hours, "exit_hours")
         if self.exit_hours > self.entry_hours:
@@ -179,9 +200,10 @@ class Breakout(Policy):
         reference = history[:-1]
         upper = max(c.high for c in reference)
         lower = min(c.low for c in reference[-self.exit_hours :])
-        if history[-1].close > upper:
+        band = Decimal(self.filter_bps) / 10000
+        if history[-1].close > upper * (ONE + band):
             return Decision(ONE, "close_above_previous_range")
-        if history[-1].close < lower:
+        if history[-1].close < lower * (ONE - band):
             return Decision(ZERO, "close_below_exit_range")
         return Decision(previous_target, "inside_range_keep_request")
 

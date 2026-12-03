@@ -1,0 +1,16 @@
+# Codex subscription generation; public data and simulated money only.
+schema_version = 1
+seeds = [17, 29, 43]
+allocation_rules = ["proportional", "uniform"]
+round_hours = 168
+evaluation_block_hours = 168
+selection_time = 10.0
+max_population = 6
+mutation_share = 0.05
+minimum_admission_gain = 0.0005
+maximum_candidate_drawdown = 0.15
+mutation_mode = "codex"
+codex_model = "gpt-6-luna"
+codex_reasoning = "low"
+codex_max_calls = 160             # One shared proposal per weekly round, no automatic retries.
+codex_timeout_seconds = 120

@@ -1,0 +1,114 @@
+{
+  "examples_per_round": [
+    {},
+    {
+      "down": 1
+    },
+    {
+      "up": 1,
+      "down": 1
+    },
+    {
+      "up": 2,
+      "down": 1
+    },
+    {
+      "sideways": 1,
+      "up": 2,
+      "down": 1
+    },
+    {
+      "down": 2,
+      "sideways": 1,
+      "up": 2
+    },
+    {
+      "sideways": 2,
+      "down": 2,
+      "up": 2
+    },
+    {
+      "down": 2,
+      "sideways": 2,
+      "up": 2
+    },
+    {
+      "sideways": 2,
+      "down": 2,
+      "up": 2
+    },
+    {
+      "up": 2,
+      "sideways": 2,
+      "down": 2
+    },
+    {
+      "up": 2,
+      "sideways": 2,
+      "down": 2
+    },
+    {
+      "up": 2,
+      "sideways": 2,
+      "down": 2
+    }
+  ],
+  "new_request_outcomes": {
+    "proposed": 12
+  },
+  "results": {
+    "Current default": {
+      "valid": 12,
+      "after_both_screening_weeks_and_switch_cost": 2,
+      "distinct_admitted": 0,
+      "generated_fills": 0,
+      "average_net_return": {
+        "proportional": -0.26869634892961936,
+        "uniform": -0.26869634892961936
+      }
+    },
+    "Previous feedback pilot": {
+      "valid": 12,
+      "after_both_screening_weeks_and_switch_cost": 1,
+      "distinct_admitted": 0,
+      "generated_fills": 0,
+      "average_net_return": {
+        "proportional": -0.26869634892961936,
+        "uniform": -0.26869634892961936
+      }
+    },
+    "Older market examples": {
+      "valid": 12,
+      "after_both_screening_weeks_and_switch_cost": 2,
+      "distinct_admitted": 0,
+      "generated_fills": 0,
+      "average_net_return": {
+        "proportional": -0.26869634892961936,
+        "uniform": -0.26869634892961936
+      }
+    }
+  },
+  "market_history_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+  "output_sha256": {
+    "rounds.jsonl": "d56adc2fa9a4b22e8d0b77e6f241a2fc1c75096a1624743f5213f6007ff8c527",
+    "events.jsonl": "20f65942916db6d539f69dd2c8df2fd38bef358e9785e712b573d8f63a23d938",
+    "equity.csv": "d65c449f7ad29c3285f7cd1217fdc0608d1634a296f3beb78af51b38df05a08f",
+    "comparison.csv": "5b6638fb1696cca57996225943bd03b9f641031f29dad10c817cd2c6b780791f",
+    "report.md": "dea88b11e02fe343b1ea17f167f3ddef7d41e4c8e0626b1e606665c41137e787",
+    "final_state.json": "5a6b4a30e01269fadb9212265332e9d5f961d2f345beb016384db461ac0ce0ca"
+  },
+  "controls_identical_in_both_comparisons": true,
+  "audit": {
+    "status": "verified",
+    "accounts": 24,
+    "rounds": 12,
+    "fills": 19192,
+    "account_marks": 48384,
+    "policy_switches": 242,
+    "admissions": 0
+  },
+  "replay": {
+    "live_calls": 0,
+    "matches_all_six_output_hashes": true
+  }
+}

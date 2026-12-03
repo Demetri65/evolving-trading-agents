@@ -1,0 +1,518 @@
+{
+  "default_manifest_sha256": "fa5ec8866692347ac8e0b8a11c4edc991931f16b92bcb023d327c6931c40c34d",
+  "study_manifest_sha256": "3c120426869debcd0d18ec0139964985b337ad18e417a3414a4c6dfda6e403c6",
+  "training_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+  "controls_match_exactly": true,
+  "changes": [
+    {
+      "rule": "proportional",
+      "new_minus_old_return_pp": 1.0227441439301128,
+      "new_minus_selection_return_pp": -2.118114981348017,
+      "new_minus_old_cost_usd": -187.21177130007766,
+      "paired_seed_new_minus_selection_pp": {
+        "17": -2.7782538340568657,
+        "29": -1.8268259059687333,
+        "43": -1.749265204018452
+      }
+    },
+    {
+      "rule": "uniform",
+      "new_minus_old_return_pp": 0.9337293544427271,
+      "new_minus_selection_return_pp": -2.2745425657234746,
+      "new_minus_old_cost_usd": -185.90475795643903,
+      "paired_seed_new_minus_selection_pp": {
+        "17": -2.97899333805917,
+        "29": -1.962336623442389,
+        "43": -1.8822977356688655
+      }
+    }
+  ],
+  "prior_groups": [
+    {
+      "rule": "proportional",
+      "condition": "fixed_agents",
+      "net_return": -0.7857974412368597,
+      "equity_usd": 2142.025587631403,
+      "fees_usd": 6918.864675892744,
+      "slippage_usd": 576.5719656899527,
+      "max_drawdown": 0.7964466364519055,
+      "turnover_both_sides": 115.31441126487907,
+      "switch_cost_usd": 0.0,
+      "same_policy_cost_usd": 7495.436641582697,
+      "gross_price_pnl_usd": -362.5377707859,
+      "policy_switches": 0,
+      "seed_net_returns": {
+        "17": -0.7857974412368597,
+        "29": -0.7857974412368597,
+        "43": -0.7857974412368597
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "fixed_mixture",
+      "net_return": -0.774552033833313,
+      "equity_usd": 2254.479661666871,
+      "fees_usd": 5968.077749758741,
+      "slippage_usd": 497.33949245412106,
+      "max_drawdown": 0.7848258813721849,
+      "turnover_both_sides": 99.46796249597902,
+      "switch_cost_usd": 1132.100382712307,
+      "same_policy_cost_usd": 5333.316859500555,
+      "gross_price_pnl_usd": -1280.1030961202666,
+      "policy_switches": 201.66666666666666,
+      "seed_net_returns": {
+        "17": -0.771456488862837,
+        "29": -0.7742938323272843,
+        "43": -0.7779057803098174
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_only",
+      "net_return": 0.012476279187851888,
+      "equity_usd": 10124.762791878518,
+      "fees_usd": 2879.673978345518,
+      "slippage_usd": 239.9736426313964,
+      "max_drawdown": 0.4149193175997931,
+      "turnover_both_sides": 47.99456630575863,
+      "switch_cost_usd": 343.2865339732764,
+      "same_policy_cost_usd": 2776.361087003638,
+      "gross_price_pnl_usd": 3244.410412855433,
+      "policy_switches": 15,
+      "seed_net_returns": {
+        "17": 0.05713505427610112,
+        "29": 0.048060661657827006,
+        "43": -0.06776687837037246
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_mutation",
+      "net_return": -0.01893231206492941,
+      "equity_usd": 9810.676879350705,
+      "fees_usd": 3132.8688696068816,
+      "slippage_usd": 261.07320695531246,
+      "max_drawdown": 0.4149193175997931,
+      "turnover_both_sides": 52.214481160114694,
+      "switch_cost_usd": 467.98446390260847,
+      "same_policy_cost_usd": 2925.9576126595857,
+      "gross_price_pnl_usd": 3204.6189559129,
+      "policy_switches": 24.333333333333332,
+      "seed_net_returns": {
+        "17": 0.002691487031752318,
+        "29": 0.0265293382910682,
+        "43": -0.08601776151760875
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_agents",
+      "net_return": -0.7857974412368597,
+      "equity_usd": 2142.025587631403,
+      "fees_usd": 6918.864675892744,
+      "slippage_usd": 576.5719656899527,
+      "max_drawdown": 0.7964466364519055,
+      "turnover_both_sides": 115.31441126487907,
+      "switch_cost_usd": 0.0,
+      "same_policy_cost_usd": 7495.436641582697,
+      "gross_price_pnl_usd": -362.5377707859,
+      "policy_switches": 0,
+      "seed_net_returns": {
+        "17": -0.7857974412368597,
+        "29": -0.7857974412368597,
+        "43": -0.7857974412368597
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_mixture",
+      "net_return": -0.774552033833313,
+      "equity_usd": 2254.479661666871,
+      "fees_usd": 5968.077749758741,
+      "slippage_usd": 497.33949245412106,
+      "max_drawdown": 0.7848258813721849,
+      "turnover_both_sides": 99.46796249597902,
+      "switch_cost_usd": 1132.100382712307,
+      "same_policy_cost_usd": 5333.316859500555,
+      "gross_price_pnl_usd": -1280.1030961202666,
+      "policy_switches": 201.66666666666666,
+      "seed_net_returns": {
+        "17": -0.771456488862837,
+        "29": -0.7742938323272843,
+        "43": -0.7779057803098174
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_only",
+      "net_return": 0.012476279187851888,
+      "equity_usd": 10124.762791878518,
+      "fees_usd": 2879.673978345518,
+      "slippage_usd": 239.9736426313964,
+      "max_drawdown": 0.4149193175997931,
+      "turnover_both_sides": 47.99456630575863,
+      "switch_cost_usd": 343.2865339732764,
+      "same_policy_cost_usd": 2776.361087003638,
+      "gross_price_pnl_usd": 3244.410412855433,
+      "policy_switches": 15,
+      "seed_net_returns": {
+        "17": 0.05713505427610112,
+        "29": 0.048060661657827006,
+        "43": -0.06776687837037246
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_mutation",
+      "net_return": -0.01960644001381013,
+      "equity_usd": 9803.9355998619,
+      "fees_usd": 3136.908793528341,
+      "slippage_usd": 261.4098666909268,
+      "max_drawdown": 0.4149193175997931,
+      "turnover_both_sides": 52.281813225472355,
+      "switch_cost_usd": 468.860962472333,
+      "same_policy_cost_usd": 2929.457697746935,
+      "gross_price_pnl_usd": 3202.2542600811666,
+      "policy_switches": 24.333333333333332,
+      "seed_net_returns": {
+        "17": 0.0019938630733527182,
+        "29": 0.0265293382910682,
+        "43": -0.0873425214058513
+      }
+    }
+  ],
+  "study_groups": [
+    {
+      "rule": "proportional",
+      "condition": "fixed_agents",
+      "net_return": -0.7857974412368597,
+      "equity_usd": 2142.025587631403,
+      "fees_usd": 6918.864675892744,
+      "slippage_usd": 576.5719656899527,
+      "max_drawdown": 0.7964466364519055,
+      "turnover_both_sides": 115.31441126487907,
+      "switch_cost_usd": 0.0,
+      "same_policy_cost_usd": 7495.436641582697,
+      "gross_price_pnl_usd": -362.5377707859,
+      "policy_switches": 0,
+      "seed_net_returns": {
+        "17": -0.7857974412368597,
+        "29": -0.7857974412368597,
+        "43": -0.7857974412368597
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "fixed_mixture",
+      "net_return": -0.774552033833313,
+      "equity_usd": 2254.479661666871,
+      "fees_usd": 5968.077749758741,
+      "slippage_usd": 497.33949245412106,
+      "max_drawdown": 0.7848258813721849,
+      "turnover_both_sides": 99.46796249597902,
+      "switch_cost_usd": 1132.100382712307,
+      "same_policy_cost_usd": 5333.316859500555,
+      "gross_price_pnl_usd": -1280.1030961202666,
+      "policy_switches": 201.66666666666666,
+      "seed_net_returns": {
+        "17": -0.771456488862837,
+        "29": -0.7742938323272843,
+        "43": -0.7779057803098174
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_only",
+      "net_return": 0.012476279187851888,
+      "equity_usd": 10124.762791878518,
+      "fees_usd": 2879.673978345518,
+      "slippage_usd": 239.9736426313964,
+      "max_drawdown": 0.4149193175997931,
+      "turnover_both_sides": 47.99456630575863,
+      "switch_cost_usd": 343.2865339732764,
+      "same_policy_cost_usd": 2776.361087003638,
+      "gross_price_pnl_usd": 3244.410412855433,
+      "policy_switches": 15,
+      "seed_net_returns": {
+        "17": 0.05713505427610112,
+        "29": 0.048060661657827006,
+        "43": -0.06776687837037246
+      }
+    },
+    {
+      "rule": "proportional",
+      "condition": "selection_mutation",
+      "net_return": -0.00870487062562828,
+      "equity_usd": 9912.951293743718,
+      "fees_usd": 2960.058023392354,
+      "slippage_usd": 246.67228186976254,
+      "max_drawdown": 0.4260167799133194,
+      "turnover_both_sides": 49.33430038987256,
+      "switch_cost_usd": 416.5623966194305,
+      "same_policy_cost_usd": 2790.1679086426857,
+      "gross_price_pnl_usd": 3119.6815990058335,
+      "policy_switches": 17.666666666666668,
+      "seed_net_returns": {
+        "17": 0.029352515935532463,
+        "29": 0.029792402598139672,
+        "43": -0.08525953041055698
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_agents",
+      "net_return": -0.7857974412368597,
+      "equity_usd": 2142.025587631403,
+      "fees_usd": 6918.864675892744,
+      "slippage_usd": 576.5719656899527,
+      "max_drawdown": 0.7964466364519055,
+      "turnover_both_sides": 115.31441126487907,
+      "switch_cost_usd": 0.0,
+      "same_policy_cost_usd": 7495.436641582697,
+      "gross_price_pnl_usd": -362.5377707859,
+      "policy_switches": 0,
+      "seed_net_returns": {
+        "17": -0.7857974412368597,
+        "29": -0.7857974412368597,
+        "43": -0.7857974412368597
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "fixed_mixture",
+      "net_return": -0.774552033833313,
+      "equity_usd": 2254.479661666871,
+      "fees_usd": 5968.077749758741,
+      "slippage_usd": 497.33949245412106,
+      "max_drawdown": 0.7848258813721849,
+      "turnover_both_sides": 99.46796249597902,
+      "switch_cost_usd": 1132.100382712307,
+      "same_policy_cost_usd": 5333.316859500555,
+      "gross_price_pnl_usd": -1280.1030961202666,
+      "policy_switches": 201.66666666666666,
+      "seed_net_returns": {
+        "17": -0.771456488862837,
+        "29": -0.7742938323272843,
+        "43": -0.7779057803098174
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_only",
+      "net_return": 0.012476279187851888,
+      "equity_usd": 10124.762791878518,
+      "fees_usd": 2879.673978345518,
+      "slippage_usd": 239.9736426313964,
+      "max_drawdown": 0.4149193175997931,
+      "turnover_both_sides": 47.99456630575863,
+      "switch_cost_usd": 343.2865339732764,
+      "same_policy_cost_usd": 2776.361087003638,
+      "gross_price_pnl_usd": 3244.410412855433,
+      "policy_switches": 15,
+      "seed_net_returns": {
+        "17": 0.05713505427610112,
+        "29": 0.048060661657827006,
+        "43": -0.06776687837037246
+      }
+    },
+    {
+      "rule": "uniform",
+      "condition": "selection_mutation",
+      "net_return": -0.010269146469382859,
+      "equity_usd": 9897.30853530617,
+      "fees_usd": 2965.3044229220486,
+      "slippage_usd": 247.1094793407801,
+      "max_drawdown": 0.4268592545433575,
+      "turnover_both_sides": 49.42174038203414,
+      "switch_cost_usd": 422.11074539998907,
+      "same_policy_cost_usd": 2790.3031568628394,
+      "gross_price_pnl_usd": 3109.7224375690002,
+      "policy_switches": 17.666666666666668,
+      "seed_net_returns": {
+        "17": 0.02734512089550942,
+        "29": 0.028437295423403116,
+        "43": -0.08658985572706111
+      }
+    }
+  ],
+  "benchmarks": {
+    "cash": {
+      "net_return": "0",
+      "max_drawdown": "0"
+    },
+    "buy_hold_full": {
+      "timestamp": 1735689600,
+      "equity_usd": "22458.5253545052685988",
+      "net_return": "1.24585253545052685988",
+      "max_drawdown": "0.6743737114556887001034616036",
+      "turnover_both_sides": "0.99403578046552002",
+      "fees_usd": "59.6421468279312012",
+      "slippage_usd": "4.96769505480020",
+      "entry_at": 1644026400,
+      "ongoing_exposure_caps": false
+    },
+    "buy_hold_initial_cap": {
+      "timestamp": 1735689600,
+      "equity_usd": "19966.8199728832122378",
+      "net_return": "0.99668199728832122378",
+      "max_drawdown": "0.5543744880575947786603305579",
+      "turnover_both_sides": "0.79522859958073437",
+      "fees_usd": "47.7137159748440622",
+      "slippage_usd": "3.97415591994370",
+      "entry_at": 1644026400,
+      "ongoing_exposure_caps": false
+    }
+  },
+  "prior_generation": {
+    "successful_proposals": 120,
+    "unique_proposals": 120,
+    "recorded_calls_attempted": 147
+  },
+  "generation": {
+    "successful_proposals": 147,
+    "unique_proposals": 146,
+    "recorded_calls_attempted": 147,
+    "live_calls_this_run": 147,
+    "historical_limitation": "Model pretraining may contain these dates. Anonymization cannot establish unseen historical performance."
+  },
+  "matched_pilot_receipts": 0,
+  "outcomes": {
+    "proposed": 147
+  },
+  "rounds": 152,
+  "coverage_by_number_of_market_directions": {
+    "0": 1,
+    "1": 1,
+    "2": 7,
+    "3": 138
+  },
+  "generated_rule_fills": 65,
+  "admitted_rules": [
+    {
+      "id": "generated_rule-57cbdb06d120e283",
+      "name": "Daily rebound with a slower exit",
+      "rationale": "Recent rules differed from their closest incumbents for 32/63, 31/37, and 60/48 hours across the two weeks. The last gained in week one but lost in week two as turnover nearly doubled. In older tests it beat the mix in a modest rise and a steep decline, but lagged in a sideways period under both allocations. Test whether a daily gain above 0.03, below both weeks\u2019 90th percentiles, is worth holding until the two-day return turns materially negative. This may avoid short-lived switches, but a sharp reversal can outrun the exit.",
+      "specification": {
+        "implementation": "rule-language-v1",
+        "family": "generated_rule",
+        "parameters": {
+          "entry": [
+            {
+              "all": [
+                {
+                  "feature": "return",
+                  "window": 24,
+                  "slow_window": 24,
+                  "operator": "gt",
+                  "threshold": "0.03"
+                }
+              ]
+            }
+          ],
+          "exit": [
+            {
+              "all": [
+                {
+                  "feature": "return",
+                  "window": 48,
+                  "slow_window": 48,
+                  "operator": "lt",
+                  "threshold": "-0.025"
+                }
+              ]
+            }
+          ]
+        },
+        "request_fraction": "0.75"
+      },
+      "had_fills": true,
+      "activity": {
+        "seat_decisions": 1344,
+        "positive_request_decisions": 910,
+        "active_seat_observations": 1344
+      },
+      "attributed_net_pnl_by_account": {
+        "proportional/17/selection_mutation": "-212.58333431865300880",
+        "proportional/29/selection_mutation": "-32.88754304265986260",
+        "proportional/43/selection_mutation": "-28.17250755849529420",
+        "uniform/17/selection_mutation": "-247.78073128732161870",
+        "uniform/29/selection_mutation": "-38.41694260454022030",
+        "uniform/43/selection_mutation": "-32.90916302866957570"
+      }
+    }
+  ],
+  "selection_mutation_games": [
+    {
+      "rule": "proportional",
+      "representative_seed": 17,
+      "evaluated_rounds": 147,
+      "all_incumbents_negative_rounds": 15,
+      "mean_restricted_population_regret": 0.01112050565971651,
+      "rounds_with_locally_stable_mixed_equilibrium": 3,
+      "last_population_shares": {
+        "trend_following-6e1a30a6778d8ab9": 2.970823828862629e-06,
+        "mean_reversion-a47d84ef78102b39": 2.800763070028674e-20,
+        "breakout-ca5ff0c440893ecb": 0.9999968853848867,
+        "generated_rule-57cbdb06d120e283": 1.4379128441061565e-07
+      }
+    },
+    {
+      "rule": "uniform",
+      "representative_seed": 17,
+      "evaluated_rounds": 147,
+      "all_incumbents_negative_rounds": 15,
+      "mean_restricted_population_regret": 0.011236391061160365,
+      "rounds_with_locally_stable_mixed_equilibrium": 2,
+      "last_population_shares": {
+        "trend_following-6e1a30a6778d8ab9": 2.975954764552888e-06,
+        "mean_reversion-a47d84ef78102b39": 2.808438855770028e-20,
+        "breakout-ca5ff0c440893ecb": 0.9999968309962545,
+        "generated_rule-57cbdb06d120e283": 1.930489810204935e-07
+      }
+    }
+  ],
+  "audit": {
+    "status": "verified",
+    "accounts": 24,
+    "rounds": 152,
+    "fills": 47863,
+    "account_marks": 611040,
+    "policy_switches": 1406,
+    "admissions": 6
+  },
+  "first_12_round_replay": {
+    "status": "verified",
+    "rounds": 12,
+    "equity_rows": 48384,
+    "events": 2017,
+    "live_model_calls": 0,
+    "terminal_requests_intentionally_omitted": 24,
+    "source_sha256": {
+      "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+      "__main__": "eb3be55b3fbf06d5df1b146545c00828488e564deab9e9db3abcdaa51d9830fd",
+      "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+      "codex_proposer": "0adbf396bc24ff2790508cb2ee914df8be3649a0697e4ac64fdc9f66026048aa",
+      "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+      "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+      "evolution": "6f5b1cabc5b01a9060061f8038a267dfc0bf25270b758f2d583373db0186e8aa",
+      "experiment": "e64fadeaece16fb0fb4787b6795aa153b8b0eabac91974d147379dbdea1d80f0",
+      "forward_experiment": "42f1aef292c334f26ce92331428f388fe8e1d73c1822216aad2cae56bae52820",
+      "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+      "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+      "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+      "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+      "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+      "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+      "strategies": "8afa831c17f25bee8c4f957a63c71d8f50b9b56b0d818f788c72cd25e333a03b",
+      "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+    },
+    "replay_output_sha256": {
+      "rounds.jsonl": "85bae594a7e8cf3ebaa0a768e4936eeaf7da950fee97e4fcd713414948b71dde",
+      "events.jsonl": "20f65942916db6d539f69dd2c8df2fd38bef358e9785e712b573d8f63a23d938",
+      "equity.csv": "d65c449f7ad29c3285f7cd1217fdc0608d1634a296f3beb78af51b38df05a08f",
+      "comparison.csv": "5b6638fb1696cca57996225943bd03b9f641031f29dad10c817cd2c6b780791f",
+      "report.md": "dea88b11e02fe343b1ea17f167f3ddef7d41e4c8e0626b1e606665c41137e787",
+      "final_state.json": "6c5419d124973840bf0b178e63cc2f8815a3fa911d49721d7141338defaab1ba"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Untuned implementation choices within the submitted proposal, not profit claims.
+schema_version = 1
+seeds = [17, 29, 43]
+allocation_rules = ["proportional", "uniform"]
+round_hours = 168                 # Resample/update weekly.
+evaluation_block_hours = 168      # Three past weeks: two screening, one admission.
+selection_time = 10.0             # ODE time on raw net-return payoffs, not calendar hours.
+max_population = 6                # Three seeds plus at most three admitted variants.
+mutation_share = 0.05
+minimum_admission_gain = 0.0005    # 0.05 percentage points of fixed seat funding.
+maximum_candidate_drawdown = 0.15

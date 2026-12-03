@@ -1,0 +1,20 @@
+# Matched admission control for Sol with cost-filtered initial policies.
+# Differs from experiment-codex-sol.toml only in mutation_mode.
+# Codex fields are retained for comparison; parameter mode makes no model calls.
+schema_version = 1
+seeds = [17, 29, 43]
+allocation_rules = ["proportional", "uniform"]
+round_hours = 168
+evaluation_block_hours = 168
+selection_time = 10.0
+max_population = 6
+mutation_share = 0.05
+minimum_admission_gain = 0.0005
+maximum_candidate_drawdown = 0.15
+mutation_mode = "parameters"
+codex_model = "gpt-6.2-sol"
+codex_reasoning = "medium"
+codex_max_calls = 160
+codex_timeout_seconds = 180
+codex_feedback = "cost_aware"
+cost_aware_admission = true

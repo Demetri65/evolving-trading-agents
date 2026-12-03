@@ -69,6 +69,56 @@ def test_breakout_uses_previous_range_not_current_high_and_has_exit():
     assert decision(policy, [100, 101, 102, 100], "1").target_fraction == 1
 
 
+def test_cost_filter_ignores_small_crossings_but_keeps_meaningful_trend_changes():
+    policy = TrendFollowing(2, 3, filter_bps=131)
+    assert decision(policy, [100, 101, 102]).target_fraction == 0
+    assert decision(policy, [102, 101, 100], "1").target_fraction == 1
+    assert decision(policy, [100, 110, 120]).target_fraction == 1
+    assert decision(policy, [120, 110, 100], "1").target_fraction == 0
+    boundary = TrendFollowing(2, 4, filter_bps=200)
+    assert decision(boundary, [98, 98, 102, 102]).target_fraction == 0
+    assert decision(boundary, [102, 102, 98, 98], "1").target_fraction == 0
+
+
+def test_mean_reversion_requires_economic_move_not_only_standard_deviations():
+    policy = MeanReversion(2, Decimal(2), Decimal(0), filter_bps=131)
+    # Both are exactly -2 SD, but a recovery of 1000/998 - 1 cannot pay the costs.
+    assert decision(policy, [999, 1001, 998]).target_fraction == 0
+    assert decision(policy, [999, 1001, 998], "1").target_fraction == 1
+    assert decision(policy, [99, 101, 98]).target_fraction == 1
+    assert decision(policy, [99, 101, 100], "1").target_fraction == 0
+
+
+def test_breakout_cost_band_damps_small_breaks_in_both_directions():
+    policy = Breakout(3, 2, filter_bps=131)
+    assert decision(policy, [100, 101, 102, 104]).target_fraction == 0
+    assert decision(policy, [100, 101, 102, 106]).target_fraction == 1
+    assert decision(policy, [100, 101, 102, 99], "1").target_fraction == 1
+    assert decision(policy, [100, 101, 102, 98], "1").target_fraction == 0
+
+
+@pytest.mark.parametrize("value", [-1, 1001, True, 1.5, "131", Decimal(131)])
+@pytest.mark.parametrize("factory", [TrendFollowing, MeanReversion, Breakout])
+def test_cost_filters_reject_invalid_parameters(value, factory):
+    args = (24, Decimal(2), Decimal(0)) if factory is MeanReversion else (24, 168)
+    with pytest.raises(DataError, match="filter_bps"):
+        factory(*args, filter_bps=value)
+
+
+def test_profile_cost_hurdle_covers_exact_modeled_round_trip():
+    from trading_game.accounting import PaperConfig
+
+    account = PaperConfig.read(ROOT / "configs/paper_account.toml")
+    f, s = account.fee_bps / 10000, account.slippage_bps / 10000
+    # Paying for one BTC at entry vs the proceeds from selling it later.
+    buy_cost = (1 + s) * (1 + f)
+    for policy in load_policies(ROOT / "configs/cost_aware_policies.toml"):
+        band = Decimal(policy.filter_bps) / 10000
+        assert (1 + band) * (1 - s) * (1 - f) >= buy_cost
+        assert (1 + band - Decimal(".0001")) * (1 - s) * (1 - f) < buy_cost
+        assert policy.specification()["implementation"] == "baseline-cost-filter-v2"
+
+
 @pytest.mark.parametrize("policy", POLICIES)
 def test_warmup_is_no_decision_not_liquidation(policy):
     rows = candles([100] * (policy.required_history - 1))

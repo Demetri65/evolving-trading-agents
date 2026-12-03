@@ -1,0 +1,1888 @@
+{
+  "protocol": "cost-filtered-sol-comparison-v1",
+  "controls_match_exactly": true,
+  "same_gate_configuration_verified": true,
+  "runs": {
+    "baseline": {
+      "run": "results/baseline-filtered-training-2022-2024-v2",
+      "manifest_sha256": "b4dacd6b02e73f7143fd0af8d7963fcae9a2314a7aa003f08170795e87696808",
+      "config": {
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "allocation_rules": [
+          "proportional",
+          "uniform"
+        ],
+        "round_hours": 168,
+        "evaluation_block_hours": 168,
+        "selection_time": 10.0,
+        "max_population": 6,
+        "mutation_share": 0.05,
+        "minimum_admission_gain": 0.0005,
+        "maximum_candidate_drawdown": 0.15,
+        "mutation_mode": "parameters",
+        "codex_model": "gpt-6-luna",
+        "codex_reasoning": "low",
+        "codex_max_calls": 160,
+        "codex_timeout_seconds": 120,
+        "codex_feedback": "basic",
+        "cost_aware_admission": false
+      },
+      "account": {
+        "initial_cash_usd": "10000.0",
+        "shared_exposure_cap_usd": "8000.0",
+        "per_agent_exposure_cap_usd": "6000.0",
+        "cash_reserve_usd": "2000.0",
+        "fee_bps": "60.0",
+        "slippage_bps": "5.0",
+        "btc_step": "0.00000001",
+        "execution_delay_hours": 1,
+        "agent_a": "trend_following",
+        "agent_b": "mean_reversion",
+        "allocation_rule": "proportional"
+      },
+      "source_sha256": {
+        "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+        "__main__": "41379154b88c65a18a1f1c32e911b9ca79dc03582d9a71edb2fa069596b2a45b",
+        "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+        "codex_proposer": "445257b3b578e8f9b6c61a2760d993d12f07ab4147316d8b492f03212b835fd5",
+        "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+        "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+        "evolution": "db528d249eec3d6f6d2f52b50fd40dcc6857ae1cd73e3deb30ce6ba57c3a78f1",
+        "experiment": "c27c363ec07089d3b4e52a61c7839d113d58d3effc38136a1f23580e6bd90fe6",
+        "forward_experiment": "ed6a0f84e55818cf27da99b0675e6885a9796584774d2467b11089bee42844e5",
+        "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+        "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+        "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+        "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+        "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+        "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+        "strategies": "8afa831c17f25bee8c4f957a63c71d8f50b9b56b0d818f788c72cd25e333a03b",
+        "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+      },
+      "package_versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1"
+      },
+      "config_sha256": {
+        "experiment.toml": "3c33d6f41e5167d976d3df7aa6898e0fd0c2e9488c0b43e1585e98ff4bd31320",
+        "account.toml": "7f725084819a7c3f7753c02d8e5f3af780515d2a0a7966f599ba3909be431b29",
+        "policies.toml": "c4125817b8ea671eec0bca21dee1df560d0378fd7fbcb449e5d5fc1c25b77c56"
+      },
+      "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+      "first_scored_decision": 1644022800,
+      "final_timestamp": 1735689600,
+      "scored_observations": 25460,
+      "rounds": 152,
+      "evaluations": 882,
+      "admissions": 4,
+      "unique_admitted": [
+        "breakout-87fa1dc3ae755109",
+        "trend_following-a523eb49b9e27d20"
+      ],
+      "unique_traded": [],
+      "generated_rule_fills": 0,
+      "generated_activity": {},
+      "replacements": 0,
+      "failed_checks": {
+        "screening_beats_parent": 817,
+        "admission_beats_parent": 842,
+        "admission_beats_population": 778,
+        "admission_nonnegative_after_costs": 108,
+        "drawdown_within_limit": 36
+      },
+      "generation": {},
+      "benchmarks": {
+        "cash": {
+          "net_return": "0",
+          "max_drawdown": "0"
+        },
+        "buy_hold_full": {
+          "timestamp": 1735689600,
+          "equity_usd": "22458.5253545052685988",
+          "net_return": "1.24585253545052685988",
+          "max_drawdown": "0.6743737114556887001034616036",
+          "turnover_both_sides": "0.99403578046552002",
+          "fees_usd": "59.6421468279312012",
+          "slippage_usd": "4.96769505480020",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        },
+        "buy_hold_initial_cap": {
+          "timestamp": 1735689600,
+          "equity_usd": "19966.8199728832122378",
+          "net_return": "0.99668199728832122378",
+          "max_drawdown": "0.5543744880575947786603305579",
+          "turnover_both_sides": "0.79522859958073437",
+          "fees_usd": "47.7137159748440622",
+          "slippage_usd": "3.97415591994370",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        }
+      },
+      "groups": [
+        {
+          "rule": "proportional",
+          "condition": "fixed_agents",
+          "net_return": -0.7857974412368597,
+          "equity_usd": 2142.025587631403,
+          "fees_usd": 6918.864675892744,
+          "slippage_usd": 576.5719656899527,
+          "max_drawdown": 0.7964466364519055,
+          "turnover_both_sides": 115.31441126487907,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7495.436641582697,
+          "gross_price_pnl_usd": -362.5377707859,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7857974412368597,
+            "29": -0.7857974412368597,
+            "43": -0.7857974412368597
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "fixed_mixture",
+          "net_return": -0.774552033833313,
+          "equity_usd": 2254.479661666871,
+          "fees_usd": 5968.077749758741,
+          "slippage_usd": 497.33949245412106,
+          "max_drawdown": 0.7848258813721849,
+          "turnover_both_sides": 99.46796249597902,
+          "switch_cost_usd": 1132.100382712307,
+          "same_policy_cost_usd": 5333.316859500555,
+          "gross_price_pnl_usd": -1280.1030961202666,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.771456488862837,
+            "29": -0.7742938323272843,
+            "43": -0.7779057803098174
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_only",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_mutation",
+          "net_return": 0.0227636361961156,
+          "equity_usd": 10227.636361961157,
+          "fees_usd": 2905.8148175391966,
+          "slippage_usd": 242.15207869574758,
+          "max_drawdown": 0.40974331154056226,
+          "turnover_both_sides": 48.43024695898661,
+          "switch_cost_usd": 377.14128346206735,
+          "same_policy_cost_usd": 2770.8256127728764,
+          "gross_price_pnl_usd": 3375.6032581961003,
+          "policy_switches": 18.333333333333332,
+          "seed_net_returns": {
+            "17": 0.097951231110596,
+            "29": 0.03810655584812325,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_agents",
+          "net_return": -0.7857974412368597,
+          "equity_usd": 2142.025587631403,
+          "fees_usd": 6918.864675892744,
+          "slippage_usd": 576.5719656899527,
+          "max_drawdown": 0.7964466364519055,
+          "turnover_both_sides": 115.31441126487907,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7495.436641582697,
+          "gross_price_pnl_usd": -362.5377707859,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7857974412368597,
+            "29": -0.7857974412368597,
+            "43": -0.7857974412368597
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_mixture",
+          "net_return": -0.774552033833313,
+          "equity_usd": 2254.479661666871,
+          "fees_usd": 5968.077749758741,
+          "slippage_usd": 497.33949245412106,
+          "max_drawdown": 0.7848258813721849,
+          "turnover_both_sides": 99.46796249597902,
+          "switch_cost_usd": 1132.100382712307,
+          "same_policy_cost_usd": 5333.316859500555,
+          "gross_price_pnl_usd": -1280.1030961202666,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.771456488862837,
+            "29": -0.7742938323272843,
+            "43": -0.7779057803098174
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_only",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_mutation",
+          "net_return": 0.0227636361961156,
+          "equity_usd": 10227.636361961157,
+          "fees_usd": 2905.8148175391966,
+          "slippage_usd": 242.15207869574758,
+          "max_drawdown": 0.40974331154056226,
+          "turnover_both_sides": 48.43024695898661,
+          "switch_cost_usd": 377.14128346206735,
+          "same_policy_cost_usd": 2770.8256127728764,
+          "gross_price_pnl_usd": 3375.6032581961003,
+          "policy_switches": 18.333333333333332,
+          "seed_net_returns": {
+            "17": 0.097951231110596,
+            "29": 0.03810655584812325,
+            "43": -0.06776687837037246
+          }
+        }
+      ],
+      "control_event_sha256": {
+        "proportional/17/fixed_agents": "04b6e27e1156c41a23c808b524ee620bc4dafa1089cefc54754b855527db90ec",
+        "proportional/17/fixed_mixture": "703cc71327c009fd16b1a6a49f6225f89b053a385d011a44c2308e22f94f7ff2",
+        "proportional/17/selection_only": "1ba2dc93bbdd000dc1c46e411b9f285bba2ce3bfc0a07a47bfc50c13eaf984b6",
+        "proportional/29/fixed_agents": "ec4e5b5d7c56b5acfd1855a32616c18e81f2a7678a30711fa666049dfe8e996c",
+        "proportional/29/fixed_mixture": "9e59e4d82a0cb912b0dd70e12238f4d0d1c5b6512a45b1142139749a47c632bd",
+        "proportional/29/selection_only": "f1e5099cece49226769613d58f46db01d300359e9b10bad6af561017c870259a",
+        "proportional/43/fixed_agents": "bbbb83ca1ad76a59ff7365729f145e5fc8569b4d206e319180bc4e1665f0614d",
+        "proportional/43/fixed_mixture": "08809e3c11cce26996a01be3cf66b87997f2550374167323eb7d5eda08779e9b",
+        "proportional/43/selection_only": "7cd61b02050cc0b06afdd1b373a7022e329d73374ceaeeecb9e05a73bafedb97",
+        "uniform/17/fixed_agents": "230cd9b4e5ae1834b622b06ff651df8eb52ab98b424962bc9868ced9f0d00140",
+        "uniform/17/fixed_mixture": "4224792aab0760f23c2908142216533db6a1a6fa6fdc42d57f0de6875da44e1d",
+        "uniform/17/selection_only": "43ff7d27d569bbf23c70b698e0d44d12df6e14dfccf1c6309611dfc75c413fa3",
+        "uniform/29/fixed_agents": "4e5e49c5ded5892444fcd7ade19315c8ddec487fa7bdaa34ee15ece32a50cb8b",
+        "uniform/29/fixed_mixture": "f60241affd35b56de6eeb581efd0205b60fda9cc27b0fcae925d7130fef6e4e3",
+        "uniform/29/selection_only": "9c99cf1c9dc9e2da1f1b55504bdf283b259e421a9be1cea68b1c60a384a7a136",
+        "uniform/43/fixed_agents": "a90844ce176ded3061fff9cb7a80c305c5e02df851eec336ca2da286997ed34b",
+        "uniform/43/fixed_mixture": "681cc62be1233d0a3494992551a4791253e64367ad79a4ffab42a9822cf938b5",
+        "uniform/43/selection_only": "a688056598aa5ca6b3558d89c469c9cb1b7845e889e95b83d9503070c215f0c1"
+      },
+      "control_equity_sha256": {
+        "proportional/17/fixed_agents": "87468c22becbbcbc5b216060b581e46d86f4537e43381f29952c319ba9b26528",
+        "proportional/17/fixed_mixture": "e377ff5817982e38f44b4454418a12011770824aff9fec7a936f98a315afd4f9",
+        "proportional/17/selection_only": "7af2024d34df1d009fc9fc8f1cf5c17e9a0282d1fa6ba50681b89e36646a738d",
+        "proportional/29/fixed_agents": "476bacfd1fee4fd74e43ab5c78c2df35dcf1641829619694661c9b8e2a4afaac",
+        "proportional/29/fixed_mixture": "13b603d51a50b74ceaaef750753acd6919fe1c6dd5e9a860839520b627588161",
+        "proportional/29/selection_only": "69889a2965c059a27ab353827579179d575ca83f40e0b83f755a405d9b5e4ac1",
+        "proportional/43/fixed_agents": "5cfb5db55a2fbaab8f4edcbb011431af99dd2aaa44670fb353be1897f0f20d56",
+        "proportional/43/fixed_mixture": "441f40b3a2e4a194ecd7b94e5a7de14b9cab201cfbb308a1a4adf7c738306227",
+        "proportional/43/selection_only": "bff2092ec8e18d6077e698883750f0cac066072b6f507377f2dd8113a0042bcf",
+        "uniform/17/fixed_agents": "ecb6bf348d2fe84a1f6ac7735aee27dd035db823b71ea9f4e0851a61f9852792",
+        "uniform/17/fixed_mixture": "34d27e48d4b53b4ea239ab341446329c894485cb0671e07e7a0e8b305262a773",
+        "uniform/17/selection_only": "1ad3efc24e3a8b59cb4f5d40718ae1ed99119456f27af4e57d280ad1d2e3bce8",
+        "uniform/29/fixed_agents": "5d05d6d72ae428d0a56dfd637e16243fd2acbc9fb76df40834180e72f7cf38b2",
+        "uniform/29/fixed_mixture": "0b17881f6675ad71970e16ec0df2dee2c4f585c747e603625d8413b25993d9ec",
+        "uniform/29/selection_only": "1b7f8481639e1e4868fa9d1e045f3b8b76f214ceb44931a68e25b20644d27ce7",
+        "uniform/43/fixed_agents": "d4a485095ed740a69e5a47e99a05adf17fda68a1761e0bd0244eaf236c9b0b6a",
+        "uniform/43/fixed_mixture": "00e8fffe2e0f9b55cc89d8a60c5dbcb4d0a96750c86b1767b65eac2a0d69f0fe",
+        "uniform/43/selection_only": "b15b9e61908c17f051e0c1a53336a7c5fa46571d0d30e37c5fd038362f565dd1"
+      }
+    },
+    "parameter_same_gate": {
+      "run": "results/parameter-filtered-cost-gate-training-2022-2024-v3",
+      "manifest_sha256": "d6723a28801e8110fa98618710bae9868a7d754636cdff120393a9ad8021f358",
+      "config": {
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "allocation_rules": [
+          "proportional",
+          "uniform"
+        ],
+        "round_hours": 168,
+        "evaluation_block_hours": 168,
+        "selection_time": 10.0,
+        "max_population": 6,
+        "mutation_share": 0.05,
+        "minimum_admission_gain": 0.0005,
+        "maximum_candidate_drawdown": 0.15,
+        "mutation_mode": "parameters",
+        "codex_model": "gpt-6.2-sol",
+        "codex_reasoning": "medium",
+        "codex_max_calls": 160,
+        "codex_timeout_seconds": 180,
+        "codex_feedback": "cost_aware",
+        "cost_aware_admission": true
+      },
+      "account": {
+        "initial_cash_usd": "10000.0",
+        "shared_exposure_cap_usd": "8000.0",
+        "per_agent_exposure_cap_usd": "6000.0",
+        "cash_reserve_usd": "2000.0",
+        "fee_bps": "60.0",
+        "slippage_bps": "5.0",
+        "btc_step": "0.00000001",
+        "execution_delay_hours": 1,
+        "agent_a": "trend_following",
+        "agent_b": "mean_reversion",
+        "allocation_rule": "proportional"
+      },
+      "source_sha256": {
+        "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+        "__main__": "41379154b88c65a18a1f1c32e911b9ca79dc03582d9a71edb2fa069596b2a45b",
+        "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+        "codex_proposer": "445257b3b578e8f9b6c61a2760d993d12f07ab4147316d8b492f03212b835fd5",
+        "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+        "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+        "evolution": "db528d249eec3d6f6d2f52b50fd40dcc6857ae1cd73e3deb30ce6ba57c3a78f1",
+        "experiment": "c27c363ec07089d3b4e52a61c7839d113d58d3effc38136a1f23580e6bd90fe6",
+        "forward_experiment": "ed6a0f84e55818cf27da99b0675e6885a9796584774d2467b11089bee42844e5",
+        "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+        "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+        "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+        "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+        "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+        "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+        "strategies": "8afa831c17f25bee8c4f957a63c71d8f50b9b56b0d818f788c72cd25e333a03b",
+        "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+      },
+      "package_versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1"
+      },
+      "config_sha256": {
+        "experiment.toml": "051a4a7daee7ce5a3608bf4c4fc35b9913553fc66092448794bb58fdaed4f553",
+        "account.toml": "7f725084819a7c3f7753c02d8e5f3af780515d2a0a7966f599ba3909be431b29",
+        "policies.toml": "c4125817b8ea671eec0bca21dee1df560d0378fd7fbcb449e5d5fc1c25b77c56"
+      },
+      "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+      "first_scored_decision": 1644022800,
+      "final_timestamp": 1735689600,
+      "scored_observations": 25460,
+      "rounds": 152,
+      "evaluations": 882,
+      "admissions": 0,
+      "unique_admitted": [],
+      "unique_traded": [],
+      "generated_rule_fills": 0,
+      "generated_activity": {},
+      "replacements": 0,
+      "failed_checks": {
+        "screening_consistent": 881,
+        "screening_beats_parent": 818,
+        "admission_beats_parent": 841,
+        "screening_covers_transition": 842,
+        "admission_parent_covers_transition": 849,
+        "admission_covers_cash_and_transition": 787,
+        "admission_beats_population": 784,
+        "admission_nonnegative_after_costs": 108,
+        "admission_population_covers_transition": 826,
+        "drawdown_within_limit": 36
+      },
+      "generation": {},
+      "benchmarks": {
+        "cash": {
+          "net_return": "0",
+          "max_drawdown": "0"
+        },
+        "buy_hold_full": {
+          "timestamp": 1735689600,
+          "equity_usd": "22458.5253545052685988",
+          "net_return": "1.24585253545052685988",
+          "max_drawdown": "0.6743737114556887001034616036",
+          "turnover_both_sides": "0.99403578046552002",
+          "fees_usd": "59.6421468279312012",
+          "slippage_usd": "4.96769505480020",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        },
+        "buy_hold_initial_cap": {
+          "timestamp": 1735689600,
+          "equity_usd": "19966.8199728832122378",
+          "net_return": "0.99668199728832122378",
+          "max_drawdown": "0.5543744880575947786603305579",
+          "turnover_both_sides": "0.79522859958073437",
+          "fees_usd": "47.7137159748440622",
+          "slippage_usd": "3.97415591994370",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        }
+      },
+      "groups": [
+        {
+          "rule": "proportional",
+          "condition": "fixed_agents",
+          "net_return": -0.7857974412368597,
+          "equity_usd": 2142.025587631403,
+          "fees_usd": 6918.864675892744,
+          "slippage_usd": 576.5719656899527,
+          "max_drawdown": 0.7964466364519055,
+          "turnover_both_sides": 115.31441126487907,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7495.436641582697,
+          "gross_price_pnl_usd": -362.5377707859,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7857974412368597,
+            "29": -0.7857974412368597,
+            "43": -0.7857974412368597
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "fixed_mixture",
+          "net_return": -0.774552033833313,
+          "equity_usd": 2254.479661666871,
+          "fees_usd": 5968.077749758741,
+          "slippage_usd": 497.33949245412106,
+          "max_drawdown": 0.7848258813721849,
+          "turnover_both_sides": 99.46796249597902,
+          "switch_cost_usd": 1132.100382712307,
+          "same_policy_cost_usd": 5333.316859500555,
+          "gross_price_pnl_usd": -1280.1030961202666,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.771456488862837,
+            "29": -0.7742938323272843,
+            "43": -0.7779057803098174
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_only",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_mutation",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_agents",
+          "net_return": -0.7857974412368597,
+          "equity_usd": 2142.025587631403,
+          "fees_usd": 6918.864675892744,
+          "slippage_usd": 576.5719656899527,
+          "max_drawdown": 0.7964466364519055,
+          "turnover_both_sides": 115.31441126487907,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7495.436641582697,
+          "gross_price_pnl_usd": -362.5377707859,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7857974412368597,
+            "29": -0.7857974412368597,
+            "43": -0.7857974412368597
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_mixture",
+          "net_return": -0.774552033833313,
+          "equity_usd": 2254.479661666871,
+          "fees_usd": 5968.077749758741,
+          "slippage_usd": 497.33949245412106,
+          "max_drawdown": 0.7848258813721849,
+          "turnover_both_sides": 99.46796249597902,
+          "switch_cost_usd": 1132.100382712307,
+          "same_policy_cost_usd": 5333.316859500555,
+          "gross_price_pnl_usd": -1280.1030961202666,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.771456488862837,
+            "29": -0.7742938323272843,
+            "43": -0.7779057803098174
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_only",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_mutation",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        }
+      ],
+      "control_event_sha256": {
+        "proportional/17/fixed_agents": "04b6e27e1156c41a23c808b524ee620bc4dafa1089cefc54754b855527db90ec",
+        "proportional/17/fixed_mixture": "703cc71327c009fd16b1a6a49f6225f89b053a385d011a44c2308e22f94f7ff2",
+        "proportional/17/selection_only": "1ba2dc93bbdd000dc1c46e411b9f285bba2ce3bfc0a07a47bfc50c13eaf984b6",
+        "proportional/29/fixed_agents": "ec4e5b5d7c56b5acfd1855a32616c18e81f2a7678a30711fa666049dfe8e996c",
+        "proportional/29/fixed_mixture": "9e59e4d82a0cb912b0dd70e12238f4d0d1c5b6512a45b1142139749a47c632bd",
+        "proportional/29/selection_only": "f1e5099cece49226769613d58f46db01d300359e9b10bad6af561017c870259a",
+        "proportional/43/fixed_agents": "bbbb83ca1ad76a59ff7365729f145e5fc8569b4d206e319180bc4e1665f0614d",
+        "proportional/43/fixed_mixture": "08809e3c11cce26996a01be3cf66b87997f2550374167323eb7d5eda08779e9b",
+        "proportional/43/selection_only": "7cd61b02050cc0b06afdd1b373a7022e329d73374ceaeeecb9e05a73bafedb97",
+        "uniform/17/fixed_agents": "230cd9b4e5ae1834b622b06ff651df8eb52ab98b424962bc9868ced9f0d00140",
+        "uniform/17/fixed_mixture": "4224792aab0760f23c2908142216533db6a1a6fa6fdc42d57f0de6875da44e1d",
+        "uniform/17/selection_only": "43ff7d27d569bbf23c70b698e0d44d12df6e14dfccf1c6309611dfc75c413fa3",
+        "uniform/29/fixed_agents": "4e5e49c5ded5892444fcd7ade19315c8ddec487fa7bdaa34ee15ece32a50cb8b",
+        "uniform/29/fixed_mixture": "f60241affd35b56de6eeb581efd0205b60fda9cc27b0fcae925d7130fef6e4e3",
+        "uniform/29/selection_only": "9c99cf1c9dc9e2da1f1b55504bdf283b259e421a9be1cea68b1c60a384a7a136",
+        "uniform/43/fixed_agents": "a90844ce176ded3061fff9cb7a80c305c5e02df851eec336ca2da286997ed34b",
+        "uniform/43/fixed_mixture": "681cc62be1233d0a3494992551a4791253e64367ad79a4ffab42a9822cf938b5",
+        "uniform/43/selection_only": "a688056598aa5ca6b3558d89c469c9cb1b7845e889e95b83d9503070c215f0c1"
+      },
+      "control_equity_sha256": {
+        "proportional/17/fixed_agents": "87468c22becbbcbc5b216060b581e46d86f4537e43381f29952c319ba9b26528",
+        "proportional/17/fixed_mixture": "e377ff5817982e38f44b4454418a12011770824aff9fec7a936f98a315afd4f9",
+        "proportional/17/selection_only": "7af2024d34df1d009fc9fc8f1cf5c17e9a0282d1fa6ba50681b89e36646a738d",
+        "proportional/29/fixed_agents": "476bacfd1fee4fd74e43ab5c78c2df35dcf1641829619694661c9b8e2a4afaac",
+        "proportional/29/fixed_mixture": "13b603d51a50b74ceaaef750753acd6919fe1c6dd5e9a860839520b627588161",
+        "proportional/29/selection_only": "69889a2965c059a27ab353827579179d575ca83f40e0b83f755a405d9b5e4ac1",
+        "proportional/43/fixed_agents": "5cfb5db55a2fbaab8f4edcbb011431af99dd2aaa44670fb353be1897f0f20d56",
+        "proportional/43/fixed_mixture": "441f40b3a2e4a194ecd7b94e5a7de14b9cab201cfbb308a1a4adf7c738306227",
+        "proportional/43/selection_only": "bff2092ec8e18d6077e698883750f0cac066072b6f507377f2dd8113a0042bcf",
+        "uniform/17/fixed_agents": "ecb6bf348d2fe84a1f6ac7735aee27dd035db823b71ea9f4e0851a61f9852792",
+        "uniform/17/fixed_mixture": "34d27e48d4b53b4ea239ab341446329c894485cb0671e07e7a0e8b305262a773",
+        "uniform/17/selection_only": "1ad3efc24e3a8b59cb4f5d40718ae1ed99119456f27af4e57d280ad1d2e3bce8",
+        "uniform/29/fixed_agents": "5d05d6d72ae428d0a56dfd637e16243fd2acbc9fb76df40834180e72f7cf38b2",
+        "uniform/29/fixed_mixture": "0b17881f6675ad71970e16ec0df2dee2c4f585c747e603625d8413b25993d9ec",
+        "uniform/29/selection_only": "1b7f8481639e1e4868fa9d1e045f3b8b76f214ceb44931a68e25b20644d27ce7",
+        "uniform/43/fixed_agents": "d4a485095ed740a69e5a47e99a05adf17fda68a1761e0bd0244eaf236c9b0b6a",
+        "uniform/43/fixed_mixture": "00e8fffe2e0f9b55cc89d8a60c5dbcb4d0a96750c86b1767b65eac2a0d69f0fe",
+        "uniform/43/selection_only": "b15b9e61908c17f051e0c1a53336a7c5fa46571d0d30e37c5fd038362f565dd1"
+      }
+    },
+    "ai": {
+      "run": "results/codex-sol-filtered-training-2022-2024-v3-continued",
+      "manifest_sha256": "fa5ec8866692347ac8e0b8a11c4edc991931f16b92bcb023d327c6931c40c34d",
+      "config": {
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "allocation_rules": [
+          "proportional",
+          "uniform"
+        ],
+        "round_hours": 168,
+        "evaluation_block_hours": 168,
+        "selection_time": 10.0,
+        "max_population": 6,
+        "mutation_share": 0.05,
+        "minimum_admission_gain": 0.0005,
+        "maximum_candidate_drawdown": 0.15,
+        "mutation_mode": "codex",
+        "codex_model": "gpt-6.2-sol",
+        "codex_reasoning": "medium",
+        "codex_max_calls": 160,
+        "codex_timeout_seconds": 180,
+        "codex_feedback": "cost_aware",
+        "cost_aware_admission": true
+      },
+      "account": {
+        "initial_cash_usd": "10000.0",
+        "shared_exposure_cap_usd": "8000.0",
+        "per_agent_exposure_cap_usd": "6000.0",
+        "cash_reserve_usd": "2000.0",
+        "fee_bps": "60.0",
+        "slippage_bps": "5.0",
+        "btc_step": "0.00000001",
+        "execution_delay_hours": 1,
+        "agent_a": "trend_following",
+        "agent_b": "mean_reversion",
+        "allocation_rule": "proportional"
+      },
+      "source_sha256": {
+        "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+        "__main__": "41379154b88c65a18a1f1c32e911b9ca79dc03582d9a71edb2fa069596b2a45b",
+        "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+        "codex_proposer": "445257b3b578e8f9b6c61a2760d993d12f07ab4147316d8b492f03212b835fd5",
+        "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+        "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+        "evolution": "db528d249eec3d6f6d2f52b50fd40dcc6857ae1cd73e3deb30ce6ba57c3a78f1",
+        "experiment": "c27c363ec07089d3b4e52a61c7839d113d58d3effc38136a1f23580e6bd90fe6",
+        "forward_experiment": "ed6a0f84e55818cf27da99b0675e6885a9796584774d2467b11089bee42844e5",
+        "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+        "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+        "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+        "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+        "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+        "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+        "strategies": "8afa831c17f25bee8c4f957a63c71d8f50b9b56b0d818f788c72cd25e333a03b",
+        "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+      },
+      "package_versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1"
+      },
+      "config_sha256": {
+        "experiment.toml": "0f74af5e27f4a8912950729d828d912644d9d52bac77e5bdd04b6ea5ddc73519",
+        "account.toml": "7f725084819a7c3f7753c02d8e5f3af780515d2a0a7966f599ba3909be431b29",
+        "policies.toml": "c4125817b8ea671eec0bca21dee1df560d0378fd7fbcb449e5d5fc1c25b77c56"
+      },
+      "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+      "first_scored_decision": 1644022800,
+      "final_timestamp": 1735689600,
+      "scored_observations": 25460,
+      "rounds": 152,
+      "evaluations": 720,
+      "admissions": 6,
+      "unique_admitted": [
+        "generated_rule-06bcf6bf92ae3987"
+      ],
+      "unique_traded": [
+        "generated_rule-06bcf6bf92ae3987"
+      ],
+      "generated_rule_fills": 390,
+      "generated_activity": {
+        "generated_rule-06bcf6bf92ae3987": {
+          "seat_decisions": 4704,
+          "positive_request_decisions": 524,
+          "active_seat_observations": 4704
+        }
+      },
+      "replacements": 0,
+      "failed_checks": {
+        "screening_beats_parent": 510,
+        "screening_covers_transition": 585,
+        "screening_consistent": 660,
+        "admission_beats_parent": 477,
+        "admission_beats_population": 495,
+        "admission_nonnegative_after_costs": 387,
+        "admission_parent_covers_transition": 522,
+        "admission_population_covers_transition": 558,
+        "admission_covers_cash_and_transition": 570,
+        "drawdown_within_limit": 54
+      },
+      "generation": {
+        "successful_proposals": 120,
+        "unique_proposals": 120,
+        "recorded_calls_attempted": 147,
+        "live_calls_this_run": 147,
+        "receipt_sha256": {
+          "0000-7a5ddf36b4564d21.json": "d80cf269f7ae0a0652e693ef1309456d4a5149799bf38781da1e8318a848d350",
+          "0001-10ba948aeced669b.json": "30fd7e1c1b36487dc024779d333bea5542ed7c6325d3c857e609de289c531341",
+          "0002-cf1ca3f41e43929b.json": "1a4d9735eda33e825a08711c5d42ca3cf7594e08b5c016e49ca42fb51a62d4fd",
+          "0003-a49f2e189e1dcbd4.json": "d6ac7260f17800749415c80c2b7f0573dd44954b78e069dae021415900f41042",
+          "0004-bcbd190253edc654.json": "f114bd21359e0b83752900a3b61bd2a405be1fc941e15e91d5645f4109d8eb4e",
+          "0005-50e116a13677d292.json": "f659ee157cb0e5971b00dc5c71de18949863ae0b27425ac104492d7a38891246",
+          "0006-d5abeac76367b7e4.json": "89e133c9b46cda80a330ea1398c00055ee8809b5c72b0328c9c333c0ad823a78",
+          "0007-57c2ffb4a79b7fff.json": "c3e3762e35e4bc2d5406e988e46ae07557af2cfa2097e57cc56b1c4a1c51655f",
+          "0008-da582f2a5bd17bc1.json": "5dc8471ef7a093694d71b7e5733d4b1c1615e55bf10c679a15eb0e9f2fc2e1eb",
+          "0009-b112ba287065c232.json": "036888279dd47a3b731a7e24f13f8dce9aa47bfc96506b299f5409bc8f078c96",
+          "0010-fe0214cb27898abd.json": "0db4e96d28e2b79e94248566957433aa1ffc10ae69eb414abfec85324df67624",
+          "0011-876f95a95ab37d52.json": "b7b338b1a0b92a99bb64f0d7b34c31e5fc47f7dde6094fa5f76cfdb39fadc57f",
+          "0012-2396b3bcabccd901.json": "7c6f8bbb53719bd3099198822760cca4b70bfea9c2e33984e03051722aadbb35",
+          "0013-01b4230cab421a39.json": "f2f61f02f15b1fc9bb3181af293ee500fd4395cc8513509f22c9799112ed7198",
+          "0014-06031e15107f3881.json": "2120405993472a337c336280eaba7be7e5f6c46d8dce2e52f1f262e225e137c5",
+          "0015-4d2b94e3f1a0168f.json": "7f4e78b16cd8de157a6ddea6db3127f21eb0837b57ef3f00bed752be84d5d765",
+          "0016-c27897cbfe0090cc.json": "6e9f7f91f39336083aefde1338a2fd22a8134c6fc23cede0014b661ef08aca0c",
+          "0017-3979aa5b52581507.json": "59473a5f6e385cf37c578912ae5790387d4a384eefc821747589f317963d480a",
+          "0018-a35ba93b6db8d05b.json": "6304ec40916e46077e5851690accdf7982a165f3b37b9f0d08282baf133f17f9",
+          "0019-202ac552a970d477.json": "7cafa36961c880a0882fb11dac9487c77d2d062706b1dbd3913b9d5185a0430f",
+          "0020-97ad828e9bf42b90.json": "59e9381127271b95e4ada8ccb1c3d72b26d55bb6a504978e0a83a90fda492354",
+          "0021-6737cceee2dc955f.json": "4c541b27d97dad9f8d77017e0c00e36d35b9d6eeaaf612b60f006e5ec1aba639",
+          "0022-7a719a8e0f5561a5.json": "bc9fc1ce0607185252c5e8da31fe4cb3fd0bb064db50688500502df0922f055f",
+          "0023-0b84894d7bba8a17.json": "90b0f5e972eac5d8236cf6436457efedcba2c6dc8888114319fb8ff2f0b9e76d",
+          "0024-c35d402494074fa8.json": "ad627becd3fef7c477ec13b06cb06aa1a021cf6559b450518b6596c52668c7aa",
+          "0025-a82bb6d5e6a98115.json": "053fb339a2f6f3710436a95aa1d84b1b7b0c2c0e1d0bd18f7ab58411db22f8e3",
+          "0026-7f38df6ab5d98552.json": "3713b0aa6c5da956d743545ca465988eeafd690a19039e459c3c46fa1c796856",
+          "0027-60e20763d661abc2.json": "6730e692c8b0d815a9ced1ba37ef4c39f67e0105f20370dacefd8c6e014fd727",
+          "0028-74c447fe276242f1.json": "1ad7964377d0db6eb9a728c8cfd57777145f3d53e7e3108d27859f60fd7d15c9",
+          "0029-89e7b9af29b177ca.json": "1cc877b6b6a04abb44a0795bca58082bbd63a50436b2b999b6daa6f5f6d2c310",
+          "0030-3a9280761df54d41.json": "c8ab0abc58b3776109e809f7115f8aa27e90b57a100536a4e7c18bde4d071612",
+          "0031-431c4565a163084c.json": "b7c326a27982325281df232677f185029a6c7e9eea68816693c7222a4d51cd4f",
+          "0032-3937353854e7a536.json": "0e77db2e00c7ed930217fb6e8fe94880767685b610b18ca4a5aad213cfa7c496",
+          "0033-8e12dedafccfa8ea.json": "f52c790a15256ef3cf708fc1cee56cf5fd244c2d8eada35db2feb9360c241a44",
+          "0034-9fbd8c89a4b63f78.json": "b00ae42fb8cc47a0496f3de7a71ad8f3f73b6458c801ffee1c9461fb6b20f217",
+          "0035-80a88525fa9f57eb.json": "030ab2fccd393d2c38f7524246587435f03effa48245ea5a36699b6f2868ba48",
+          "0036-4aa729fda8ee4ede.json": "2a3ef6f53dfa70702e13ffca49b96dfd0bfdcf47177e6e4d604f6bbe7d79c335",
+          "0037-f439ec0e8d0575a8.json": "dc2cefa1f58c59bbb1d5c73b4288cb1dd691a59dab3e48e8df5899d811b4f1b8",
+          "0038-29844e41a7706228.json": "416ee1021f86cf670a8fd0f5b8aa446f5aac05495069ec8b18466fd110ad86dd",
+          "0039-20435dfb85a35bfa.json": "6a7427766c0d0172014085ad09e2ec80df255a94cbc51c29051ea2a15ab263cb",
+          "0040-e00057be529a39c2.json": "f708ccb4fc1d64dcf3941878c90db0d7012a2eb0d42cccdacc583adb9ca67699",
+          "0041-b3f84fa4dd298edc.json": "739307205033c6e4b0400f48197e354539ae9ca482c3c1dda903d0a436469058",
+          "0042-ac892de087ceea65.json": "c13d5ffa46ab9de6dcfdac2943ff75e24968f758be8e3b087ee46763ae62089f",
+          "0043-0884d5af78f88044.json": "e58697cab08289cbd67daf7ba84499c044230d1c53210ae66db9e64c9036690e",
+          "0044-0963f9071ce1c27c.json": "21e617c553f17fdab34b4aa3862a9fc759aa68e87e6a5567540f24d40b0db9e0",
+          "0045-c7f3520c1cab0ab9.json": "d8865d8d40ecdc05a0baf9d081e082b13679aa9e87cae31f28a73ea6b6d18d38",
+          "0046-5cd9c002f5c957be.json": "87a9d5496e94b50ecf0c929d3c5a1d990fa379f58bad062f700ba299659d9a91",
+          "0047-21a338d4cbb2a0e4.json": "001801734cec233191cc598cad2510319290f3c0382e6f626703677cee3f9921",
+          "0048-c8355827bcd84f7e.json": "9a38b7c2b6def51a6308144c2fcfeb470cecfc845b34c9027ce8f027df27a8f6",
+          "0049-635419963a71a246.json": "6b3cc36d9f8b22813669224b8b3c536f3c1360bdbe834439a443791fb041fd5a",
+          "0050-52cf675f20984d23.json": "eaa5659a021c136e209859f43e3a520918fae0213392984de8274180e1ec5f77",
+          "0051-8b2349889b4286fd.json": "41169aba03105ec5782a0df59c6d42641f7515f4ceb42463fd00c43ae5c5b49b",
+          "0052-79f358f6435605bd.json": "374f2926143ba984f5ada61f4e50a1281f1d7390071624ff79beebc9024677cf",
+          "0053-0370c0c2a9b6831c.json": "6d8a9d623a566b81a8896497e7636130ba2b68dd950d0196a6ceb61b69dbcfb7",
+          "0054-4d211beff4cd7236.json": "c98f2b200c0ac5682b360a7e31cdaf5335d7f827b88a69be433afd587ddcc2c4",
+          "0055-ad684ce2388a0554.json": "6595933ed3fc8728c14eb65373edd476909c4085f82c8885a6e3113628a31633",
+          "0056-3a454e5e2023339d.json": "43281a1418e71bc4832213a576d7cda059cee5eba78bb110376b74920669915e",
+          "0062-b2ed92c52b4f873d.json": "880403bbbd24c26f5be2063ab18b7fe8dca1455b6de03d6b46e303fc87626720",
+          "0063-7074851e1140a073.json": "7c4d09a371365d6af77fd8c4b30f4a1996cc642397140b979a778693e4d0a960",
+          "0064-789da1e60ddba286.json": "159c91ebb77b5e1dfb839175ee52ac9461c43366823295fb4bcaaa8c06ffeb94",
+          "0065-39a9a1beb85b4e1e.json": "d34a0af5312c8607808d89f2eff29895001e36bc90aaf94c50e2c19963c54a17",
+          "0066-3785e4f0dfe2a944.json": "022da0fadb01305d7d0f416be3a79cdf4117bb24a7ff7c7934afa920ba9fb36f",
+          "0067-32cd68e729c901c0.json": "e783b3da76e8640efc8a131a54fce06b287421f853141627e4758fcb2ac672bc",
+          "0068-9609d65eddfd0f1f.json": "cf02734f34663231824753c5a9cf1816690239341d863469d678da76c19caef9",
+          "0069-ae846441d5380569.json": "19381e8c52d40fc48eb2227a91a811d88bac6a4320cf80e8aaedf7e31d0a62ec",
+          "0070-169c9e066603e536.json": "f60d9a9e579ff339344dd08af378da70d8e378748a3caf14694bdf4e7138235d",
+          "0071-552bb2a9a9c86a42.json": "a3d22809d9a031c11c6f4ae8924c1291d6d652be5631b12c57a2ae3b94d4ce3b",
+          "0072-947023aa6abba176.json": "1b1b9e47e74c666ed8afd16e41d55059372080e8cd3a7c4e23394be17ecc5fc9",
+          "0073-fc9abb3e50d161fc.json": "ccfbd2e00414820cd812bedd7077be73f36876d15e305cd6bde1e93ab832ad98",
+          "0074-fb19de2781314010.json": "9a7efeb976741b1d79dee1131fcb0022680b6c2093b4963a4b8b5e27eae3d00c",
+          "0075-0ab90fab785b6648.json": "72d98a617c79c1efe5cc3d9d1f73a8d0945a7500a452726a07238058701aefaa",
+          "0076-69ed9fe4b39ccd57.json": "b207e93cfd9dd05d8ff549d3060bef9f01710be69687e493ff9a0bd0f9015af1",
+          "0077-59e5254978388adc.json": "3d431a870715e30569306f3f7bf5cbd0538b1d2c8bfc74f08092c38cf44f1c9c",
+          "0078-36c7561cd333ffda.json": "dd1699b02a1feff70168bc5a842bb40651bfcb9536fa4c07b3fa6f47efc0f1a7",
+          "0079-fd0f2d4983bff8b8.json": "e492f9d706e3b06247825aac2569166214cedf71a50b99ae71f812d6fbd3a096",
+          "0080-b422e8660fecd326.json": "27af2d7f5b3110c1cc2f65d2aba767a8a0bbf54efdbe33d179d3866629d5cdf0",
+          "0081-cbf2142040a943fc.json": "bc1c2b57219b7d2fcd439e9ada7b1ad4c8b8a75ca79333f3f5f4484599425228",
+          "0082-42a25335312ce484.json": "7c68910e8db80c1ae7d620eb51aaea5abc3eb821ed9876874b0deeb41bb11c2f",
+          "0083-24a355c40d40d1cc.json": "b9031e005af327cff2a08e7c4d717e05654dedb3063b0811e251e1aa148cfc3e",
+          "0084-d77abca3df5df568.json": "f0cbf72850a9582a797c68e8067d96bb0f49eb890be491e1ed3ce504e3f84675",
+          "0085-24550ff4f8470b3f.json": "129447036fdb5bbd2c26240d47932393a79d0ca834895f139f1140297574bdbf",
+          "0086-c54cf6c5fa510433.json": "adf0acf39671e37fbfa92b3c37c462b7bb740ad552fb0ae07fb7546cc92cb92b",
+          "0087-365b60e51f1d66c1.json": "33edce40502e212fa260f2f2c9c2023a69c49ae36509aa7d0e60ae97ead90564",
+          "0088-f4fa3066106e3569.json": "53ed41c7d060b5cf20c3a1a9cbe0e3e021cc4ca43aa0d14cd9689184d79f7480",
+          "0089-998e709519819b0e.json": "72e163b03f9142c50086225d4c3c6fe343125ce52ad9e7fa5e9a0fb6ef4d6a24",
+          "0090-7229dca47a65c0b6.json": "774e7761efb6ed25304e06f389a42ea9100ba585f763a1fe65fc9598ce96bc8a",
+          "0091-989302664b02549f.json": "08624d6783bc3871a887aae2b56bdf741ef1d2b1b7c8624e330c971db91e4c3f",
+          "0092-bb00144bef785f7e.json": "29bc4e4eb92b0913c3970b092994c3b6fad6362a21d8f60c11c9116b84c5aa82",
+          "0093-e05e0d1a5d3191b6.json": "065320dba14908b3cc5ea570dd525a333f31329f66c07bcfd453d3af103590b8",
+          "0094-e80ad643d6d5a69e.json": "41a45245c6a9f8b96cb996312054a678cb00687c63ca9cfc36bce4344641e2d8",
+          "0095-3e1211438a6bc8a7.json": "7afce01546e09f802e4b1b252822ddd128db8e2ac1ea355f11ae6e2e696f6836",
+          "0096-0302198b429d04b1.json": "15c0eac985e7d8534b097973790978dd32fe6dcd96a39d00be681c1c9fd20d0c",
+          "0097-e681da7cc483f7c6.json": "d97da324d8c23fca188b01c74f645871dda9c4529415b3f9c166692dfdf06796",
+          "0098-328b49da733779b9.json": "7ec24156ed6dda1f86ebe0fe7b526713b37a8997fed7dff6d07a758564f17752",
+          "0099-2b0d764d0df0368d.json": "de0e99b07091a45613350d2ffe136c23d024334e8d52968aed8eca1e13242b7b",
+          "0100-4fac172c0fe34a45.json": "3b732247e4a6aba078f5b863d9f4db6c1b4f18d4e169588f9e86edf156c810ed",
+          "0101-368e0af065c569c2.json": "56da2dffae4ef1b6c67182e87037a5653809e42f69cd4fbe372ea4d2ad95c83c",
+          "0102-24126c1f883407fe.json": "3338915bb291736411623d21c7363217c2b1a96cc6315110b1531bb96ddd9e68",
+          "0103-d3247f81ef624097.json": "54b89c8fe969f04d4aeb327dd79c5e342a0efb3dcc28d387d9fb7453b2205ca7",
+          "0104-d0d6ee0fc8978225.json": "377c93f9dcc8b291a2912c88bc2080a667195377800ad94cd6253b7358e71332",
+          "0105-85f334757ad46943.json": "4486240025480e8b12717681f43d9d6dc87fb1ebe7c521fbf503f4b6cc2c18fa",
+          "0106-d482cf34be3bfaa1.json": "7ac9b3d1175146105caa9c3a6764e7992d7f48845ac1cfab8694e190783ca13e",
+          "0107-c1fb6bff464d71a1.json": "5944b41f13b33c234b0012e6429fe058841b7de68e1f8802c11c033702122ec8",
+          "0108-c30eaa58c316510d.json": "e1c4f44de082b854f0e5dbab90f1911e39befbab611da0057f4e7691af0caedb",
+          "0109-bb153e3c6b482f1c.json": "5100667c7a73a7d13477893f0e16e82a6cfa4a2e57b40a442c68c33acb0aac65",
+          "0110-9df2d441b726b91d.json": "90aebf246e90397b3b415971df40eede0d628acf7c02320bb45dc3436583b97d",
+          "0111-bc687b79fea27fc2.json": "d3b7802b986e0b140133bd30d57bd9c386ca65a920124c13dc9a7a266ec12045",
+          "0112-565c59a1c7d03861.json": "4aba3bc837e034dae566d6fcba191bfeb165bf8d38144f96610fab19608e0c89",
+          "0113-315cb506aa3f999c.json": "7c3d0df340eee6dba0c7905d19dfc80bb73e328e8c8c2422185e3c387b7b3631",
+          "0114-fcd232fd04fdebbc.json": "231b5ee2c164e9e273179de0c28235c7c997dcaef522f069834322ca8b2833b5",
+          "0115-85e56d8220823a33.json": "4e929267599f1b4ee73759327f11618d5f76ca96c3c6d4f88dac369c9ddf6fee",
+          "0116-5a85ef18deb3cbe2.json": "0da7d4e3d344ffe7980be4ed6a02e16ec7b37ed1adc1ce43f1767374650bcf47",
+          "0117-85d32493f0cc7325.json": "be8d54d0da05642e298acb54c037e0947e4b6487101e40c23a8620c3041d07be",
+          "0118-74f0d0d7e1ce8a8a.json": "c05477e7b1ebaf1b447fc85a2f8023ab6c953e2daf8347772b4abe3c43fa2358",
+          "0119-d28c0964945d58eb.json": "33e45532c2092c412f53b2a5604f496715c9ca74ef2411b7b57402c5c3681230",
+          "0120-3342f57307c3db52.json": "df0c4f3366a1e13faa9126f822d414876e5e5a7d618a061958d8a9421b3d6a0b",
+          "0121-a5eaf98ed60296d3.json": "a1ed68d57ec30e2c8993fb7c2086c527d041cb763a154abe8c2df6f54721e5a4",
+          "0122-92e2b3c61e495a04.json": "3ebf3417f1fd5fb558356b8479c76492f8f663bcef76c8ca9c1ea73fa200c1e7",
+          "0123-c21c615920953dbb.json": "ec623b94d4449d77b45550f13d496ca1446ac11cde75d61601a286a1439a936c",
+          "0124-c45055a9a840b714.json": "78271d58e920368d7ca2f1edb0b1ff3851441d1579f95cf82ce786155f14abde",
+          "0125-1469ed3d5e0a6270.json": "f320d830a06cb412ecb8f2679b314dbf8e37928460cbf839b8ed9572f9647ab8",
+          "0126-313d43cf6da27f86.json": "e7d699ef9d8b5cd70d14fb8df1ae604451eb7de4f50e8bb384c3e73733bf1fc9",
+          "0127-357bd4797ff4b9d5.json": "7e1e7a617d2d14ffd98bf7d2ac26a911970434e23f5318670f898bcf4d6fe2ed",
+          "0128-095abf5ee2e3d5a4.json": "27ab34332a1ebf8c72fd472275f948d95e1a30ea02c7c3e9e8e5b3e0e0fa0c9d",
+          "0129-76cca87fd15c468f.json": "8e32172fca2de10c2e81312e22873add60eef75b1a3158f2eff8abfa50aaecec",
+          "0130-cdb44c0f550e23be.json": "e34eb3c63855309c60b591774017a656d5e5ce3290d44babba16f7f8bd8f1019",
+          "0131-b4b49f1597f2dab2.json": "23ad3c8784d86a715382a1216e0fc8b3207bba58d10e4ae683d3c3b16f99fd20",
+          "0132-883060ee4b42db43.json": "73f7ff16b0ba0463289e053efffceeb13c747210f2341c1a40bffed1d8ad99b5",
+          "0133-46f71db46e894ac8.json": "d8097ea1225a39b6d30d0bc887ad5e068987921d43c3a1a5b721c0fe87ff0e28",
+          "0134-b1843a7d63a49aa5.json": "129f9e9efd9d7284968d72124146bbca4b48de84301fc59582b63791f113375d",
+          "0135-6eacfa85288e42de.json": "a91715e12f432eb9fb25b6f967a62802c4e20f2c458ad37d46324c0a55e71ef7",
+          "0136-587615b64159eda8.json": "f7c4afb82545f84d98a20a89ed319b650e5a0d712c884ccd482cae6711fecf95",
+          "0137-d77a50447b91cf52.json": "9d0477ffe4df8aa061e5f1045b09576fce8bdd4de9e59b48e2b8100272f82522",
+          "0138-3e2e6d61a668feab.json": "c5fb94c49431d408894e1ebedbaccd86a9e711f5c98c3560badb32e588a5cfbb",
+          "0139-47de7c3308175feb.json": "149c50c2fcf6fb34af49ec31e8ee759efeb9ad30eeb146f7215324b702074b14",
+          "0140-f09c90f959cc623c.json": "58f83c0b6bbcdc159b8945399cfd0600eb0eafe5fb6ececefb792fa0d24fdad6",
+          "0141-cf0c655990bcd1e8.json": "d8de0c2fbd5ee6382b90905a64ad6d0c6661a3f1dc2036293eced7b26c4b9f5b",
+          "0142-65a1c64d4e82e4fa.json": "c3d7b6cc4f9412f8cf6400ebedf4e12ebe37c5d1ed13b0c35c28fb9170df0ce2",
+          "0143-7d5510c683acd34c.json": "087c027c29add2c6f83afd4cbd90d8285df18c633506e9d5f529ce6cf3d0293e",
+          "0144-8bdedf0066e4e965.json": "c085564880e1e0c3f5927ad920dd080686fc45d036def17f39680e7defddecf4",
+          "0145-bb00dcc080cafd04.json": "264aa1f8e9f6c167237c139c51b52b39933f4fb79de7570886315f79542ea593",
+          "0146-0a6538b8d0614fd7.json": "e85cbf737cc31fdd5681aa64bc875a9430dcab7a07c82b6d94f8136e91807637",
+          "0147-f269b38527b70735.json": "9e94df7721de8d34459c1aa3a5f12bc0b5495bd307099fc3c4c7afa9c5fa8f16",
+          "0148-771e831a127f9a02.json": "8bb0118cc3c182b6ea9b7836ace705ab14037d480eea53881980f6325c507ede",
+          "0149-23ec163ab1b1d4bb.json": "9ffc91f52cb05521500b48b3081daf1b1b52181b08e9116562f1cfcc9d59d71f",
+          "0150-88befcc898b8a459.json": "812a8239af88e6ac410cd8ec001207dd1de8dcb77e2bfa2939b54339a33899c6",
+          "0151-e8c1f567fe04279f.json": "0a40b45f526573cfa49bdd5f1aab7a05cdb9369ebf5825b52fecb85341cbf888"
+        },
+        "historical_limitation": "Model pretraining may contain these dates. Anonymization cannot establish unseen historical performance."
+      },
+      "benchmarks": {
+        "cash": {
+          "net_return": "0",
+          "max_drawdown": "0"
+        },
+        "buy_hold_full": {
+          "timestamp": 1735689600,
+          "equity_usd": "22458.5253545052685988",
+          "net_return": "1.24585253545052685988",
+          "max_drawdown": "0.6743737114556887001034616036",
+          "turnover_both_sides": "0.99403578046552002",
+          "fees_usd": "59.6421468279312012",
+          "slippage_usd": "4.96769505480020",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        },
+        "buy_hold_initial_cap": {
+          "timestamp": 1735689600,
+          "equity_usd": "19966.8199728832122378",
+          "net_return": "0.99668199728832122378",
+          "max_drawdown": "0.5543744880575947786603305579",
+          "turnover_both_sides": "0.79522859958073437",
+          "fees_usd": "47.7137159748440622",
+          "slippage_usd": "3.97415591994370",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        }
+      },
+      "groups": [
+        {
+          "rule": "proportional",
+          "condition": "fixed_agents",
+          "net_return": -0.7857974412368597,
+          "equity_usd": 2142.025587631403,
+          "fees_usd": 6918.864675892744,
+          "slippage_usd": 576.5719656899527,
+          "max_drawdown": 0.7964466364519055,
+          "turnover_both_sides": 115.31441126487907,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7495.436641582697,
+          "gross_price_pnl_usd": -362.5377707859,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7857974412368597,
+            "29": -0.7857974412368597,
+            "43": -0.7857974412368597
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "fixed_mixture",
+          "net_return": -0.774552033833313,
+          "equity_usd": 2254.479661666871,
+          "fees_usd": 5968.077749758741,
+          "slippage_usd": 497.33949245412106,
+          "max_drawdown": 0.7848258813721849,
+          "turnover_both_sides": 99.46796249597902,
+          "switch_cost_usd": 1132.100382712307,
+          "same_policy_cost_usd": 5333.316859500555,
+          "gross_price_pnl_usd": -1280.1030961202666,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.771456488862837,
+            "29": -0.7742938323272843,
+            "43": -0.7779057803098174
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_only",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_mutation",
+          "net_return": -0.01893231206492941,
+          "equity_usd": 9810.676879350705,
+          "fees_usd": 3132.8688696068816,
+          "slippage_usd": 261.07320695531246,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 52.214481160114694,
+          "switch_cost_usd": 467.98446390260847,
+          "same_policy_cost_usd": 2925.9576126595857,
+          "gross_price_pnl_usd": 3204.6189559129,
+          "policy_switches": 24.333333333333332,
+          "seed_net_returns": {
+            "17": 0.002691487031752318,
+            "29": 0.0265293382910682,
+            "43": -0.08601776151760875
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_agents",
+          "net_return": -0.7857974412368597,
+          "equity_usd": 2142.025587631403,
+          "fees_usd": 6918.864675892744,
+          "slippage_usd": 576.5719656899527,
+          "max_drawdown": 0.7964466364519055,
+          "turnover_both_sides": 115.31441126487907,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7495.436641582697,
+          "gross_price_pnl_usd": -362.5377707859,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7857974412368597,
+            "29": -0.7857974412368597,
+            "43": -0.7857974412368597
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_mixture",
+          "net_return": -0.774552033833313,
+          "equity_usd": 2254.479661666871,
+          "fees_usd": 5968.077749758741,
+          "slippage_usd": 497.33949245412106,
+          "max_drawdown": 0.7848258813721849,
+          "turnover_both_sides": 99.46796249597902,
+          "switch_cost_usd": 1132.100382712307,
+          "same_policy_cost_usd": 5333.316859500555,
+          "gross_price_pnl_usd": -1280.1030961202666,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.771456488862837,
+            "29": -0.7742938323272843,
+            "43": -0.7779057803098174
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_only",
+          "net_return": 0.012476279187851888,
+          "equity_usd": 10124.762791878518,
+          "fees_usd": 2879.673978345518,
+          "slippage_usd": 239.9736426313964,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 47.99456630575863,
+          "switch_cost_usd": 343.2865339732764,
+          "same_policy_cost_usd": 2776.361087003638,
+          "gross_price_pnl_usd": 3244.410412855433,
+          "policy_switches": 15,
+          "seed_net_returns": {
+            "17": 0.05713505427610112,
+            "29": 0.048060661657827006,
+            "43": -0.06776687837037246
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_mutation",
+          "net_return": -0.01960644001381013,
+          "equity_usd": 9803.9355998619,
+          "fees_usd": 3136.908793528341,
+          "slippage_usd": 261.4098666909268,
+          "max_drawdown": 0.4149193175997931,
+          "turnover_both_sides": 52.281813225472355,
+          "switch_cost_usd": 468.860962472333,
+          "same_policy_cost_usd": 2929.457697746935,
+          "gross_price_pnl_usd": 3202.2542600811666,
+          "policy_switches": 24.333333333333332,
+          "seed_net_returns": {
+            "17": 0.0019938630733527182,
+            "29": 0.0265293382910682,
+            "43": -0.0873425214058513
+          }
+        }
+      ],
+      "control_event_sha256": {
+        "proportional/17/fixed_agents": "04b6e27e1156c41a23c808b524ee620bc4dafa1089cefc54754b855527db90ec",
+        "proportional/17/fixed_mixture": "703cc71327c009fd16b1a6a49f6225f89b053a385d011a44c2308e22f94f7ff2",
+        "proportional/17/selection_only": "1ba2dc93bbdd000dc1c46e411b9f285bba2ce3bfc0a07a47bfc50c13eaf984b6",
+        "proportional/29/fixed_agents": "ec4e5b5d7c56b5acfd1855a32616c18e81f2a7678a30711fa666049dfe8e996c",
+        "proportional/29/fixed_mixture": "9e59e4d82a0cb912b0dd70e12238f4d0d1c5b6512a45b1142139749a47c632bd",
+        "proportional/29/selection_only": "f1e5099cece49226769613d58f46db01d300359e9b10bad6af561017c870259a",
+        "proportional/43/fixed_agents": "bbbb83ca1ad76a59ff7365729f145e5fc8569b4d206e319180bc4e1665f0614d",
+        "proportional/43/fixed_mixture": "08809e3c11cce26996a01be3cf66b87997f2550374167323eb7d5eda08779e9b",
+        "proportional/43/selection_only": "7cd61b02050cc0b06afdd1b373a7022e329d73374ceaeeecb9e05a73bafedb97",
+        "uniform/17/fixed_agents": "230cd9b4e5ae1834b622b06ff651df8eb52ab98b424962bc9868ced9f0d00140",
+        "uniform/17/fixed_mixture": "4224792aab0760f23c2908142216533db6a1a6fa6fdc42d57f0de6875da44e1d",
+        "uniform/17/selection_only": "43ff7d27d569bbf23c70b698e0d44d12df6e14dfccf1c6309611dfc75c413fa3",
+        "uniform/29/fixed_agents": "4e5e49c5ded5892444fcd7ade19315c8ddec487fa7bdaa34ee15ece32a50cb8b",
+        "uniform/29/fixed_mixture": "f60241affd35b56de6eeb581efd0205b60fda9cc27b0fcae925d7130fef6e4e3",
+        "uniform/29/selection_only": "9c99cf1c9dc9e2da1f1b55504bdf283b259e421a9be1cea68b1c60a384a7a136",
+        "uniform/43/fixed_agents": "a90844ce176ded3061fff9cb7a80c305c5e02df851eec336ca2da286997ed34b",
+        "uniform/43/fixed_mixture": "681cc62be1233d0a3494992551a4791253e64367ad79a4ffab42a9822cf938b5",
+        "uniform/43/selection_only": "a688056598aa5ca6b3558d89c469c9cb1b7845e889e95b83d9503070c215f0c1"
+      },
+      "control_equity_sha256": {
+        "proportional/17/fixed_agents": "87468c22becbbcbc5b216060b581e46d86f4537e43381f29952c319ba9b26528",
+        "proportional/17/fixed_mixture": "e377ff5817982e38f44b4454418a12011770824aff9fec7a936f98a315afd4f9",
+        "proportional/17/selection_only": "7af2024d34df1d009fc9fc8f1cf5c17e9a0282d1fa6ba50681b89e36646a738d",
+        "proportional/29/fixed_agents": "476bacfd1fee4fd74e43ab5c78c2df35dcf1641829619694661c9b8e2a4afaac",
+        "proportional/29/fixed_mixture": "13b603d51a50b74ceaaef750753acd6919fe1c6dd5e9a860839520b627588161",
+        "proportional/29/selection_only": "69889a2965c059a27ab353827579179d575ca83f40e0b83f755a405d9b5e4ac1",
+        "proportional/43/fixed_agents": "5cfb5db55a2fbaab8f4edcbb011431af99dd2aaa44670fb353be1897f0f20d56",
+        "proportional/43/fixed_mixture": "441f40b3a2e4a194ecd7b94e5a7de14b9cab201cfbb308a1a4adf7c738306227",
+        "proportional/43/selection_only": "bff2092ec8e18d6077e698883750f0cac066072b6f507377f2dd8113a0042bcf",
+        "uniform/17/fixed_agents": "ecb6bf348d2fe84a1f6ac7735aee27dd035db823b71ea9f4e0851a61f9852792",
+        "uniform/17/fixed_mixture": "34d27e48d4b53b4ea239ab341446329c894485cb0671e07e7a0e8b305262a773",
+        "uniform/17/selection_only": "1ad3efc24e3a8b59cb4f5d40718ae1ed99119456f27af4e57d280ad1d2e3bce8",
+        "uniform/29/fixed_agents": "5d05d6d72ae428d0a56dfd637e16243fd2acbc9fb76df40834180e72f7cf38b2",
+        "uniform/29/fixed_mixture": "0b17881f6675ad71970e16ec0df2dee2c4f585c747e603625d8413b25993d9ec",
+        "uniform/29/selection_only": "1b7f8481639e1e4868fa9d1e045f3b8b76f214ceb44931a68e25b20644d27ce7",
+        "uniform/43/fixed_agents": "d4a485095ed740a69e5a47e99a05adf17fda68a1761e0bd0244eaf236c9b0b6a",
+        "uniform/43/fixed_mixture": "00e8fffe2e0f9b55cc89d8a60c5dbcb4d0a96750c86b1767b65eac2a0d69f0fe",
+        "uniform/43/selection_only": "b15b9e61908c17f051e0c1a53336a7c5fa46571d0d30e37c5fd038362f565dd1"
+      }
+    },
+    "earlier_ai": {
+      "run": "results/codex-sol-training-2022-2024-v2",
+      "manifest_sha256": "cf74f98301dac5f2360698a11a89acdec3f0fc5672c8bd5623fa65c0ad6319e9",
+      "config": {
+        "seeds": [
+          17,
+          29,
+          43
+        ],
+        "allocation_rules": [
+          "proportional",
+          "uniform"
+        ],
+        "round_hours": 168,
+        "evaluation_block_hours": 168,
+        "selection_time": 10.0,
+        "max_population": 6,
+        "mutation_share": 0.05,
+        "minimum_admission_gain": 0.0005,
+        "maximum_candidate_drawdown": 0.15,
+        "mutation_mode": "codex",
+        "codex_model": "gpt-6.2-sol",
+        "codex_reasoning": "medium",
+        "codex_max_calls": 160,
+        "codex_timeout_seconds": 180,
+        "codex_feedback": "cost_aware",
+        "cost_aware_admission": true
+      },
+      "account": {
+        "initial_cash_usd": "10000.0",
+        "shared_exposure_cap_usd": "8000.0",
+        "per_agent_exposure_cap_usd": "6000.0",
+        "cash_reserve_usd": "2000.0",
+        "fee_bps": "60.0",
+        "slippage_bps": "5.0",
+        "btc_step": "0.00000001",
+        "execution_delay_hours": 1,
+        "agent_a": "trend_following",
+        "agent_b": "mean_reversion",
+        "allocation_rule": "proportional"
+      },
+      "source_sha256": {
+        "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+        "__main__": "41379154b88c65a18a1f1c32e911b9ca79dc03582d9a71edb2fa069596b2a45b",
+        "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+        "codex_proposer": "68b93448abe01c4b91f142018de1b6b5884bbef05c2fc23d3374785f492971ba",
+        "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+        "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+        "evolution": "145163a6a8b481e8d81a4eb55f31bfd1d79d18f4d464954320c12474543d7a72",
+        "experiment": "c27c363ec07089d3b4e52a61c7839d113d58d3effc38136a1f23580e6bd90fe6",
+        "forward_experiment": "ed6a0f84e55818cf27da99b0675e6885a9796584774d2467b11089bee42844e5",
+        "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+        "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+        "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+        "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+        "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+        "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+        "strategies": "88eaf55904d6560818a3b0558f13eadbc80a5bb47e6eea0e600a2bd1d7e17329",
+        "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+      },
+      "package_versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1"
+      },
+      "config_sha256": {
+        "experiment.toml": "0f74af5e27f4a8912950729d828d912644d9d52bac77e5bdd04b6ea5ddc73519",
+        "account.toml": "7f725084819a7c3f7753c02d8e5f3af780515d2a0a7966f599ba3909be431b29",
+        "policies.toml": "23e17a765e0085b294cf2ee7c360bca36c4f2e57bf7df032441fbfb616a6122d"
+      },
+      "train_csv_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+      "first_scored_decision": 1644022800,
+      "final_timestamp": 1735689600,
+      "scored_observations": 25460,
+      "rounds": 152,
+      "evaluations": 816,
+      "admissions": 6,
+      "unique_admitted": [
+        "generated_rule-b92da2c3992b9f8c"
+      ],
+      "unique_traded": [
+        "generated_rule-b92da2c3992b9f8c"
+      ],
+      "generated_rule_fills": 408,
+      "generated_activity": {
+        "generated_rule-b92da2c3992b9f8c": {
+          "seat_decisions": 6384,
+          "positive_request_decisions": 1268,
+          "active_seat_observations": 6384
+        }
+      },
+      "replacements": 0,
+      "failed_checks": {
+        "screening_beats_parent": 513,
+        "screening_covers_transition": 630,
+        "screening_consistent": 720,
+        "admission_beats_parent": 507,
+        "admission_beats_population": 519,
+        "admission_nonnegative_after_costs": 468,
+        "admission_parent_covers_transition": 585,
+        "admission_population_covers_transition": 585,
+        "admission_covers_cash_and_transition": 648,
+        "drawdown_within_limit": 54
+      },
+      "generation": {
+        "successful_proposals": 136,
+        "unique_proposals": 136,
+        "recorded_calls_attempted": 147,
+        "live_calls_this_run": 147,
+        "receipt_sha256": {
+          "0000-a2b5f41c4184876b.json": "17168ec6c1f14847b3bebd9e8fb9e15b3a67b3628b93765c5dab31fc63d99b27",
+          "0001-2deb6f471448436d.json": "9f6f1f0500a57cfd21aaa8f0baef86bcd6756e9ef1a7cf4c0598f8482e87e85d",
+          "0002-34d181de8e3f458a.json": "f36e415df6f7fdefc8ec48c7e6b10b8d210987143432706b4c7b12b0e4d56bc9",
+          "0003-739575ed5cd03a77.json": "1a1d893ef253cc668a647eeb880653d501160fa17e2a0a06375df57fe2c1d971",
+          "0004-867763a8cd67b910.json": "a0ccbfa9281980a822282c32a7d89997e87d2f89d6ead7fac7720049e3cbd0c6",
+          "0005-3514fed27774eb3d.json": "1a64808bfe6f76b08e2ca676146438e9c51bd29194105edd04700ada23086a4d",
+          "0006-4ccc6b0e9461d96c.json": "8baf72a444d39e75987a479a0961d14f1eb14feedb07bf7729dc26b5a6d6cf24",
+          "0007-f4ca4726049e649a.json": "b0355c8a2a0ba492adb2dcf47b2da26370f52d15af819bf2bddb0682427a58e5",
+          "0008-40d3ea2777768cea.json": "8c0152348de1e737f1d556c808bbed3a84cfda1ab2276a6e3dbf77e315846da8",
+          "0009-a7accdc1290cf382.json": "b9ae165842dacaa0baaa9b5711e2cfd14d53974c21c77e0434a6776fcd3da2dd",
+          "0010-164af468758ae087.json": "94989676146ea27945368cb2f968506e8de75b54e20f18adfb35f8d87e5b8337",
+          "0011-4f692f81a5a11224.json": "656e905efe970bea7b9cf71a16eac2686aa7b601e011e6399f68d11317e91f03",
+          "0012-3b1964438de48c94.json": "694d67651a85cd3ac5b3d93b870f304f3f4a64cc1ccb9178fe7f31df04711071",
+          "0013-4b204da99785bdd2.json": "e4eafc8b34291541156a169740845d54abb876c79706cf6624186699588faf7a",
+          "0014-e816c8af6752a9f3.json": "3437a1abb5d0512a73e73687c25690018d65a094c567ac11ccdfa37bbd4a5b27",
+          "0015-22ba7b65aa02d099.json": "dd77a4a4fb79950bb6538ed88c295c5efbb0df3737ee4fb393759c989639c45e",
+          "0016-f3f2797caa231ef5.json": "5820876e65325e1efa5f3cac922a19a3591361582bc77e4d3f45e7eec3f0148f",
+          "0017-cd48d58caac09eba.json": "6d2cc2b5886873f88dd038eb9c5db1b7acb8438d76d669806e3d5d3f9cbb798f",
+          "0018-91eb7f3c9b83bb0e.json": "1ec4beac2711d0072ec0e5c06b40e93438e7fa53bd0ddcafd2d7c6306e853e81",
+          "0019-04d42359d50ad9bf.json": "7c82b51a1ce3eba6de04f2681ccc92713f0b3d808a60b007f9cd79807b2ae20f",
+          "0020-2ca46f883136e4a4.json": "05005cbbf3760048de3298eba81d58159e778363ce5fd7584931e6df922a773b",
+          "0021-53dd5eb1c9f29ecb.json": "ed76b5f2a5de32fa79b8f3ffa8c80822ee15367b7bdba9ab144c35bda2101b30",
+          "0022-7ad65ab8ed60f9b0.json": "5b1c0b0eabb52e49a91309e6378122587a0b429f1735367beea56d23939c8a8e",
+          "0023-c4767203dd440147.json": "40aff3e0e88092c54c98690f5d46945da30391f9d8a7710766d67c2b06c93d7f",
+          "0024-4bead84f5138a7c0.json": "99ded720264ff42af7b37b790e718c9eef1e208f5a497bdb5801f60d2a680f54",
+          "0025-b4fd81553eda3bc3.json": "9b97be5919b83defbebad65752e5214ebb07ffb1fdacd1ec8b80e20625122b96",
+          "0026-45f06c80c3ae5a97.json": "b880d8782d3b7a8d6366ac9bbff0ddd283a8d14d1930a1ed534b0e2b7171cb7b",
+          "0027-7737604e7c8f5152.json": "efb0b14b61a71b7ef5aeee1c711bb259427c048c2fb2cf147b593633d272dabe",
+          "0028-55f06db38d7eed24.json": "aadff7ea6f3ee7b7086bec168d769f7f9d7a2050532b413d1df15504075a95d0",
+          "0029-3e564eb7d8e24331.json": "0facd9698e2ca396287eb2e6f231883e039a365b44bbdf9ac86a2df6ae5710b9",
+          "0030-65e336b042e8aedb.json": "be18b1458d9ea972472915ce4d094e0d942de24ba60673987a5da2a06b8a23c1",
+          "0031-3c40ef23a59f1110.json": "0559a76fb6af182af45dcd4c0592d485439c1161b55943101d98203039643199",
+          "0032-8199c38f5fbc57fc.json": "0cf621389bc51f999c1f3517b5d1fcbca6ac634293a985222fba619cf5f194d0",
+          "0033-11903e6d19366699.json": "87ce43b4aeaf1baab52790df8de36c8cdfed426db944814568211aeba72d905c",
+          "0034-504e51e7f8004ccc.json": "d40f9347815faa898d229cadde2c63bf11d106352d0faeb42d3792b386b64b77",
+          "0035-1084a7c49607f2fa.json": "f26fc49c2b75b416cc885afda98868458397df94b4254875e7455c94e372ab53",
+          "0036-f1a5145fe70eefc2.json": "6db87baeb9606b846daf941da090a4adfcb0c71c56080896ffcf481c715751f1",
+          "0037-3da2ce65c75e8613.json": "f2612cb5e8ab33716de48a98f616933a999c16da252269b4ae936e858f13f94d",
+          "0038-3f497e04c0be802b.json": "13b53c7ea370e89d89f3dbf728319e7517c049321cb866a08262fa77bef3c35b",
+          "0039-b852d396590fedaa.json": "39097bc3ec63ec7b2f46dbc6e46b6c7e759ed4264a1cc12769465e779fcd8d99",
+          "0040-3bbb50672704e3bc.json": "83b43cfbb0c2b157f325ac729f083ba796057f7cd4b7d77506d5787a8902e655",
+          "0041-7f824223e2a36356.json": "c6b0687c2352e150550b38f6db671aca38610e30a9e6c2bb85d4978299697950",
+          "0042-701aa054aa163eeb.json": "c5d2987988c0181f6c179ad6dd2059cf0b43cded4f609f62f7af8b5f6c8c0b09",
+          "0043-c6bd26dacd6ee956.json": "f080bb07f515e0468ea1b92446fdc5bd0bcea6deff43d4552b11c3c183f5753f",
+          "0044-7da8ac46af184728.json": "265a20e7994026cb2412a48520a1f1fb1985a9007a0505fa95efd39dfc547cf3",
+          "0045-768e4ade895c0ab2.json": "ef9f825b4943da9edc441e1063b3942d3a7249a00fe39da74c5a283cc8296283",
+          "0046-241c78478fe1f7cd.json": "add0aade513536ba635d79a7e0ef40e1d0317352c8e779c6553a356ef5df4adb",
+          "0047-e0ca9b76d5d9aec4.json": "c2322c7be713b709f57ee827ab9c0c519a83ccad79480fb36c6eed55d609b740",
+          "0048-e7b49d862db94bf8.json": "e00c9d37463d062fe8be94069fda5f06e21ea908df3d0c137e78d6f2f307be21",
+          "0049-d0dd87aeadb9ea20.json": "472187ada7390b982a19200a3abcbb8f271d7ca767c97cbf808fad510fe2e0ad",
+          "0050-06c6ee0ad1be31b0.json": "d5877ca9ebd04cd697d08dc6ef2fb531a7a322f4e034644ff044856df6b6b9b5",
+          "0051-dd9444a4b8446a77.json": "d7e9fa430d947edb6d0247d751dc3c4eb652a9f90dce50aec239c76e8b7aceed",
+          "0052-bf90bec129a11b8f.json": "251fa2a7b48ab12db60921b0132a4537f244c9d9c324b809aa4efed2960d1248",
+          "0053-34a5bf16809a9b8c.json": "761ae1f6a24dc9a69ef0071cc88a56a248ca9c4381c116840a49e6cde438a03a",
+          "0054-e517649f6358b1f5.json": "117f16ce86cb111878bcc241802afad49996badb05fff085b0a1ee6b6146fcc7",
+          "0055-40a3b7da7fd2e34e.json": "d3e8227e4a8a865fa90f405eb41ea2cbc1bb6be9047ece34d83023c9d0524565",
+          "0056-6a7adb2aed76eec4.json": "8416dac2ef86f4ad5404cc029f9180364bc8a15d36d5f2eb4d4865f9c24cb377",
+          "0062-cbdee66c233a41d5.json": "6c248e3ecea7b8c2828a6cf4f2d0623a2a98a4eda1550bb6c5f4bf021da3cc1a",
+          "0063-bf71a193d2bf470e.json": "1bb4a503f1bbbda5f92ae3a748cae8542555a26018c85980ef19773b08ca1b03",
+          "0064-3f52d36ab5964ae4.json": "fd0a5727fe5aa85ada934a500ecfcdf40c434b2dbab6b44ceb3d01259539e266",
+          "0065-f0675f7571229e2a.json": "a7f4f198d9a529b99b003be200ff6d74ded5cb5751b631e59b05ac51bddc37ea",
+          "0066-c905f40449526c69.json": "bce55f6b133059ce1cb8f8d5f82ae7422aeb36f428821c936b4111ac08ed10ae",
+          "0067-2f765757ee49e3b7.json": "c968183097c973ae0708b7580245b5bf786bea7c48d69e2e4b6383b6ae39fff9",
+          "0068-811756351e2fb58c.json": "f7b724eddbc9ba2c797ca19b061da89e6a552e70db7032aaf9ab94b466763f03",
+          "0069-f85786d2111fe9f1.json": "7ef59d4270e2061b2abf3fd04da236e4b5fe5489f5b7d5480d97fb1882a4cce9",
+          "0070-a43a9d3a97ba5112.json": "07f29cb9e2ca1df20bdc24efc78f780ab5931b94102b2ff4310525c5b7303332",
+          "0071-528fe736075d7512.json": "0034ab79bb47cd5c7880f044eb3a1807b06aa134e0aa680f1b5f52a460611420",
+          "0072-bfdf0278c9836db1.json": "0c2038a0f93afc5e8b99012b6c59feede738a528bd1f7c3be1fe2a2ab69fd261",
+          "0073-a21bff514f10a07f.json": "1b4ca01fdeb5a4c1d4d2054bf2534923722244ba16d31ce243ea0d1a7bfd8c69",
+          "0074-cbd363bb9661be26.json": "7f345e314841642e788609d7f1b82c81058b0eeee17acfbe171467acb2760214",
+          "0075-4224fc668a644487.json": "c7c0ef6cfa18645536facccbacad065cfe49c020c4f316bf22b985e3efa76c45",
+          "0076-18057c8586fad16d.json": "6b35e04a2763c34e97a1e11c73ef1152ec214c831911e9ec352083cb97bf5d88",
+          "0077-d4ccf1238831294a.json": "058cd91bceeb179a57bdddb96fe679008123db99d5b7e65d5851d88f1f25fe05",
+          "0078-f11ce84b0f176430.json": "3b1da70cecfa3f180430557a3bab75ff6c2f2d4068e3d687e399a7ab6392a2a5",
+          "0079-e74506e986ebdfd9.json": "2fbd2ce3b226837299350053e3bd5c7c986b67d079f24cb31f6df2c1d08e05a7",
+          "0080-4868177bff1a6180.json": "b4c61761138b8dda45b46b1b98335bc41e732dfbe17a15d307135316346bc665",
+          "0081-454c0a1ececcbf46.json": "adaddf71b4b338c66eb1d0a4f5ed823b495e7650564bacf152543509c8710c01",
+          "0082-b7bf3481861e3dc6.json": "5b411003e66beee142eacd7268f9335a699d48f82e216debdc4c31203b76ac6d",
+          "0083-743f71d0269ed24a.json": "5983ab3b4dab27d5d0368d1adca200516a1ccd4ffd331dbe1720a72f35200d80",
+          "0084-1375e057963002d8.json": "827fb5eb4838324f6b2a775b9634504898a998029ba1ae980789b12b229bb05b",
+          "0085-d5d1d5c5071181ab.json": "f3e443c2623f1bb7f52b57765ad43ca1b70b939febeed0b69e5f9eacb27cb955",
+          "0086-442510df20dcb3d9.json": "8a863246ce07ab084f1cb8aa259102dfb0d6762e43136d4b1cc1617c25fccc30",
+          "0087-0212670df1efb3e1.json": "affb374081868212c5b83b57f6d9fafe95d9056029d9950fed96c52c354d4dba",
+          "0088-d4eeeb2e53204e21.json": "d395e477a9c955cf7a44c1fe3e65496e95b9d27a1a062c9f6343f2278d993676",
+          "0089-fa21ba49397fcb2e.json": "558b8880160416beb3986b713f8f34a8aff66bef08000f6893a92666a7ddf74b",
+          "0090-d0ea76a738926bcd.json": "8f0d2a357a2b633caf75759eb7a195fa698bbe66fc82790aa8764ec8f554dac6",
+          "0091-9c83d620c82f6efc.json": "dfd246464d4a715774625502321fdb4f1a2f2d8e1115fcd994fc628d05ce0bd7",
+          "0092-df5f5fe1b27c3d62.json": "58ca4475972540646cbe3fff33ce1a45705cda28116320cff91bcfdbbe62731a",
+          "0093-0934c32347e729c1.json": "830c514e2a42a32b59b44b280da2ccc2f62cf4fe8b47bceff54fc338cbfadd0e",
+          "0094-fc2c1567c7216445.json": "c2b2d1e03aff1a0dcbc43d7f4b1070c7e7003aa3995fa3b46e2d95cf9fc370c3",
+          "0095-ffb032eefbeaaf30.json": "bf78a89ee946416344a59736ada126047602706d23388674326a4e2dcfd1a865",
+          "0096-9446845f70a4882f.json": "fa5df275bc7cd55f28965901c6dd680ff6b5edc28d81634162520b622df74924",
+          "0097-3a9062df648e103d.json": "1ac1a52b83bbfc68ba7347bf3d59791663f7be28045c429cdaa87ead568f89f9",
+          "0098-0f8dfdf9a443bba4.json": "742ec3aa86e228e21a9a86b23944ca607f154a147f28c6fadc80becd90fb8f07",
+          "0099-38186b85cb9a693a.json": "f397fbe7b1f87f87557f94c357ac487dc5b8c93f007a647be2cc230b55dc2702",
+          "0100-20e9cce81c2d9f3a.json": "7fe61492415b5bf6355808b1a72909e51c46e5eccda48ff6f2ff46c12c30b32f",
+          "0101-b231df8d135507b9.json": "c78a01d5dcf890c326482dbd8a8e02d8028558d71eb80eb08f84fd04081dcf34",
+          "0102-3b6d81d0a6216221.json": "22cfdec7137a0c4503b2d138037ffa01544722abed830cff5f8d78efb9f3ba0d",
+          "0103-dc696817f4332386.json": "1278e296fe9eb684d06d00416ea778671c83b95bf641384dfb27e3f460c74b28",
+          "0104-82ddf676eae7b53f.json": "7fae5a3c2ef2b00809ca5fa1fd491fb0dfb0085bd635e73ae814f0ecb328d0fc",
+          "0105-4ca623bb33452bc9.json": "ed18ee444472a43c4af0309f17521a5a05bf441263ca61849a0be4090a05cc3a",
+          "0106-002ab55a526438e0.json": "9ad2cd6d77ca4a00e3a846954ee8e2fd04e3313872def72f944ec0ad8eef1990",
+          "0107-2f70e1a507aaab5c.json": "74a510f1db9c91c797bfee6b625581a56e93eaf3587e818265ba89359f4117b3",
+          "0108-d87f8b42e74c4915.json": "e3f1052ea681fb3a41ae9febbb4c9f82fc4a8e573ac1fdbdd9a1f7880010c019",
+          "0109-6882681c781e5315.json": "d8286d74572dedbadf7a934dc769607ccf3fd45e6e7f441034923fd335cd6772",
+          "0110-de1dd80f5270b413.json": "36215decec0faabd7b10bfcafae9c0cd205981e72063b9c79d6a28a91623e4ae",
+          "0111-3670d50a5c910350.json": "780e14a3944f698a287236f559975a97ba6f748d7dc1994a9ce8ac0c149a937d",
+          "0112-b85ec1254d707565.json": "a6a840437bab0481c7011c7ef2ae39d990b4d8586140a431df5c7fd5d7af6e47",
+          "0113-d3c5b01a7535aeea.json": "d8dfe2838bb4779df0e7861b4ea65a0c169afbb3fce43cbf8bbb44481e913492",
+          "0114-4d30051db98d5981.json": "5697048d1b38b192242ec027501ec7f31864cb3f79aa723394a7ec4983024121",
+          "0115-768b580fa91d2fb5.json": "8a3129fff9b29e56cc4a249eebfb3d2b2d9f685c86cbb68d4b43722743ccca82",
+          "0116-cf9bdb0cb3cc1f58.json": "bc2d831e6879742cfe7a6529c6d9c52fb47ea4cf38b17f3f625576ea288454ee",
+          "0117-caf49851e98a82c9.json": "1fbd17976d09dfb90cfa19bb8f4e215268d376b5c9bbd4f25433323066028425",
+          "0118-72d5a793ab8ef85e.json": "d28ad5649e7b6e2f2ffdc238f7fee8de2eba7f512a897f1c7b71393392c3696b",
+          "0119-2e06c61aada6ac77.json": "e37716ec3464d00e35b5c6e54847ed345140c8a1e8b070f6de2699f5897bd0e8",
+          "0120-f91878b62b55ebcb.json": "48c5643c691c5d9462544db6606b3dda327d3ff1dc60b71db207e8e6cd255bf1",
+          "0121-6eeb6872721020ca.json": "be73693259de6f7cf41d96264bf4ffbbac17ae08895dac0cb5303d66de1b7bb4",
+          "0122-9ae985d7ce3004cd.json": "c23f62a1d87dd14a77c4cf246098a88bf922180f9853a2bfbbb613bd8d94fbb3",
+          "0123-9eca9d95caa900c7.json": "edf159e7d8c8e50301bb716caf547df4464f5c5ed1c9fb94c66ceacf7f91ec74",
+          "0124-8c77cb2faf6a59cd.json": "aae3df7ed034cf39bc3d1b212ea5ba439809aaaf4acba4c46e696fb5dca48ddc",
+          "0125-fb530350e7807571.json": "0783fcd3d3127c29adcbe63aeaf8cdc3e7ab945125612e4fa701e6aa8a1f333a",
+          "0126-496107f203bc7b33.json": "0797b8bfbf2cac7978312f7ac9678249a1722c7708ee52f0f3f201d69882fd1f",
+          "0127-e3c8daf9976a91df.json": "b60fe6b2b72ae1ce5657127bc1250bced0e4647e3a72345c3559a5677a2626ad",
+          "0128-68d1bc97c04228bc.json": "506228dfc137a698acef9ea5e7c496d4b75a22a875a348c35b919876c85d435d",
+          "0129-017bfa62673042c5.json": "2722fa2666046c9562b5f3165be7e86d9ec4d7a851bcc582ed1ee19f79df3f90",
+          "0130-c1c3c2c87cc9c4b7.json": "0dca9a420c74ef24c95a98c23d85d83c72e30a20c8c307160808ea7074f3e4ea",
+          "0131-e2cd5617b6c7fe97.json": "4134a92645a1135d21719d4e790b591c6815a3b4aec4fb22b787e1cd51c357d9",
+          "0132-8c0d8488592d93d3.json": "3cf7d41103341db32e0d1d5903e4a60134c51c4e2b25a690c1ea96dbef501d15",
+          "0133-30cb32ff33bf4231.json": "fd5433cf79eb36a68afda163ee6425721d897782ae3fc0a5cad84c1f0b67bd7f",
+          "0134-3e6233d33dd44874.json": "3dfe41ad39aeb59d5aab187aca3994540bfc0c82b96bd63fa2045c8277c5e936",
+          "0135-730b5d1a62444842.json": "6ff01a551dec6fc818fd318135466b2ce415d55a69cd2f9afae05acde50ee5ed",
+          "0136-3edc430527edcb37.json": "9839ab7967f0aee093f4a14a4015ff0090c27c0a42fa93eca2435714b265989a",
+          "0137-a214d85a12e4b54b.json": "6362b324fff983070dc7c575f4b2567f07c214e54b01883f17eeb03e8cb9ddad",
+          "0138-b8d5e84c123ea954.json": "3a01837922cdf6931e9845b476f0e3cd415dedd2ab1c6a3f3ce0d461f5ae629c",
+          "0139-5332e225ffe22cfa.json": "fa5c10ecbaf096528fd93b3c25cfd46d37e05a30976abddc33326796172515fe",
+          "0140-dc02511bdb177557.json": "255daaf4bf991fbcf851039c02d95f814a05e5b7ce10f7175a3e77b3aa64a05f",
+          "0141-d2dcf72014cce79b.json": "30cae9c9f7213966ffa4f402e2a71d58752f2f85b293459342e6f9dc00fba271",
+          "0142-7ecccc9bcc6a5ef3.json": "4cd7919604527aee37b7540917781d2e4bf4820e0475938986a581824e15cb47",
+          "0143-36a18f309f237c5f.json": "18fe4d8be56b398c59fe9e9c22be6514a3e8c321285b42799ebc3ac40ce1cb49",
+          "0144-01ac11b96683769b.json": "6dfc8b1dabc9cfe5e8ead0db05fd5747f6fb1a28f1fdd0048463c75b5df2ce0d",
+          "0145-cecfbfcd4b378c26.json": "f8a50aa99df8f520d7b80417c786df6b9a3662144edd8d950892fe7636c6102b",
+          "0146-79933da2362ae58a.json": "bda45087174ace32aa7acc03ce7496f31df7cb3cf150b6b62408a0f0de64ab9d",
+          "0147-e889de1ca403f79c.json": "8aa429072c562312a5598882e0dcaac325b0cb9326f70baa5350583910d974c1",
+          "0148-ba36fca97dcee8d5.json": "1a27cd1a58949f81ba508e2b0e369f207331103d1ff3b294870d90acf39465a8",
+          "0149-7a93d4512681a3f3.json": "fb57344662ae264f65b1c05c5c58d4df19576a37aa81655a44c2217c15dc48ed",
+          "0150-72a087b922760b6b.json": "6a9bd8989a2df7ee4bc7c59bced3f2ac63457b94fcf9bb98a24988add737f7ef",
+          "0151-95587e860772fd75.json": "6289017f9a15275948c809491b3d362e428fa4d6785eaf01662c7efae2190a33"
+        },
+        "historical_limitation": "Model pretraining may contain these dates. Anonymization cannot establish unseen historical performance."
+      },
+      "benchmarks": {
+        "cash": {
+          "net_return": "0",
+          "max_drawdown": "0"
+        },
+        "buy_hold_full": {
+          "timestamp": 1735689600,
+          "equity_usd": "22458.5253545052685988",
+          "net_return": "1.24585253545052685988",
+          "max_drawdown": "0.6743737114556887001034616036",
+          "turnover_both_sides": "0.99403578046552002",
+          "fees_usd": "59.6421468279312012",
+          "slippage_usd": "4.96769505480020",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        },
+        "buy_hold_initial_cap": {
+          "timestamp": 1735689600,
+          "equity_usd": "19966.8199728832122378",
+          "net_return": "0.99668199728832122378",
+          "max_drawdown": "0.5543744880575947786603305579",
+          "turnover_both_sides": "0.79522859958073437",
+          "fees_usd": "47.7137159748440622",
+          "slippage_usd": "3.97415591994370",
+          "entry_at": 1644026400,
+          "ongoing_exposure_caps": false
+        }
+      },
+      "groups": [
+        {
+          "rule": "proportional",
+          "condition": "fixed_agents",
+          "net_return": -0.7991373924225863,
+          "equity_usd": 2008.6260757741372,
+          "fees_usd": 6910.671223495156,
+          "slippage_usd": 575.8891424212068,
+          "max_drawdown": 0.8075202816767482,
+          "turnover_both_sides": 115.17785372491926,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7486.560365916363,
+          "gross_price_pnl_usd": -504.8135583095,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7991373924225863,
+            "29": -0.7991373924225863,
+            "43": -0.7991373924225863
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "fixed_mixture",
+          "net_return": -0.7951425144089959,
+          "equity_usd": 2048.574855910041,
+          "fees_usd": 6613.115037287328,
+          "slippage_usd": 551.0927229695981,
+          "max_drawdown": 0.8016548321718632,
+          "turnover_both_sides": 110.2185839547888,
+          "switch_cost_usd": 702.2884748100834,
+          "same_policy_cost_usd": 6461.919285446842,
+          "gross_price_pnl_usd": -787.2173838330334,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.7941869013102291,
+            "29": -0.7962174158762122,
+            "43": -0.7950232260405464
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_only",
+          "net_return": -0.3395343623807768,
+          "equity_usd": 6604.6563761922325,
+          "fees_usd": 5811.716758421049,
+          "slippage_usd": 484.3104550393182,
+          "max_drawdown": 0.46772165550016553,
+          "turnover_both_sides": 96.86194597368416,
+          "switch_cost_usd": 186.94531198498652,
+          "same_policy_cost_usd": 6109.0819014753815,
+          "gross_price_pnl_usd": 2900.6835896526,
+          "policy_switches": 10.333333333333334,
+          "seed_net_returns": {
+            "17": -0.250767146059194,
+            "29": -0.3888161978172657,
+            "43": -0.3790197432658706
+          }
+        },
+        {
+          "rule": "proportional",
+          "condition": "selection_mutation",
+          "net_return": -0.3798922372851799,
+          "equity_usd": 6201.077627148201,
+          "fees_usd": 6109.555453913828,
+          "slippage_usd": 509.13032610033747,
+          "max_drawdown": 0.49474312268845877,
+          "turnover_both_sides": 101.82592423189715,
+          "switch_cost_usd": 274.7652705239986,
+          "same_policy_cost_usd": 6343.920509490167,
+          "gross_price_pnl_usd": 2819.7634071623665,
+          "policy_switches": 22.333333333333332,
+          "seed_net_returns": {
+            "17": -0.311432583271305,
+            "29": -0.3990297767855536,
+            "43": -0.42921435179868106
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_agents",
+          "net_return": -0.7991373924225863,
+          "equity_usd": 2008.6260757741372,
+          "fees_usd": 6910.671223495156,
+          "slippage_usd": 575.8891424212068,
+          "max_drawdown": 0.8075202816767482,
+          "turnover_both_sides": 115.17785372491926,
+          "switch_cost_usd": 0.0,
+          "same_policy_cost_usd": 7486.560365916363,
+          "gross_price_pnl_usd": -504.8135583095,
+          "policy_switches": 0,
+          "seed_net_returns": {
+            "17": -0.7991373924225863,
+            "29": -0.7991373924225863,
+            "43": -0.7991373924225863
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "fixed_mixture",
+          "net_return": -0.7951425144089959,
+          "equity_usd": 2048.574855910041,
+          "fees_usd": 6613.115037287328,
+          "slippage_usd": 551.0927229695981,
+          "max_drawdown": 0.8016548321718632,
+          "turnover_both_sides": 110.2185839547888,
+          "switch_cost_usd": 702.2884748100834,
+          "same_policy_cost_usd": 6461.919285446842,
+          "gross_price_pnl_usd": -787.2173838330334,
+          "policy_switches": 201.66666666666666,
+          "seed_net_returns": {
+            "17": -0.7941869013102291,
+            "29": -0.7962174158762122,
+            "43": -0.7950232260405464
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_only",
+          "net_return": -0.3395343623807768,
+          "equity_usd": 6604.6563761922325,
+          "fees_usd": 5811.716758421049,
+          "slippage_usd": 484.3104550393182,
+          "max_drawdown": 0.46772165550016553,
+          "turnover_both_sides": 96.86194597368416,
+          "switch_cost_usd": 186.94531198498652,
+          "same_policy_cost_usd": 6109.0819014753815,
+          "gross_price_pnl_usd": 2900.6835896526,
+          "policy_switches": 10.333333333333334,
+          "seed_net_returns": {
+            "17": -0.250767146059194,
+            "29": -0.3888161978172657,
+            "43": -0.3790197432658706
+          }
+        },
+        {
+          "rule": "uniform",
+          "condition": "selection_mutation",
+          "net_return": -0.3798922372851799,
+          "equity_usd": 6201.077627148201,
+          "fees_usd": 6109.555453913828,
+          "slippage_usd": 509.13032610033747,
+          "max_drawdown": 0.49474312268845877,
+          "turnover_both_sides": 101.82592423189715,
+          "switch_cost_usd": 274.7652705239986,
+          "same_policy_cost_usd": 6343.920509490167,
+          "gross_price_pnl_usd": 2819.7634071623665,
+          "policy_switches": 22.333333333333332,
+          "seed_net_returns": {
+            "17": -0.311432583271305,
+            "29": -0.3990297767855536,
+            "43": -0.42921435179868106
+          }
+        }
+      ],
+      "control_event_sha256": {
+        "proportional/17/fixed_agents": "17f03c8b92b2d57b59b90d3e51e50778351c49f64a01a845ba9993cca790f1c9",
+        "proportional/17/fixed_mixture": "caecaba06a76edb320418615017a4d6add092ffb93c4b5f18377f02a40d23326",
+        "proportional/17/selection_only": "85bee9573fc6a5e2d02f8a5ecff4315bf4fb614c9e049eb6ec8b8f9446955838",
+        "proportional/29/fixed_agents": "447dbdca545aeefab92daa0c97cc09e8193c766fe41881eba960aeb33b20ceaf",
+        "proportional/29/fixed_mixture": "d21d4d746bcbde04c27bd5eec61ceead26b3f4fa1e8c09d78f653bf54a60dd3c",
+        "proportional/29/selection_only": "9b5622ecbc687776884d3c39e991f2281ef2009a7874d19c0f1b68ffb528bc84",
+        "proportional/43/fixed_agents": "65b934559518a24cbc39617e45d29f0693f33ce5121955d9f892d54d8502aa4c",
+        "proportional/43/fixed_mixture": "4891c94fd3b0d39f6ede9cf7717e0a3b1216cd1a839c21467ef45b1bae5b3806",
+        "proportional/43/selection_only": "cf61e06bfc022206426dcc564ab3f017cccc2d62146439c1496434846e415853",
+        "uniform/17/fixed_agents": "7c771bf0bd369c23e474d78a2399f3660af223d53508bc02b7cb3eb4b10e219e",
+        "uniform/17/fixed_mixture": "beb7ac30da12820a5a5ac90a1ed37674e11e698c52e842331ca68f89574c35c6",
+        "uniform/17/selection_only": "0148691a9b4b315805287fed76f2c5bd5b7a525027a2fb1e6d8ca33f629d2593",
+        "uniform/29/fixed_agents": "d248bca1e49e15dfe3fcc892e39ed414bd9b38ecb805d0919501b92534778614",
+        "uniform/29/fixed_mixture": "4a0699d0a68a7df12a2985371cd98704b3bd2b91fd844f7292e3a698fb423f09",
+        "uniform/29/selection_only": "38d9af97c865dbd56cb244a87220c08f4b7ee12913f6deeaeb2e874de60e964b",
+        "uniform/43/fixed_agents": "cb85952532f28fc0ad7fd882c78e01934c8151d1a36a194d164c3bd5cddf9829",
+        "uniform/43/fixed_mixture": "1d58d26750e4236e3e5761f628f9e8cb5f5f10031ab40db36e0e776d405f3983",
+        "uniform/43/selection_only": "371d0b33ec793343399cd20432d9d8f9db32724bd5b9a0f424c7711a7b3de6dc"
+      },
+      "control_equity_sha256": {
+        "proportional/17/fixed_agents": "771cb7df102a50c2e59378b74c606f0bad129732dacf60a3427ac1d33f58be62",
+        "proportional/17/fixed_mixture": "f612f5048f6b7de7f71955d9b8d426f1943c1f31dbc52189b45215c93fcd8079",
+        "proportional/17/selection_only": "19cd070e49c943755f6015d5f5f1427828f9097352d4aec2f3396c2ba695f518",
+        "proportional/29/fixed_agents": "c2562362b32d3457f0f125453513081834a203e68a63d93465c016a232887e80",
+        "proportional/29/fixed_mixture": "b2e9ca5decbd5959f3d5e6710572a91f23901d612c11234f0cda709e0f6e73d1",
+        "proportional/29/selection_only": "d31193a8d084ef18665f72802e2e05e9bf2448e7fb6ae161f3c3858b707399ca",
+        "proportional/43/fixed_agents": "fc879e5588d61ffbf19e3080164f59cd4723473fef40e8b280f82dbccf61c312",
+        "proportional/43/fixed_mixture": "6e59e5715f4e927cb740175ba825a14df8e3ee4af1c3eaf5a3dbf41a8b67c763",
+        "proportional/43/selection_only": "b660e14a58da9f8b7865ae1aa5d9699852e453c63d0787420770be432f1bb181",
+        "uniform/17/fixed_agents": "cd76470980f9460756a2a4c2b721d6cbb763b72bc3ac353ec171cb6faaffcda3",
+        "uniform/17/fixed_mixture": "a67bb5b14992f3165f391dfa6d7ea5459fd3a12fedb61e9297e0415b794d194c",
+        "uniform/17/selection_only": "11b51cb1e4e7c847f46671abe7593a38a92f8697120230523aa7ee4cf16d9ee1",
+        "uniform/29/fixed_agents": "49290a901eba9d9365a1d9b09153a21855d9fa3fceeefbb5c19241a92b46cc72",
+        "uniform/29/fixed_mixture": "7d2c9f4ddc31ad105a7a1a9c2d2028ef3e608fce11520bc603b1cf81c73614de",
+        "uniform/29/selection_only": "d6ebc37a894734ac8ac33bab4be6585a23db4708e6462b4e1c41c8f922cea99c",
+        "uniform/43/fixed_agents": "7ac68802a4136c0c60da7325883039522eae25aa230f779d18a6a458dd653b76",
+        "uniform/43/fixed_mixture": "9bd809f9e73202aab3888bbfd5838be9d11478314f9c4a2dbac4c6389c8acc39",
+        "uniform/43/selection_only": "89dbfcb2e026c58e205b67e88a665064a16dc6d6027e97753bab373036264395"
+      }
+    }
+  },
+  "ai_comparisons": {
+    "baseline": [
+      {
+        "rule": "proportional",
+        "new_minus_old_return_pp": -4.169594826104501,
+        "new_minus_selection_return_pp": -3.1408591252781295,
+        "new_minus_old_cost_usd": 245.97518032724977,
+        "paired_seed_new_minus_selection_pp": {
+          "17": -5.44435672443488,
+          "29": -2.1531323366758803,
+          "43": -1.8250883147236288
+        }
+      },
+      {
+        "rule": "uniform",
+        "new_minus_old_return_pp": -4.237007620992573,
+        "new_minus_selection_return_pp": -3.2082719201662018,
+        "new_minus_old_cost_usd": 250.35176398432353,
+        "paired_seed_new_minus_selection_pp": {
+          "17": -5.51411912027484,
+          "29": -2.1531323366758803,
+          "43": -1.9575643035478847
+        }
+      }
+    ],
+    "parameter_same_gate": [
+      {
+        "rule": "proportional",
+        "new_minus_old_return_pp": -3.1408591252781295,
+        "new_minus_selection_return_pp": -3.1408591252781295,
+        "new_minus_old_cost_usd": 274.29445558527937,
+        "paired_seed_new_minus_selection_pp": {
+          "17": -5.44435672443488,
+          "29": -2.1531323366758803,
+          "43": -1.8250883147236288
+        }
+      },
+      {
+        "rule": "uniform",
+        "new_minus_old_return_pp": -3.2082719201662018,
+        "new_minus_selection_return_pp": -3.2082719201662018,
+        "new_minus_old_cost_usd": 278.6710392423531,
+        "paired_seed_new_minus_selection_pp": {
+          "17": -5.51411912027484,
+          "29": -2.1531323366758803,
+          "43": -1.9575643035478847
+        }
+      }
+    ]
+  },
+  "generation_details": {
+    "outcomes": {
+      "proposed": 120,
+      "codex_failed": 16,
+      "unexpected_tools_or_error": 2,
+      "timeout": 8,
+      "started": 1
+    },
+    "recorded_usage": {
+      "input_tokens": 1140864,
+      "cached_input_tokens": 514304,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 82288,
+      "reasoning_output_tokens": 49278
+    },
+    "event_counts": {
+      "error_events": 13,
+      "failed_turns": 0,
+      "completed_turns": 122,
+      "unexpected_items": 3
+    },
+    "recorded_invocation_seconds": 57438.834398,
+    "admitted_rules": [
+      {
+        "id": "generated_rule-06bcf6bf92ae3987",
+        "name": "Rebound after a multiday decline",
+        "rationale": "The recent range rebound had no entries in the older screen and lost after costs in the newer one. Test whether a three-day decline followed by a 12-hour rebound gives enough room to hold until a broader recovery or renewed selling. A brief bounce can still fail before covering costs.",
+        "specification": {
+          "implementation": "rule-language-v1",
+          "family": "generated_rule",
+          "parameters": {
+            "entry": [
+              {
+                "all": [
+                  {
+                    "feature": "return",
+                    "window": 12,
+                    "slow_window": 12,
+                    "operator": "gt",
+                    "threshold": "0.01"
+                  },
+                  {
+                    "feature": "return",
+                    "window": 72,
+                    "slow_window": 72,
+                    "operator": "lt",
+                    "threshold": "-0.02"
+                  }
+                ]
+              }
+            ],
+            "exit": [
+              {
+                "all": [
+                  {
+                    "feature": "range_position",
+                    "window": 72,
+                    "slow_window": 72,
+                    "operator": "gt",
+                    "threshold": "0.9"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "feature": "return",
+                    "window": 24,
+                    "slow_window": 24,
+                    "operator": "lt",
+                    "threshold": "-0.024"
+                  }
+                ]
+              }
+            ]
+          },
+          "request_fraction": "0.75"
+        },
+        "had_fills": true,
+        "activity": {
+          "seat_decisions": 4704,
+          "positive_request_decisions": 524,
+          "active_seat_observations": 4704
+        },
+        "attributed_net_pnl_by_account": {
+          "proportional/17/selection_mutation": "-219.04944851974430690",
+          "proportional/29/selection_mutation": "55.12753666799097420",
+          "proportional/43/selection_mutation": "-22.55008093170629800",
+          "uniform/17/selection_mutation": "-214.18014121749092870",
+          "uniform/29/selection_mutation": "55.12753666799097420",
+          "uniform/43/selection_mutation": "-43.76095175045940760"
+        }
+      }
+    ],
+    "usage_limit": "Recorded usage is not necessarily complete for failed invocations."
+  },
+  "local_game_diagnostics": {
+    "selection_only": [
+      {
+        "rule": "proportional",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 18,
+        "mean_restricted_population_regret": 0.009840557724880353,
+        "rounds_with_locally_stable_mixed_equilibrium": 1,
+        "last_population_shares": {
+          "trend_following-6e1a30a6778d8ab9": 2.94629184822106e-06,
+          "mean_reversion-a47d84ef78102b39": 2.782662934502344e-20,
+          "breakout-ca5ff0c440893ecb": 0.9999970537081517
+        }
+      },
+      {
+        "rule": "uniform",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 18,
+        "mean_restricted_population_regret": 0.009840557724880353,
+        "rounds_with_locally_stable_mixed_equilibrium": 1,
+        "last_population_shares": {
+          "trend_following-6e1a30a6778d8ab9": 2.94629184822106e-06,
+          "mean_reversion-a47d84ef78102b39": 2.782662934502344e-20,
+          "breakout-ca5ff0c440893ecb": 0.9999970537081517
+        }
+      }
+    ],
+    "selection_mutation": [
+      {
+        "rule": "proportional",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 8,
+        "mean_restricted_population_regret": 0.012025886743046502,
+        "rounds_with_locally_stable_mixed_equilibrium": 1,
+        "last_population_shares": {
+          "trend_following-6e1a30a6778d8ab9": 3.0335938613354874e-06,
+          "mean_reversion-a47d84ef78102b39": 2.758505873410274e-20,
+          "breakout-ca5ff0c440893ecb": 0.9994253582587518,
+          "generated_rule-06bcf6bf92ae3987": 0.0005716081473869242
+        }
+      },
+      {
+        "rule": "uniform",
+        "representative_seed": 17,
+        "evaluated_rounds": 147,
+        "all_incumbents_negative_rounds": 8,
+        "mean_restricted_population_regret": 0.0120257014102672,
+        "rounds_with_locally_stable_mixed_equilibrium": 1,
+        "last_population_shares": {
+          "trend_following-6e1a30a6778d8ab9": 3.027422481247861e-06,
+          "mean_reversion-a47d84ef78102b39": 2.7706135985787815e-20,
+          "breakout-ca5ff0c440893ecb": 0.9994293449503319,
+          "generated_rule-06bcf6bf92ae3987": 0.0005676276271869811
+        }
+      }
+    ]
+  },
+  "limits": [
+    "Training only; one historical market path, not independent market samples.",
+    "The mutation modes retain different parent-selection and capacity behavior.",
+    "Earlier AI used unfiltered seeds and a different adaptive proposal sequence.",
+    "No real orders or primary forward evaluation; model usage costs excluded from PnL."
+  ],
+  "recovery": {
+    "matching_prefix_bytes": {
+      "rounds.jsonl": 9272173,
+      "events.jsonl": 299894820,
+      "equity.csv": 114559075
+    },
+    "reused_receipts": 118,
+    "new_attempts": 29,
+    "interrupted_round_zero_based": 122
+  },
+  "audits": {
+    "ai": {
+      "status": "verified",
+      "accounts": 24,
+      "rounds": 152,
+      "fills": 47833,
+      "account_marks": 611040,
+      "policy_switches": 1446,
+      "admissions": 6
+    },
+    "parameter_same_gate": {
+      "status": "verified",
+      "accounts": 24,
+      "rounds": 152,
+      "fills": 48938,
+      "account_marks": 611040,
+      "policy_switches": 1390,
+      "admissions": 0
+    }
+  },
+  "four_week_replay": {
+    "status": "verified",
+    "rounds": 4,
+    "equity_rows": 16128,
+    "events": 673,
+    "live_model_calls": 0,
+    "terminal_requests_intentionally_omitted": 24,
+    "source_sha256": {
+      "__init__": "0112c3e74ebc8232cb455f2923d244f90bafa76933b0f2df23f722e5c1f985d6",
+      "__main__": "41379154b88c65a18a1f1c32e911b9ca79dc03582d9a71edb2fa069596b2a45b",
+      "accounting": "d91d7878d14630ec3c1aadfe95686c4aef60567d5033343bc0dd3debac618762",
+      "codex_proposer": "445257b3b578e8f9b6c61a2760d993d12f07ab4147316d8b492f03212b835fd5",
+      "collector": "193c896632e11e403b3f9f6763af040d15882a25880e4adc7d68ac5d07846e2f",
+      "data_plan": "165bf95484589bf1c609ac542ff8721be669b3d0bcb507cc4c09f50a4389ce5c",
+      "evolution": "db528d249eec3d6f6d2f52b50fd40dcc6857ae1cd73e3deb30ce6ba57c3a78f1",
+      "experiment": "c27c363ec07089d3b4e52a61c7839d113d58d3effc38136a1f23580e6bd90fe6",
+      "forward_experiment": "ed6a0f84e55818cf27da99b0675e6885a9796584774d2467b11089bee42844e5",
+      "game_analysis": "deb65c89aa073172c7bb759c49c909e6380072b26a72b663dab7d7d17aab81c3",
+      "market_data": "b1a3b4a2a548370a50c7f2d24f0eb8784ed92ef4e28f6232191eea4ca89bd967",
+      "paper_replay": "fed6203690478a7852f335ffd0c2b4506eef8fadfd6c085a7d16b983a248262e",
+      "research": "c86c1b95c01f381977be86813164e19358998fdd295fade771f1f8a89eb00af4",
+      "rule_policy": "346c24637583ab5266d6f20945f0ff3c449bf89d17ddc66ce27a60ec61164a0b",
+      "shadow": "2e4566112e6380fd3a5848018b80edabe083362d43f68e0b47d94e686796c2a5",
+      "strategies": "8afa831c17f25bee8c4f957a63c71d8f50b9b56b0d818f788c72cd25e333a03b",
+      "strategy_preview": "0ebc9468f396dd0625e6270891c15a92623600cc8463e23e7448787ca00c9a1b"
+    },
+    "replay_output_sha256": {
+      "rounds.jsonl": "362eef60c6a5fb6b3f51d20de642ad744a0c0564d8038a5af4cd7ad710fafe7b",
+      "events.jsonl": "d6074d50614d6ad4ed517dcdc8d7df79630d89126789f0143a00dbfb522e2414",
+      "equity.csv": "dcb016bdaa415f0058f07d84c4bba5b215d97c10df777eaf3e54e08b447bb3c4",
+      "comparison.csv": "ff664922adc7d7f2cd6c3211521c5c311d64e37d98feed64d4c657c2ba5f32df",
+      "report.md": "cf70337c560bc81d431fa45491f571db567c7dbf9a55a9124d8ce932646387fd",
+      "final_state.json": "992d44c34dae15ae1f2c19bd459f151a0301b97a90e48064275f63e9ede51125"
+    }
+  },
+  "output_sha256": {
+    "rounds.jsonl": "14ee3f609f0dacd142dc019241685f2639fede988e5b9a868226fed252c00718",
+    "events.jsonl": "5d88b99cdd42853fdab142726c202c49dea6a4aa412b285c1a11df0fba76d2c2",
+    "equity.csv": "1eccf18d035d0f6f302c7aca02ae7aa77a41322a81889aae1e9356f85bffb109",
+    "comparison.csv": "f8a406fd9c5150523fde57ab1a38a5f05abf399bbf660c18740d3a01572ff1c9",
+    "report.md": "cbf276b82a977487f7eaf0770278ad3acadd2e5254c6b7746573d8f236e80d2b",
+    "final_state.json": "a36a203449c1e05d5adc335e8612012bf6e4566e0014f7f89ba8ccca39c11c40"
+  }
+}

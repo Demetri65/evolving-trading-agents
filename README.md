@@ -5,7 +5,7 @@ Demetri Lopez & Anshul Mangalapalli
 
 ## Status
 
-The shared environment, data pipeline, three seed policies and shared paper account are implemented. Instructor feedback adds **proportional versus uniform allocation experiments, empirical payoff/deviation analysis, replicator population dynamics and a prospective fixed-pair shadow pilot**. Forward shadow trading is the primary evaluation; all money remains simulated. **The four-condition scheduler, evaluated mutation and final forward study remain to be built.** The Mac mini collector and shadow pilot have not been activated there. This repository follows the supplied proposal and preserves teammates' responsibilities. See [the revised research protocol](docs/RESEARCH_PROTOCOL.md) and [how the references inform the code](docs/RESEARCH_REFERENCES.md).
+The shared environment, data pipeline, three seed policies and shared paper account are implemented. Instructor feedback adds **proportional versus uniform allocation experiments, empirical payoff/deviation analysis, replicator population dynamics and a prospective fixed-pair shadow pilot**. Forward shadow trading is the primary evaluation; all money remains simulated. **The four-condition scheduler, evaluated parameter mutation and forward study adapter are implemented. The primary forward study has not been started.** The Mac mini collector and shadow pilot have not been activated there. This repository follows the supplied proposal and preserves teammates' responsibilities. See [the revised research protocol](docs/RESEARCH_PROTOCOL.md) and [how the references inform the code](docs/RESEARCH_REFERENCES.md).
 
 ## Run it on your computer
 
@@ -42,7 +42,7 @@ The first sync downloads the pinned Python **3.12.16** if needed and creates a p
 Setup OK
 Python: 3.12.16
 Project: evolving-trading-agents 0.1.0
-Stage: data, seed policies and paper accounting. Evolution is not implemented yet.
+Stage: four-condition paper experiments and evaluated parameter mutation.
 ```
 
 This checks installation. It does not download market data, run a trading experiment, or place orders. No API keys, exchange account, GPU, or paid service are needed for this step.
@@ -89,7 +89,7 @@ The proposal starts the population with these three families:
 | Mean-reversion | Request BTC after an unusually large dip relative to the preceding day's prices; stop requesting it after recovery to that average. |
 | Breakout | Request BTC when a completed close exceeds the previous week's high; stop requesting it when the close falls below the previous day's low. |
 
-These are **untuned starting policies**, recorded in [baseline settings](configs/baseline_policies.toml). Autonomous agents can use these rules to decide without human intervention. Selection and evaluated mutation will later determine which policies persist and which changed versions enter the population. The proposal leaves the mutation mechanism open, including whether it uses parameters or generated code. No strategy-writing AI or evolution engine is implemented in this step.
+These are **untuned starting policies**, recorded in [baseline settings](configs/baseline_policies.toml). Autonomous agents can use these rules to decide without human intervention. The four-condition experiment now updates population shares and evaluates bounded parameter mutations before admission. The proposal leaves the mutation mechanism open; this implementation uses versioned parameter variants, with no code-writing model or paid API. See [the evolution protocol](docs/EVOLUTION_PROTOCOL.md).
 
 Read [the strategy protocol](docs/STRATEGY_PROTOCOL.md) for exact rules, research context, timing, gap handling, and the distinction between a request and a filled trade. The preview computes no profits and does not run policies on validation or test data.
 
@@ -127,7 +127,133 @@ uv run --locked trading-game shadow-step
 
 Initialize only when ready to start a new prospective window. Each step records the actual observation time and public quote; decisions execute later with modeled costs. Missed hours never receive backdated trades. Configuration/code changes require a fresh pilot, and the SQLite journal preserves restart state and simulated fills. These commands do not install a background service. The existing Mac mini installer schedules collection only.
 
-This is a **fixed-pair infrastructure pilot**, not the completed four-condition experiment. It contains no exchange account or real-order path. Read [the forward protocol](docs/FORWARD_PROTOCOL.md) before activation. The full study must freeze selection/mutation rules and run matched conditions in a new shared observation window.
+This is a **fixed-pair infrastructure pilot**, not the completed four-condition experiment. It contains no exchange account or real-order path. Read [the forward protocol](docs/FORWARD_PROTOCOL.md) before activation. The full four-condition adapter is now available below; its primary observation window has not been started.
+
+## Run the four-condition experiment
+
+```sh
+uv run --locked trading-game experiment-plan
+uv run --locked trading-game experiment-run --max-rounds 4 --output results/four-condition-check
+uv run --locked python scripts/audit_experiment.py results/four-condition-check
+```
+
+This compares fixed agents, a fixed mixture, selection only, and selection plus evaluated parameter mutation. The default is 24 paper accounts: four conditions, two allocation rules and three paired random seeds. Each starts with its own simulated $10,000 shared pool and keeps its wealth across weekly population updates. All conditions see the same prices and costs. New variants must pass past-only screening and a later admission window before entering the population. Changing a seat's policy incurs modeled exit and entry costs.
+
+Outputs include `report.md`, `comparison.csv`, all trades/account valuations and a log of population shares, payoff tables and admitted/rejected candidates. The four-round command is a bounded development check; omit `--max-rounds` for all training history. Validation and final historical testing remain reserved. See [the full evolution protocol](docs/EVOLUTION_PROTOCOL.md).
+
+The [recorded development check](docs/EVOLUTION_RESULTS.md) ran four weekly rounds and 24 paper accounts. Two of 24 candidate evaluations led to admission, representing the same distinct variant under the two allocators. All four conditions had negative average returns in this window; mutation did not improve on selection alone. The [verification receipt](docs/EVOLUTION_SMOKE.json) preserves the settings, audit and reproducibility evidence.
+
+### Let Codex invent new trading rules
+
+The AI mode creates new combinations of trading conditions and continues proposing
+when the active library is full. Accepted replacements keep the same paper account
+and pay all switching costs. It uses your ChatGPT-authenticated Codex CLI, with
+GPT-6 Luna at Standard speed by default, and one shared proposal per simulated week.
+
+```sh
+codex login status
+uv run --locked trading-game experiment-run --experiment configs/experiment-codex.toml --output results/ai-training-v1
+```
+
+This runs through training history only, starting with the same three proposal
+families. Invalid or rejected proposals leave the existing strategies trading.
+Generation consumes your Codex allowance; it never switches to API-key billing.
+Read [the AI strategy protocol](docs/AI_STRATEGY_PROTOCOL.md) for limits, saved
+proposal replay, and the distinction between historical development and forward evidence.
+
+The [completed 2022–2024 AI training replay](docs/AI_TRAINING_RESULTS.md) generated
+144 valid proposals from 147 Codex calls and admitted seven distinct rules. The AI condition lost
+45.89–48.05% on average, depending on allocation, versus a 33.95% loss for selection
+alone. The capability works; this run did not demonstrate a profitable strategy.
+The full ledger audit and saved-proposal replay are recorded with the results.
+
+A separate [GPT-6.2 Sol experiment](docs/AI_SOL_PROTOCOL.md) gives the generator
+feedback on costs, turnover and unsuccessful ideas, and requires candidates to
+cover an outgoing position's liquidation cost with consistent screening gains.
+The original configuration and evidence remain available. To run the Sol protocol
+through your existing Codex sign-in:
+
+```sh
+uv run --locked trading-game experiment-run --experiment configs/experiment-codex-sol.toml --output results/ai-sol-training-v2
+```
+
+It uses medium reasoning and a maximum of 160 proposals. Neither configuration
+accesses real trading funds. The model, prompt and admission gate change together;
+their combined result does not identify a model-only effect.
+
+The [completed Sol comparison](docs/AI_SOL_RESULTS.md) reduced the AI condition's
+training loss to **37.99%**, from 45.89–48.05%, but still trailed selection alone's
+33.95% loss in every seed. It produced 136 valid proposals and one admitted rule
+that made simulated trades. The independent audit verified all balances, costs
+and admissions; all three control conditions reproduced their original trading
+paths exactly. Provider failures and the separate admission-only comparison are
+included in the report. This does not establish a profitable trading system.
+
+## Compare cost-aware starting strategies
+
+The original selection-only loss also reflects frequent entries and exits. The
+[cost-filter protocol](docs/BASELINE_COST_PROTOCOL.md) adds a fixed 1.31% signal
+buffer to the same three families. That threshold comes from the existing paper
+fees and slippage. It leaves windows, capital limits, selection and allocation
+rules unchanged. Parameter mutations inherit the buffer.
+
+Run the matched four-condition comparison without any model calls:
+
+```sh
+uv run --locked trading-game experiment-run --policies configs/baseline_policies.toml --output results/baseline-original-training-2022-2024-v2
+uv run --locked trading-game experiment-run --policies configs/cost_aware_policies.toml --output results/baseline-filtered-training-2022-2024-v2
+uv run --locked python scripts/audit_experiment.py results/baseline-original-training-2022-2024-v2
+uv run --locked python scripts/audit_experiment.py results/baseline-filtered-training-2022-2024-v2
+uv run --locked python scripts/compare_policy_runs.py results/baseline-original-training-2022-2024-v2 results/baseline-filtered-training-2022-2024-v2 --output results/baseline-cost-comparison.json
+```
+
+These commands use training data only and refuse to overwrite old runs. The
+original profile stays available for reproduction; pass `--policies` explicitly
+to select the revised profile. [Results and diagnosis](docs/BASELINE_COST_RESULTS.md)
+separate saved-trade cost attribution from a zero-cost counterfactual. The fixed
+buffer is a research refinement, not a promise that future trades will pay for
+themselves. The earlier AI results use the original starting profile; this
+comparison does not re-evaluate AI generation against the revised strategies.
+
+To run GPT-6.2 Sol with the improved starting strategies, use the
+[filtered-AI protocol](docs/AI_FILTERED_PROTOCOL.md):
+
+```sh
+uv run --locked trading-game experiment-run --experiment configs/experiment-codex-sol.toml --policies configs/cost_aware_policies.toml --output results/codex-sol-filtered-training-2022-2024-v3
+uv run --locked trading-game experiment-run --experiment configs/experiment-cost-aware-parameters.toml --policies configs/cost_aware_policies.toml --output results/parameter-filtered-cost-gate-training-2022-2024-v3
+uv run --locked python scripts/audit_experiment.py results/codex-sol-filtered-training-2022-2024-v3
+uv run --locked python scripts/audit_experiment.py results/parameter-filtered-cost-gate-training-2022-2024-v3
+```
+
+The first command uses the existing Codex sign-in, medium reasoning and a maximum
+of 160 generation attempts. The second makes no model calls and uses the same
+cost-aware admission formula. The modes retain different mutation procedures;
+their comparison does not isolate model generation alone. Both run all four
+conditions and preserve the original prices, costs and capital limits. Use new
+output directories for fresh runs; saved results cannot be overwritten.
+
+The [completed Sol comparison](docs/AI_FILTERED_RESULTS.md) returned −1.89% under proportional allocation and −1.96% under uniform allocation. Selection alone returned +1.25% under both. Extra trading costs accounted for most of the difference.
+
+The [rule-generation study](docs/AI_RULE_GENERATION.md) traces all 120 original proposals through admission and tests a revised Sol generator on matched training weeks.
+
+The [market-direction pilot](docs/AI_REGIME_EXAMPLES.md) compares both generators with Sol after giving it older examples of the same rule in rising, falling, and sideways Bitcoin markets.
+
+The [full 2022–2024 market-direction comparison](docs/AI_REGIMES_FULL.md) reports after-cost returns, all six paired accounts, trading costs and the independent audit.
+
+## Start the primary forward study
+
+The new primary forward adapter freezes and runs all four conditions together:
+
+```sh
+uv run --locked trading-game experiment-forward-init --days 28
+uv run --locked trading-game experiment-forward-step
+uv run --locked trading-game experiment-forward-report
+```
+
+To include AI-generated rules in a **new** forward study, pass
+`--experiment configs/experiment-codex.toml` to `experiment-forward-init`.
+
+Initialize only when ready to collect a new common forward window. Collection must supply enough past context first; repeat collection and the observation step on the same machine. No background service, Mac mini trial or real-money trading is activated by this code change. The older `shadow-*` commands remain available for the simpler fixed-pair infrastructure pilot.
 
 ## Check your work
 
@@ -187,7 +313,7 @@ Following instructor feedback, forward shadow trading is the primary evaluation.
 
 - `trading_game/`: data collection, policies, allocation/accounting, historical empirical games, replicator analysis and the fixed-pair forward paper adapter.
 - `scripts/`: Mac mini background-job installer, preview and removal.
-- `configs/`: versioned historical-data plan, untuned seed-policy settings and paper-account assumptions; evolution settings remain undecided.
+- `configs/`: versioned historical-data plan, untuned seed-policy settings and paper-account assumptions; weekly selection, bounded mutation and admission settings.
 - `data/`: placeholder for data; generated/downloaded files ignored.
 - `results/`: generated signal traces and paper runs, ignored by Git.
 - `tests/`: installation, data-integrity, split-boundary, and information-timing tests.
