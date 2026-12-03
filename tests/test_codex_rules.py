@@ -163,9 +163,10 @@ def test_timeout_and_tool_use_are_not_trading_candidates_or_auto_retried(tmp_pat
     assert p.propose({}, round_index=1, screening_cutoff=1)[1]["status"] == "timeout"
 
 
-@pytest.mark.parametrize("cost_aware", [False, True])
-def test_prompt_excludes_later_admission_prices_and_payoffs(cost_aware):
-    config = configuration()
+@pytest.mark.parametrize("feedback", ["basic", "cost_aware", "behavioral"])
+def test_prompt_excludes_later_admission_prices_and_payoffs(feedback):
+    cost_aware = feedback != "basic"
+    config = replace(configuration(), codex_feedback=feedback)
     c = Cohort(config, PaperConfig.read(ROOT / "configs/paper_account.toml"), policies())
     history = bars(config.history_hours)
     changed = history[:-24] + [
@@ -207,6 +208,42 @@ def test_cost_feedback_rescreens_rejected_rules_without_reading_hidden_window():
         assert window["cost_payoff"] >= 0 and window["turnover"] >= 0
         assert 0 <= window["long_intent_fraction"] <= 1
     assert context["required_admission_gain"] == pytest.approx(0.0082964)
+
+
+def test_behavioral_feedback_counts_executable_hours_and_calibrates_return_bands():
+    config = replace(configuration(), codex_feedback="behavioral")
+    account = PaperConfig.read(ROOT / "configs/paper_account.toml")
+    cohort = Cohort(config, account, policies())
+    # A high entry threshold keeps this proposal in cash on the gently rising fixture.
+    candidate = proposal_member(proposal("0.10"))
+    cohort.registry[candidate.id] = candidate
+    history = bars(config.history_hours)
+    evaluator = PastEvaluator(history, history[-1].available_at, config)
+    context = screening_context(evaluator, cohort.registry, cohort.arms, cost_aware=True)
+    weeks = context["behavior_by_screening_week"]
+    assert len(weeks) == 2
+    for window, feedback in enumerate(weeks):
+        length = config.evaluation_block_hours - account.execution_delay_hours
+        assert feedback["eligible_hours"] == length
+        bars_in_window = evaluator.windows[window]
+        end = len(bars_in_window) - 1 - account.execution_delay_hours
+        decisions = range(end - length, end)
+        observed = sorted(
+            float(bars_in_window[i].close / bars_in_window[i - 6].close - 1) for i in decisions
+        )
+        expected = np.quantile(observed, [0.1, 0.5, 0.9], method="lower")
+        assert feedback["return_quantiles_p10_p50_p90"]["6"] == pytest.approx(
+            expected, abs=0.000005
+        )
+        peers = cohort.arms[-1].members
+        long_counts = {
+            peer: sum(evaluator.signal(cohort.registry[peer], window)[i] > 0 for i in decisions)
+            for peer in peers
+        }
+        (comparison,) = feedback["recent_rule_behavior"]
+        assert comparison["rule"] == candidate.id
+        assert comparison["different_long_cash_hours"] == min(long_counts.values())
+        assert long_counts[comparison["closest_incumbent"]] == min(long_counts.values())
 
 
 def test_cost_feedback_handles_a_window_shorter_than_first_eligible_fill():
@@ -329,7 +366,7 @@ def test_generated_policy_can_be_evaluated_under_both_allocation_rules():
         assert np.isfinite(drawdown).all()
 
 
-@pytest.mark.parametrize("feedback", ["basic", "cost_aware"])
+@pytest.mark.parametrize("feedback", ["basic", "cost_aware", "behavioral"])
 def test_forward_codex_generation_survives_restart_and_uses_receipt_time(
     tmp_path, monkeypatch, feedback
 ):

@@ -234,6 +234,8 @@ output directories for fresh runs; saved results cannot be overwritten.
 
 The [completed Sol comparison](docs/AI_FILTERED_RESULTS.md) returned −1.89% under proportional allocation and −1.96% under uniform allocation. Selection alone returned +1.25% under both. Extra trading costs accounted for most of the difference.
 
+The [rule-generation study](docs/AI_RULE_GENERATION.md) traces all 120 original proposals through admission and tests a revised Sol generator on matched training weeks.
+
 ## Start the primary forward study
 
 The new primary forward adapter freezes and runs all four conditions together:

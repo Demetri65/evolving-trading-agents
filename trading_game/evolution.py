@@ -53,8 +53,8 @@ class ExperimentConfig:
     cost_aware_admission: bool = False
 
     def __post_init__(self):
-        if self.codex_feedback not in ("basic", "cost_aware"):
-            raise DataError("codex_feedback must be basic or cost_aware.")
+        if self.codex_feedback not in ("basic", "cost_aware", "behavioral"):
+            raise DataError("codex_feedback must be basic, cost_aware or behavioral.")
         if type(self.cost_aware_admission) is not bool:
             raise DataError("cost_aware_admission must be a boolean.")
         if self.mutation_mode not in ("parameters", "codex"):

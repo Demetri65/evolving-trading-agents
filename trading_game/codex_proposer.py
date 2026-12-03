@@ -93,7 +93,10 @@ def proposal_member(response):
 def screening_context(evaluator, registry, arms, *, cost_aware=False):
     """Never expose window 3 or its scores, dates, absolute prices or asset name."""
     if cost_aware:
-        return cost_screening_context(evaluator, registry, arms)
+        context = cost_screening_context(evaluator, registry, arms)
+        if evaluator.config.codex_feedback == "behavioral":
+            context.update(behavioral_feedback(evaluator, registry, arms, context))
+        return context
     bars = evaluator.windows[1]
     # At most 28 normalized daily blocks including warmup; no raw price identity.
     daily = []
@@ -225,6 +228,76 @@ def cost_screening_context(evaluator, registry, arms):
     }
 
 
+BEHAVIOR_INSTRUCTIONS = """
+Use the two screening weeks to propose one simple, testable rule. For each recent
+rule, inspect how often its BTC/cash intent actually differed from the closest
+incumbent. A different formula can make the same decisions. Look at the recent
+return distributions in both weeks to check that an entry is plausible; marginal
+quantiles do not establish that two conditions occur together or predict profit.
+If recent ideas seldom enter or copy an incumbent, change the economic hypothesis
+or simplify a trigger. If they trade frequently and lose to costs, change the
+holding/exit logic. Explain which observation motivated the change and the
+opponent or market behavior where it may fail. Do not optimize for novelty alone.
+"""
+
+
+def behavioral_feedback(evaluator, registry, arms, context):
+    """Calibrate triggers and compare long/cash decisions on executable screening hours."""
+    active = sorted(
+        {i for arm in arms if arm.condition == "selection_mutation" for i in arm.members}
+    )
+    recent = context["recent_generated_rules_rescreened"]
+    delay = arms[0].account.config.execution_delay_hours
+    feedback = []
+    for window in (0, 1):
+        bars = evaluator.windows[window]
+        indices = range(COMMON_WARMUP - 1, len(bars) - 1 - delay)
+        quantiles = {}
+        for hours in (6, 24, 72, 168):
+            values = sorted(float(bars[i].close / bars[i - hours].close - 1) for i in indices)
+            quantiles[str(hours)] = (
+                [
+                    round(values[(len(values) - 1) * percentile // 100], 5)
+                    for percentile in (10, 50, 90)
+                ]
+                if values
+                else []
+            )
+
+        identities = set(active) | {rule["id"] for rule in recent}
+        traces = {}
+        for identity in identities:
+            signal = evaluator.signal(registry[identity], window)
+            traces[identity] = tuple(signal[i] > 0 for i in indices)
+        incumbents = {identity: traces[identity] for identity in active}
+        comparisons = []
+        for rule in recent:
+            identity = rule["id"]
+            series = traces[identity]
+            alternatives = [
+                (sum(a != b for a, b in zip(series, other, strict=True)), peer)
+                for peer, other in incumbents.items()
+                if peer != identity
+            ]
+            if alternatives and series:
+                count, peer = min(alternatives)
+                comparisons.append(
+                    {
+                        "rule": identity,
+                        "closest_incumbent": peer,
+                        "different_long_cash_hours": count,
+                    }
+                )
+        feedback.append(
+            {
+                "eligible_hours": len(indices),
+                "return_quantiles_p10_p50_p90": quantiles,
+                "recent_rule_behavior": comparisons,
+            }
+        )
+    return {"behavior_by_screening_week": feedback}
+
+
 def codex_command(executable, config, schema, output, instructions):
     command = [
         executable,
@@ -276,11 +349,19 @@ class CodexProposer:
             self.directory.mkdir(parents=True, exist_ok=True)
 
     def propose(self, context, *, round_index, screening_cutoff):
-        cost_aware = self.config.codex_feedback == "cost_aware"
+        cost_aware = self.config.codex_feedback in ("behavioral", "cost_aware")
         instructions = INSTRUCTIONS + (COST_INSTRUCTIONS if cost_aware else "")
+        if self.config.codex_feedback == "behavioral":
+            instructions += BEHAVIOR_INSTRUCTIONS
         prompt = instructions + "\nResearch context:\n" + json.dumps(context, sort_keys=True)
         request = {
-            "protocol": "codex-rule-proposal-v2" if cost_aware else PROTOCOL,
+            "protocol": (
+                "codex-behavioral-v3"
+                if self.config.codex_feedback == "behavioral"
+                else "codex-rule-proposal-v2"
+                if cost_aware
+                else PROTOCOL
+            ),
             "round": round_index,
             "screening_cutoff": screening_cutoff,
             "model": self.config.codex_model,

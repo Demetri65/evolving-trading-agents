@@ -315,7 +315,7 @@ class Cohort:
                     evaluator,
                     self.registry,
                     self.arms,
-                    cost_aware=self.config.codex_feedback == "cost_aware",
+                    cost_aware=self.config.codex_feedback in ("cost_aware", "behavioral"),
                 ),
                 round_index=self.round_index,
                 screening_cutoff=evaluator.windows[1][-1].available_at,

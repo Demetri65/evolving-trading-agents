@@ -1,0 +1,106 @@
+{
+  "scored_period_utc": [
+    "2022-02-05T01:00:00Z",
+    "2022-04-30T01:00:00Z"
+  ],
+  "controls_match_exactly": true,
+  "old": {
+    "manifest_sha256": "b52ab90f2439d176725689f6b56af733f963be8ff7a860924cdfb80359beae52",
+    "training_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+    "diagnosis": {
+      "rules": 12,
+      "admitted": 0,
+      "inactive_one_or_both": 0,
+      "inactive_both": 0,
+      "matches_parent_both_weeks": 0,
+      "still_eligible_after_each_stage": {
+        "screening_consistent": 2,
+        "screening_covers_transition": 2,
+        "admission_parent_covers_transition": 0
+      },
+      "failed_every_account": {
+        "screening_beats_parent": 8,
+        "screening_covers_transition": 8,
+        "screening_consistent": 10,
+        "admission_beats_parent": 6,
+        "admission_beats_population": 6,
+        "admission_nonnegative_after_costs": 5,
+        "admission_parent_covers_transition": 7,
+        "admission_population_covers_transition": 8,
+        "admission_covers_cash_and_transition": 10
+      }
+    },
+    "model_call_outcomes": {
+      "proposed": 12
+    },
+    "returns": {
+      "proportional": -0.26869634892961936,
+      "uniform": -0.26869634892961936
+    },
+    "ai_fills": 0,
+    "audit": {
+      "status": "verified",
+      "accounts": 24,
+      "rounds": 12,
+      "fills": 19192,
+      "account_marks": 48384,
+      "policy_switches": 242,
+      "admissions": 0
+    }
+  },
+  "new": {
+    "manifest_sha256": "212974cfa216217c342d404b34d134226c5f0164261344b5011fa000faa7e55c",
+    "training_sha256": "7d01593c25a829c97b8d59ebedf56c892613141c8a8307c9873914239293a72e",
+    "diagnosis": {
+      "rules": 12,
+      "admitted": 0,
+      "inactive_one_or_both": 1,
+      "inactive_both": 0,
+      "matches_parent_both_weeks": 0,
+      "still_eligible_after_each_stage": {
+        "screening_consistent": 1,
+        "screening_covers_transition": 1,
+        "admission_parent_covers_transition": 0
+      },
+      "failed_every_account": {
+        "screening_beats_parent": 10,
+        "screening_covers_transition": 11,
+        "screening_consistent": 11,
+        "admission_beats_parent": 6,
+        "admission_nonnegative_after_costs": 6,
+        "admission_parent_covers_transition": 6,
+        "admission_covers_cash_and_transition": 8,
+        "admission_beats_population": 6,
+        "admission_population_covers_transition": 6
+      }
+    },
+    "model_call_outcomes": {
+      "proposed": 12
+    },
+    "returns": {
+      "proportional": -0.26869634892961936,
+      "uniform": -0.26869634892961936
+    },
+    "ai_fills": 0,
+    "audit": {
+      "status": "verified",
+      "accounts": 24,
+      "rounds": 12,
+      "fills": 19192,
+      "account_marks": 48384,
+      "policy_switches": 242,
+      "admissions": 0
+    }
+  },
+  "revised_replay": {
+    "live_calls": 0,
+    "matching_output_sha256": {
+      "rounds.jsonl": "f87f8f226e781847596779a1fada4c224c6ebd32ab4b6b2945faf315fd566ccd",
+      "events.jsonl": "20f65942916db6d539f69dd2c8df2fd38bef358e9785e712b573d8f63a23d938",
+      "equity.csv": "d65c449f7ad29c3285f7cd1217fdc0608d1634a296f3beb78af51b38df05a08f",
+      "comparison.csv": "5b6638fb1696cca57996225943bd03b9f641031f29dad10c817cd2c6b780791f",
+      "report.md": "dea88b11e02fe343b1ea17f167f3ddef7d41e4c8e0626b1e606665c41137e787",
+      "final_state.json": "dc1a9d3b91d686ec58d5731fced61fc9d86d7abec19a4946c6bd09dcc912b6a9"
+    }
+  }
+}
