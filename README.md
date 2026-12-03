@@ -215,6 +215,25 @@ buffer is a research refinement, not a promise that future trades will pay for
 themselves. The earlier AI results use the original starting profile; this
 comparison does not re-evaluate AI generation against the revised strategies.
 
+To run GPT-6.2 Sol with the improved starting strategies, use the
+[filtered-AI protocol](docs/AI_FILTERED_PROTOCOL.md):
+
+```sh
+uv run --locked trading-game experiment-run --experiment configs/experiment-codex-sol.toml --policies configs/cost_aware_policies.toml --output results/codex-sol-filtered-training-2022-2024-v3
+uv run --locked trading-game experiment-run --experiment configs/experiment-cost-aware-parameters.toml --policies configs/cost_aware_policies.toml --output results/parameter-filtered-cost-gate-training-2022-2024-v3
+uv run --locked python scripts/audit_experiment.py results/codex-sol-filtered-training-2022-2024-v3
+uv run --locked python scripts/audit_experiment.py results/parameter-filtered-cost-gate-training-2022-2024-v3
+```
+
+The first command uses the existing Codex sign-in, medium reasoning and a maximum
+of 160 generation attempts. The second makes no model calls and uses the same
+cost-aware admission formula. The modes retain different mutation procedures;
+their comparison does not isolate model generation alone. Both run all four
+conditions and preserve the original prices, costs and capital limits. Use new
+output directories for fresh runs; saved results cannot be overwritten.
+
+The [completed Sol comparison](docs/AI_FILTERED_RESULTS.md) returned −1.89% under proportional allocation and −1.96% under uniform allocation. Selection alone returned +1.25% under both. Extra trading costs accounted for most of the difference.
+
 ## Start the primary forward study
 
 The new primary forward adapter freezes and runs all four conditions together:

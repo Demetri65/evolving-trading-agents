@@ -15,7 +15,7 @@ from compare_ai_runs import METRICS, summarize
 from diagnose_baseline import diagnose
 
 
-def selection_games(run):
+def selection_games(run, condition="selection_only"):
     """Describe saved local games; no global equilibrium claim across changing weeks."""
     manifest = json.loads((run / "manifest.json").read_text())
     representative_seed = manifest["config"]["seeds"][0]
@@ -24,7 +24,7 @@ def selection_games(run):
         update = json.loads(line)
         for arm in update["arms"]:
             for rule in groups:
-                if arm["arm"] == f"{rule}/{representative_seed}/selection_only":
+                if arm["arm"] == f"{rule}/{representative_seed}/{condition}":
                     if "distribution_deviations" in arm:
                         groups[rule].append(arm)
     result = []

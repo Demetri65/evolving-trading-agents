@@ -12,6 +12,7 @@ from datetime import datetime
 from pathlib import Path
 
 from compare_ai_runs import compare, summarize
+from compare_policy_runs import selection_games
 
 
 def matched(left, right, keys):
@@ -35,12 +36,13 @@ def generation_details(run, summary):
         for turn in receipt.get("usage", []):
             usage.update(turn)
         events.update(receipt.get("event_summary", {}))
-        durations.append(
-            (
-                datetime.fromisoformat(receipt["finished_at"])
-                - datetime.fromisoformat(receipt["recorded_at"])
-            ).total_seconds()
-        )
+        if receipt.get("finished_at"):
+            durations.append(
+                (
+                    datetime.fromisoformat(receipt["finished_at"])
+                    - datetime.fromisoformat(receipt["recorded_at"])
+                ).total_seconds()
+            )
         if receipt["status"] == "proposed":
             proposals[receipt["member_id"]] = {
                 "name": receipt["response"]["name"],
@@ -67,7 +69,7 @@ def generation_details(run, summary):
         "outcomes": dict(outcomes),
         "recorded_usage": dict(usage),
         "event_counts": dict(events),
-        "invocation_seconds_total": sum(durations),
+        "recorded_invocation_seconds": sum(durations),
         "admitted_rules": admitted,
         "usage_limit": "Recorded usage is not necessarily complete for failed invocations.",
     }
@@ -120,6 +122,10 @@ def compare_runs(baseline, parameter, ai, earlier_ai):
         "runs": summaries,
         "ai_comparisons": comparisons,
         "generation_details": generation_details(ai, summaries["ai"]),
+        "local_game_diagnostics": {
+            condition: selection_games(ai, condition)
+            for condition in ("selection_only", "selection_mutation")
+        },
         "limits": [
             "Training only; one historical market path, not independent market samples.",
             "The mutation modes retain different parent-selection and capacity behavior.",
