@@ -238,6 +238,8 @@ The [rule-generation study](docs/AI_RULE_GENERATION.md) traces all 120 original 
 
 The [market-direction pilot](docs/AI_REGIME_EXAMPLES.md) compares both generators with Sol after giving it older examples of the same rule in rising, falling, and sideways Bitcoin markets.
 
+The [full 2022–2024 market-direction comparison](docs/AI_REGIMES_FULL.md) reports after-cost returns, all six paired accounts, trading costs and the independent audit.
+
 ## Start the primary forward study
 
 The new primary forward adapter freezes and runs all four conditions together:

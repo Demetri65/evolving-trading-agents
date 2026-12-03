@@ -107,10 +107,16 @@ def main() -> int:
         command.add_argument("--account", type=Path, default=DEFAULT_ACCOUNT)
         command.add_argument("--policies", type=Path, default=DEFAULT_POLICIES)
         if name == "experiment-run":
-            command.add_argument(
+            proposals = command.add_mutually_exclusive_group()
+            proposals.add_argument(
                 "--replay-proposals",
                 type=Path,
                 help="Replay exact saved AI proposals without model calls",
+            )
+            proposals.add_argument(
+                "--seed-proposals",
+                type=Path,
+                help="Reuse matching saved rounds, then request new proposals",
             )
             command.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
             command.add_argument("--output", type=Path, default=Path("results/four-conditions-v1"))
@@ -182,6 +188,7 @@ def main() -> int:
                 args.output,
                 max_rounds=args.max_rounds,
                 replay_proposals=args.replay_proposals,
+                seed_proposals=args.seed_proposals,
             )
             print(
                 f"Completed {report['rounds']} rounds across {report['accounts']} paper accounts."

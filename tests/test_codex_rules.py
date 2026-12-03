@@ -145,6 +145,26 @@ def test_subscription_call_is_bounded_recorded_and_replayed_without_spending(tmp
         replay.propose({"past": [999]}, **args)
 
 
+def test_seeded_rounds_match_exactly_and_only_fresh_requests_count(tmp_path, monkeypatch):
+    monkeypatch.setattr("trading_game.codex_proposer.shutil.which", lambda _: "/codex")
+    seed = tmp_path / "pilot"
+    calls = []
+    config = ExperimentConfig(codex_max_calls=2)
+    pilot = CodexProposer(seed, config, runner=fake_runner(calls))
+    original = pilot.propose({"past": 1}, round_index=0, screening_cutoff=123)
+    continuation = CodexProposer(tmp_path / "full", config, seed=seed, runner=fake_runner(calls))
+    with pytest.raises(DataError, match="Seed round differs"):
+        continuation.propose({"past": 2}, round_index=0, screening_cutoff=123)
+    assert continuation.propose({"past": 1}, round_index=0, screening_cutoff=123) == original
+    assert continuation.live_attempts == 0
+    receipt = next(seed.glob("*.json"))
+    assert (continuation.directory / receipt.name).read_bytes() == receipt.read_bytes()
+    continuation.propose({"past": 2}, round_index=1, screening_cutoff=456)
+    assert len(calls) == 2 and continuation.live_attempts == 1
+    _, exhausted = continuation.propose({"past": 3}, round_index=2, screening_cutoff=789)
+    assert exhausted["status"] == "budget_exhausted"
+
+
 def test_timeout_and_tool_use_are_not_trading_candidates_or_auto_retried(tmp_path, monkeypatch):
     monkeypatch.setattr("trading_game.codex_proposer.shutil.which", lambda _: "/codex")
     calls = []

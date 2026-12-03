@@ -655,6 +655,7 @@ def run_experiment(
     *,
     max_rounds=None,
     replay_proposals=None,
+    seed_proposals=None,
 ):
     config, account = ExperimentConfig.read(experiment_path), PaperConfig.read(account_path)
     policies = load_policies(policies_path)
@@ -664,12 +665,17 @@ def run_experiment(
     candles = [c for segment in segments for c in segment]
     source = json.loads((dataset / "manifest.json").read_text())
     cohort = Cohort(config, account, policies)
+    if seed_proposals is not None and (replay_proposals or config.mutation_mode != "codex"):
+        raise DataError("Seeding requires a live Codex mutation run.")
     output.mkdir(parents=True, exist_ok=False)
     if config.mutation_mode == "codex":
         from trading_game.codex_proposer import CodexProposer
 
         cohort.proposer = CodexProposer(
-            replay_proposals or output / "proposals", config, replay=replay_proposals is not None
+            replay_proposals or output / "proposals",
+            config,
+            replay=replay_proposals is not None,
+            seed=seed_proposals,
         )
     elif replay_proposals is not None:
         raise DataError("Proposal replay requires codex mutation mode.")
@@ -815,9 +821,7 @@ def run_experiment(
                     {r["member_id"] for r in receipts if r["status"] == "proposed"}
                 ),
                 "recorded_calls_attempted": sum(r["call_attempted"] for r in receipts),
-                "live_calls_this_run": 0
-                if replay_proposals
-                else sum(r["call_attempted"] for r in receipts),
+                "live_calls_this_run": cohort.proposer.live_attempts,
                 "receipt_sha256": {p.name: digest(p.read_bytes()) for p in proposal_files},
                 "historical_limitation": "Model pretraining may contain these dates. "
                 "Anonymization cannot establish unseen historical performance.",

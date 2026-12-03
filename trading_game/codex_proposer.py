@@ -397,9 +397,13 @@ def codex_command(executable, config, schema, output, instructions):
 
 
 class CodexProposer:
-    def __init__(self, directory, config, *, replay=False, runner=subprocess.run):
+    def __init__(self, directory, config, *, replay=False, seed=None, runner=subprocess.run):
         self.directory, self.config = Path(directory), config
         self.replay, self.runner = replay, runner
+        self.live_attempts = 0
+        self.seed = Path(seed) if seed is not None else None
+        if self.seed is not None and not self.seed.is_dir():
+            raise DataError("Seed proposal directory does not exist.")
         if replay and not self.directory.is_dir():
             raise DataError("Proposal replay directory does not exist.")
         if not replay:
@@ -431,8 +435,15 @@ class CodexProposer:
         }
         fingerprint = digest(json.dumps(request, sort_keys=True).encode())
         path = self.directory / f"{round_index:04d}-{fingerprint[:16]}.json"
-        if path.exists():
-            receipt = json.loads(path.read_text())
+        source = path
+        if self.seed is not None and not path.exists():
+            saved = list(self.seed.glob(f"{round_index:04d}-*.json"))
+            if saved and (len(saved) != 1 or saved[0].name != path.name):
+                raise DataError("Seed round differs from the current proposal request.")
+            if saved:
+                source = saved[0]
+        if source.exists():
+            receipt = json.loads(source.read_text())
             if receipt["request"] != request or receipt["request_sha256"] != fingerprint:
                 raise DataError("Proposal receipt does not match its request.")
             response = receipt.get("response")
@@ -440,6 +451,8 @@ class CodexProposer:
                 receipt.get("response_sha256")
             ):
                 raise DataError("Proposal response fingerprint changed.")
+            if source != path:
+                shutil.copyfile(source, path)
             return self._result(receipt)
         if self.replay:
             raise DataError("No exact recorded proposal for this replay; live calls are disabled.")
@@ -462,6 +475,7 @@ class CodexProposer:
         elif executable is None:
             receipt["status"] = "codex_unavailable"
         else:
+            self.live_attempts += 1
             receipt["call_attempted"] = True
             save_json(path, receipt)
             try:
